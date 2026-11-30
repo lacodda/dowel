@@ -16,10 +16,11 @@ export function SaveStateSection() {
         </div>
       </Row>
 
-      <Row label="the three states">
+      <Row label="the four states - a failure stays, and offers to try again">
         <div className="flex items-center gap-4">
           <SaveState status="saving" savingLabel="Saving..." savedLabel="Saved" />
           <SaveState status="saved" savingLabel="Saving..." savedLabel="Saved" />
+          <SaveState status="failed" failedLabel="Not saved" onRetry={() => undefined} retryLabel="Try again" />
           <span className="rounded border border-dashed border-line px-2 py-1">
             <SaveState status="idle" savingLabel="Saving..." savedLabel="Saved" />
           </span>

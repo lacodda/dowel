@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { useState } from 'react'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
@@ -153,6 +153,36 @@ describe('InlineField', () => {
     // @ts-expect-error - a number needs a codec
     const field = <InlineField label="BPM" value={120} onCommit={() => {}} />
     expect(field).toBeDefined()
+  })
+
+  it('waits for a save that takes time, and keeps the number typed when it fails', async () => {
+    // The recipe that could not use InlineField: a settings field saved to a
+    // server that may be down. Until v1.2 a failed request had no way to say
+    // so, and the field could only refuse - putting the old number back.
+    let fail!: (cause: unknown) => void
+    const onCommit = vi.fn(
+      () =>
+        new Promise<void>((_, reject) => {
+          fail = reject
+        }),
+    )
+    render(<InlineField label="BPM" codec={numberCodec} value={120} onCommit={onCommit} />)
+    await userEvent.clear(box())
+    await userEvent.type(box(), '128{Enter}')
+    expect(onCommit).toHaveBeenCalledWith(128)
+    expect(box().getAttribute('aria-busy')).toBe('true')
+
+    await act(async () => fail(new Error('offline')))
+    expect(box().value).toBe('128')
+    expect(box().hasAttribute('data-failed')).toBe(true)
+  })
+
+  it('draws a failed save in the colour of the failure, even at rest', () => {
+    // Undressed until hovered, the box would show unsaved words as if they
+    // were the stored value.
+    render(<Tempo />)
+    expect(box().className).toContain('data-failed:border-bad')
+    expect(box().className).toContain('aria-busy:text-dim')
   })
 
   it('passes axe, filled and empty', async () => {

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { InlineField, numberCodec, timecodeCodec } from '../../../registry/ui/inline-field'
+import { SaveState, type SaveStatus } from '../../../registry/ui/save-state'
 import { Row } from '../row'
 
 interface Overview {
@@ -39,6 +40,10 @@ export function InlineFieldSection() {
         </div>
       </Row>
 
+      <Row label="a save that takes time - the box waits, and a failed save keeps what was typed to try again">
+        <SlowSave />
+      </Row>
+
       <Row label="labelHidden - a column header already names the cell">
         <table className="w-full max-w-96 border-collapse text-sm">
           <thead>
@@ -62,5 +67,38 @@ export function InlineFieldSection() {
         </table>
       </Row>
     </>
+  )
+}
+
+/** A store that answers after a moment, and fails every other time - so the
+ * box can be seen waiting, failing with the words kept, and trying again. */
+function SlowSave() {
+  const [title, setTitle] = useState<string | null>('Harbour lights')
+  const [attempts, setAttempts] = useState(0)
+  const [status, setStatus] = useState<SaveStatus>('idle')
+
+  const save = (value: string | null) => {
+    const failing = attempts % 2 === 0
+    setAttempts((count) => count + 1)
+    setStatus('saving')
+    return new Promise<void>((resolve, reject) => {
+      setTimeout(() => {
+        if (failing) {
+          setStatus('failed')
+          reject(new Error('the store is away'))
+          return
+        }
+        setTitle(value)
+        setStatus('saved')
+        resolve()
+      }, 700)
+    })
+  }
+
+  return (
+    <div className="flex w-96 items-end gap-3">
+      <InlineField label="Title" value={title} onCommit={save} className="flex-1" />
+      <SaveState status={status} savingLabel="Saving..." savedLabel="Saved" failedLabel="Not saved - press Enter in the box to try again" />
+    </div>
   )
 }

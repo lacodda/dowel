@@ -101,6 +101,14 @@ describe('what a primitive weighs', () => {
         'group the switches go in. Split, a product installs a ChipToggle and a Chip ' +
         'that disagree about padding and tone, which is the five recipes kilna had',
     },
+    /* Raised in v1.2 by the save that answers later. */
+    'field-draft': {
+      ceiling: 5120,
+      because:
+        'the rules between a stored value and the words over it now include a save still out and one ' +
+        'that failed - the four events that settle it belong to the same pure step as typing and leaving, ' +
+        'because "a refetch must not take the words back" is one rule whether the reader is typing or waiting',
+    },
     /* Raised in v1.2 by the desktop path: a Tauri window takes a drop before
      * the page, so the zone also hears the window's drag by position. */
     'file-drop': {
@@ -588,7 +596,8 @@ describe('what a primitive drags in', () => {
     // Draws the ring from Spinner's variants rather than using Spinner, which
     // carries its own live region - so the cost is the import, not a second
     // announcement for one save.
-    'save-state': ['spinner'],
+    // The button that tries a failed save again, since v1.2.
+    'save-state': ['spinner', 'button'],
     // Chip for the tags and Input's field clothes for the box around them.
     // The behaviour - commit, dedupe, Backspace - is its own, because "create
     // a value that does not exist yet" is a decision about the product's data
