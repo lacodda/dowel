@@ -147,6 +147,7 @@
   "registry/ui/truncate.tsx": 66.6,
   "registry/ui/virtual-grid.tsx": 84.6,
   "registry/ui/virtual-list.tsx": 80.6,
+  "registry/ui/window-drop.tsx": 95,
   "registry/ui/window-frame.tsx": 72,
   "registry/ui/wizard.tsx": 70.9
 }

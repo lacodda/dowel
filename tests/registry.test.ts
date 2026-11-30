@@ -221,6 +221,9 @@ describe('every item', () => {
     // draws with, and what a product asks before it saves.
     'schema-shape',
     'schema-check',
+    // Not a component but the source one listens to: `windowDrop`, the
+    // window's drops that FileDrop subscribes to on the desktop.
+    'window-drop',
   ])
 
   it('names a component the way a consumer types it', () => {

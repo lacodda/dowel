@@ -1,4 +1,13 @@
-import { useCallback, useId, useRef, useState, type DragEvent, type ReactNode } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useId,
+  useRef,
+  useState,
+  type DragEvent,
+  type ReactNode,
+} from 'react'
 import { cn } from 'dowel-ui'
 
 /*
@@ -31,12 +40,60 @@ import { cn } from 'dowel-ui'
  * - **Rejected files are reported, not swallowed.** A file dropped and
  *   silently ignored looks like a broken page. What is wrong with it is the
  *   product's word, so `onReject` hands back the file and the reason.
+ *
+ * **On the desktop the drop is the window's.** A Tauri window with
+ * `dragDropEnabled` takes a drop from a folder before the page sees it: no
+ * `drop` event reaches the zone, only the webview's own event, with paths
+ * rather than files and a position in physical pixels. `desktop` is that
+ * path. Its `source` says where the window's drops come from - `windowDrop`
+ * from the `window-drop` item, which is the one file here that imports
+ * Tauri, so a product in a browser installs none of it - and every zone on
+ * the screen hears every drop and keeps the one that lands on its own box.
+ * kilna's styles screen has two zones side by side; one picture must not
+ * become a copy in both.
+ *
+ * A path has no type and no size until something reads the disk, so on that
+ * path `accept` is matched by its extensions alone and `maxSize` is not
+ * checked: a zone that takes desktop drops lists the extensions it wants
+ * (`image/*,.png,.jpg,.webp`), and the product checks a size when it opens
+ * the file. A type with no extension beside it takes no path - refused, and
+ * said so, rather than let through unchecked.
  */
 
 /** Why a file was not accepted. The product turns this into a sentence. */
 export type FileRejection = {
   file: File
   reason: 'type' | 'size' | 'count'
+}
+
+/** Why a path dropped from the desktop was not accepted. No `size`: a path
+ * has none until the product opens it. */
+export type PathRejection = {
+  path: string
+  reason: 'type' | 'count'
+}
+
+/** What a window says about files dragged over it from the desktop, with the
+ * position already in the page's own pixels. */
+export type DesktopDropEvent =
+  | { type: 'enter' | 'over'; x: number; y: number }
+  | { type: 'drop'; x: number; y: number; paths: string[] }
+  | { type: 'leave' }
+
+/** Where a window's drops come from: anything a zone can subscribe to and
+ * stop hearing. `windowDrop` is Tauri's; a test hands in its own. */
+export interface DesktopDropSource {
+  subscribe(listener: (event: DesktopDropEvent) => void): () => void
+}
+
+/** The desktop path of a zone: where the drops come from and what to do with
+ * the paths. One prop, so a zone cannot listen without saying what it takes. */
+export interface DesktopDrop {
+  source: DesktopDropSource
+  /** Called with the paths that landed on this zone and passed the filters. */
+  onPaths: (paths: string[]) => void
+  /** Called with the ones that did not, so the product can say why. */
+  onReject?: (rejections: PathRejection[]) => void
 }
 
 export interface FileDropProps {
@@ -68,6 +125,25 @@ export interface FileDropProps {
   /** The `id` of the element that describes the field - the accepted types, the
    * size limit. */
   'aria-describedby'?: string
+  /** Drops from the desktop into a window that takes them before the page -
+   * Tauri's, with `dragDropEnabled`. `{ source: windowDrop, onPaths }`. */
+  desktop?: DesktopDrop
+}
+
+/** Whether a path matches an `accept` list. Only its extensions can be: a
+ * path carries no type. */
+function pathMatchesAccept(path: string, accept: string | undefined): boolean {
+  if (!accept) return true
+  const name = path.toLowerCase()
+  return accept
+    .split(',')
+    .map((entry) => entry.trim().toLowerCase())
+    .some((entry) => entry.startsWith('.') && name.endsWith(entry))
+}
+
+/** Whether a point in the page's pixels falls on the box, edges included. */
+function landsOn(box: DOMRect, x: number, y: number): boolean {
+  return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
 }
 
 /** Whether a file matches an `accept` list. Handles the three forms the
@@ -96,9 +172,11 @@ export function FileDrop({
   children,
   className,
   id,
+  desktop,
   ...aria
 }: FileDropProps) {
   const inputRef = useRef<HTMLInputElement>(null)
+  const zoneRef = useRef<HTMLDivElement>(null)
   const generatedId = useId()
   const inputId = id ?? generatedId
 
@@ -106,7 +184,52 @@ export function FileDrop({
    * them, so a boolean would flicker while the pointer moves across the zone's
    * own label. The depth counter is what makes "still inside" answerable. */
   const [depth, setDepth] = useState(0)
-  const over = depth > 0
+  /* The window's drag is a position rather than an enter and a leave on this
+   * element, so it is a boolean of its own: over this box, or not. */
+  const [desktopOver, setDesktopOver] = useState(false)
+  const over = depth > 0 || desktopOver
+
+  const takePaths = (paths: string[]) => {
+    if (!desktop) return
+    const accepted: string[] = []
+    const rejected: PathRejection[] = []
+    for (const path of paths) {
+      if (!pathMatchesAccept(path, accept)) rejected.push({ path, reason: 'type' })
+      else if (maxFiles !== undefined && accepted.length >= maxFiles) rejected.push({ path, reason: 'count' })
+      else accepted.push(path)
+    }
+    if (accepted.length) desktop.onPaths(accepted)
+    if (rejected.length) desktop.onReject?.(rejected)
+  }
+
+  /* Read when an event arrives rather than subscribed to: the props a product
+   * writes inline change on every render, and subscribing again each time
+   * would lose the events that land while one listener is taken down and the
+   * next put up. */
+  const hear = useEffectEvent((event: DesktopDropEvent) => {
+    if (event.type === 'leave' || disabled) {
+      setDesktopOver(false)
+      return
+    }
+    const box = zoneRef.current?.getBoundingClientRect()
+    const here = box !== undefined && landsOn(box, event.x, event.y)
+    if (event.type === 'drop') {
+      setDesktopOver(false)
+      if (here) takePaths(event.paths)
+      return
+    }
+    setDesktopOver(here)
+  })
+
+  const source = desktop?.source
+  useEffect(() => {
+    if (!source) return
+    const stop = source.subscribe((event) => hear(event))
+    return () => {
+      stop()
+      setDesktopOver(false)
+    }
+  }, [source])
 
   const take = useCallback(
     (list: FileList | null) => {
@@ -138,6 +261,7 @@ export function FileDrop({
 
   return (
     <div
+      ref={zoneRef}
       onDragEnter={(event) => {
         event.preventDefault()
         setDepth((d) => d + 1)

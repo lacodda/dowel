@@ -54,6 +54,7 @@ import { AlertSection } from './sections/alert'
 import { BannerSection } from './sections/banner'
 import { TagInputSection } from './sections/tag-input'
 import { FileDropSection } from './sections/file-drop'
+import { WindowDropSection } from './sections/window-drop'
 import { ColorFieldSection } from './sections/color-field'
 import { ActionBarSection } from './sections/action-bar'
 import { SaveStateSection } from './sections/save-state'
@@ -241,6 +242,7 @@ export const sections: Section[] = [
   { id: 'banner', title: 'Banner', render: () => <BannerSection /> },
   { id: 'tag-input', title: 'TagInput', render: () => <TagInputSection /> },
   { id: 'file-drop', title: 'FileDrop', render: () => <FileDropSection /> },
+  { id: 'window-drop', title: 'window-drop', kind: 'utility', render: () => <WindowDropSection /> },
   { id: 'color-field', title: 'ColorField', render: () => <ColorFieldSection /> },
   { id: 'action-bar', title: 'ActionBar', render: () => <ActionBarSection /> },
   { id: 'save-state', title: 'SaveState', render: () => <SaveStateSection /> },

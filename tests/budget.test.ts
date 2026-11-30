@@ -101,6 +101,15 @@ describe('what a primitive weighs', () => {
         'group the switches go in. Split, a product installs a ChipToggle and a Chip ' +
         'that disagree about padding and tone, which is the five recipes kilna had',
     },
+    /* Raised in v1.2 by the desktop path: a Tauri window takes a drop before
+     * the page, so the zone also hears the window's drag by position. */
+    'file-drop': {
+      ceiling: 5376,
+      because:
+        "two ways a drop arrives - the page's own events and the window's, by position - " +
+        'under one set of filters and one lit state. Split, the accept list would be read ' +
+        'in two files, and a zone on the desktop would light by one rule and take by another',
+    },
     tier: {
       ceiling: 8704,
       because:
@@ -732,6 +741,10 @@ describe('what a primitive drags in', () => {
     // it drives is Tauri's. A product without Tauri has no use for it and
     // does not install it; one with Tauri already has this package.
     'window-frame': ['@tauri-apps/api'],
+    // The window's drops, which are Tauri's. The second item to import it, and
+    // for the same reason: the one file a desktop product adds beside FileDrop,
+    // so a product in a browser installs neither the package nor this.
+    'window-drop': ['@tauri-apps/api', 'file-drop'],
     // Its own markup and a `<style>` of eight words for the sweep. No
     // dependency, because it runs before most of the application has loaded.
     splash: [],

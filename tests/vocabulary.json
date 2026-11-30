@@ -340,6 +340,7 @@
     "truncate",
     "virtual-grid",
     "virtual-list",
+    "window-drop",
     "window-frame",
     "wizard"
   ],

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
-import { FileDrop } from './file-drop'
+import { FileDrop, type DesktopDropEvent, type FileDropProps } from './file-drop'
 
 /** A file of a given type and size, without putting one on disk. */
 function file(name: string, type: string, size = 10) {
@@ -181,5 +181,241 @@ describe('FileDrop', () => {
       </FileDrop>,
     )
     unmount()
+  })
+})
+
+/*
+ * The desktop path: a window that takes the drop before the page (Tauri with
+ * `dragDropEnabled`). No DOM event reaches the zone; a source tells every zone
+ * about every drag, by position, and each keeps what lands on its own box.
+ */
+describe('FileDrop, on the desktop', () => {
+  /** A source a test can speak through, counting who listens. */
+  function source() {
+    const listeners = new Set<(event: DesktopDropEvent) => void>()
+    return {
+      listeners,
+      subscribe: vi.fn((listener: (event: DesktopDropEvent) => void) => {
+        listeners.add(listener)
+        return () => listeners.delete(listener)
+      }),
+      say(event: DesktopDropEvent) {
+        act(() => {
+          for (const listener of [...listeners]) listener(event)
+        })
+      },
+    }
+  }
+
+  /** Puts the zone's box at 100,100 - 300,200 in the page's pixels. jsdom lays
+   * nothing out, so the box is the one thing the test has to supply. */
+  function place(zone: Element, box = { left: 100, top: 100, right: 300, bottom: 200 }) {
+    zone.getBoundingClientRect = () =>
+      ({ ...box, x: box.left, y: box.top, width: box.right - box.left, height: box.bottom - box.top }) as DOMRect
+  }
+
+  function Zone(props: Partial<FileDropProps> & { desktop: FileDropProps['desktop'] }) {
+    return (
+      <FileDrop onFiles={vi.fn()} aria-label="Attachments" {...props}>
+        Drop here
+      </FileDrop>
+    )
+  }
+
+  it('hands over the paths dropped on its box', () => {
+    const window = source()
+    const onPaths = vi.fn()
+    const onReject = vi.fn()
+    const { container } = render(<Zone desktop={{ source: window, onPaths, onReject }} />)
+    place(container.firstElementChild!)
+
+    window.say({ type: 'drop', x: 150, y: 150, paths: ['/a/cover.png'] })
+    expect(onPaths).toHaveBeenCalledWith(['/a/cover.png'])
+    // Nothing was refused, so there is nothing to say.
+    expect(onReject).not.toHaveBeenCalled()
+  })
+
+  it('refuses quietly when the product asked to hear nothing about it', () => {
+    const window = source()
+    const onPaths = vi.fn()
+    const { container } = render(<Zone accept=".png" desktop={{ source: window, onPaths }} />)
+    place(container.firstElementChild!)
+
+    expect(() => window.say({ type: 'drop', x: 150, y: 150, paths: ['/a.txt'] })).not.toThrow()
+    expect(onPaths).not.toHaveBeenCalled()
+  })
+
+  it('goes dark when the window stops being heard', () => {
+    // A zone lit by a drag that then loses its source - the screen switched
+    // it off mid-drag - would stay lit for good: no leave will ever reach it.
+    const window = source()
+    const { container, rerender } = render(<Zone desktop={{ source: window, onPaths: vi.fn() }} />)
+    const zone = container.firstElementChild!
+    place(zone)
+    window.say({ type: 'over', x: 150, y: 150 })
+    expect(zone.className).toContain('border-accent')
+
+    rerender(<Zone desktop={undefined} />)
+    expect(zone.className).not.toContain('border-accent')
+    expect(window.listeners.size).toBe(0)
+  })
+
+  it('keeps out of a drop that landed elsewhere, so two zones never both take it', () => {
+    const window = source()
+    const left = vi.fn()
+    const right = vi.fn()
+    const { container } = render(
+      <>
+        <Zone desktop={{ source: window, onPaths: left }} />
+        <Zone desktop={{ source: window, onPaths: right }} />
+      </>,
+    )
+    const [first, second] = [...container.children]
+    place(first!, { left: 0, top: 0, right: 100, bottom: 100 })
+    place(second!, { left: 101, top: 0, right: 200, bottom: 100 })
+
+    window.say({ type: 'drop', x: 150, y: 50, paths: ['/a/cover.png'] })
+    expect(left).not.toHaveBeenCalled()
+    expect(right).toHaveBeenCalledTimes(1)
+  })
+
+  it('counts its edges as its own', () => {
+    // The position is a point; a drop on the border line is on the zone.
+    const window = source()
+    const onPaths = vi.fn()
+    const { container } = render(<Zone desktop={{ source: window, onPaths }} />)
+    place(container.firstElementChild!)
+
+    for (const [x, y] of [[100, 100], [300, 200], [100, 200], [300, 100]] as const) {
+      window.say({ type: 'drop', x, y, paths: ['/a.png'] })
+    }
+    expect(onPaths).toHaveBeenCalledTimes(4)
+    for (const [x, y] of [[99, 150], [301, 150], [150, 99], [150, 201]] as const) {
+      window.say({ type: 'drop', x, y, paths: ['/a.png'] })
+    }
+    expect(onPaths, 'took a drop outside its box').toHaveBeenCalledTimes(4)
+  })
+
+  it('lights while the drag is over its box, and only then', () => {
+    const window = source()
+    const { container } = render(<Zone desktop={{ source: window, onPaths: vi.fn() }} />)
+    const zone = container.firstElementChild!
+    place(zone)
+
+    window.say({ type: 'enter', x: 150, y: 150 })
+    expect(zone.className).toContain('border-accent')
+    window.say({ type: 'over', x: 50, y: 50 })
+    expect(zone.className, 'still lit after the drag moved off').not.toContain('border-accent')
+    window.say({ type: 'over', x: 200, y: 120 })
+    expect(zone.className).toContain('border-accent')
+    window.say({ type: 'leave' })
+    expect(zone.className, 'still lit after the drag left the window').not.toContain('border-accent')
+  })
+
+  it('goes dark when the drop lands', () => {
+    const window = source()
+    const { container } = render(<Zone desktop={{ source: window, onPaths: vi.fn() }} />)
+    const zone = container.firstElementChild!
+    place(zone)
+
+    window.say({ type: 'over', x: 150, y: 150 })
+    window.say({ type: 'drop', x: 150, y: 150, paths: ['/a.png'] })
+    expect(zone.className).not.toContain('border-accent')
+  })
+
+  it('matches a path by the extensions in accept, and refuses the rest with the reason', () => {
+    const window = source()
+    const onPaths = vi.fn()
+    const onReject = vi.fn()
+    const { container } = render(
+      <Zone accept="image/*, .PNG,.webp" desktop={{ source: window, onPaths, onReject }} />,
+    )
+    place(container.firstElementChild!)
+
+    window.say({ type: 'drop', x: 150, y: 150, paths: ['/a/one.png', '/a/two.WEBP', '/a/notes.txt'] })
+    expect(onPaths).toHaveBeenCalledWith(['/a/one.png', '/a/two.WEBP'])
+    expect(onReject).toHaveBeenCalledWith([{ path: '/a/notes.txt', reason: 'type' }])
+  })
+
+  it('takes no path for a type with no extension beside it', () => {
+    // A path has no type: let through unchecked, `image/*` would take a
+    // text file; refused, the product hears why and can list extensions.
+    const window = source()
+    const onPaths = vi.fn()
+    const onReject = vi.fn()
+    const { container } = render(<Zone accept="image/*" desktop={{ source: window, onPaths, onReject }} />)
+    place(container.firstElementChild!)
+
+    window.say({ type: 'drop', x: 150, y: 150, paths: ['/a/one.png'] })
+    expect(onPaths).not.toHaveBeenCalled()
+    expect(onReject).toHaveBeenCalledWith([{ path: '/a/one.png', reason: 'type' }])
+  })
+
+  it('takes every path when nothing is filtered', () => {
+    const window = source()
+    const onPaths = vi.fn()
+    const { container } = render(<Zone desktop={{ source: window, onPaths }} />)
+    place(container.firstElementChild!)
+
+    window.say({ type: 'drop', x: 150, y: 150, paths: ['/a/one', '/a/two.bin'] })
+    expect(onPaths).toHaveBeenCalledWith(['/a/one', '/a/two.bin'])
+  })
+
+  it('takes as many paths as it may and refuses the rest', () => {
+    const window = source()
+    const onPaths = vi.fn()
+    const onReject = vi.fn()
+    const { container } = render(<Zone maxFiles={1} desktop={{ source: window, onPaths, onReject }} />)
+    place(container.firstElementChild!)
+
+    window.say({ type: 'drop', x: 150, y: 150, paths: ['/a.png', '/b.png'] })
+    expect(onPaths).toHaveBeenCalledWith(['/a.png'])
+    expect(onReject).toHaveBeenCalledWith([{ path: '/b.png', reason: 'count' }])
+  })
+
+  it('takes nothing and lights nothing while disabled', () => {
+    const window = source()
+    const onPaths = vi.fn()
+    const { container } = render(<Zone disabled desktop={{ source: window, onPaths }} />)
+    const zone = container.firstElementChild!
+    place(zone)
+
+    window.say({ type: 'over', x: 150, y: 150 })
+    expect(zone.className).not.toContain('border-accent')
+    window.say({ type: 'drop', x: 150, y: 150, paths: ['/a.png'] })
+    expect(onPaths).not.toHaveBeenCalled()
+  })
+
+  it('subscribes once, whatever the product writes inline, and stops on unmount', () => {
+    // `desktop` is an object literal at most call sites, new on every render;
+    // subscribing again each time would drop the events that land between.
+    const window = source()
+    const { rerender, unmount } = render(<Zone desktop={{ source: window, onPaths: vi.fn() }} />)
+    rerender(<Zone desktop={{ source: window, onPaths: vi.fn() }} />)
+    rerender(<Zone desktop={{ source: window, onPaths: vi.fn() }} />)
+    expect(window.subscribe).toHaveBeenCalledTimes(1)
+    unmount()
+    expect(window.listeners.size).toBe(0)
+  })
+
+  it('hands a drop to the handler of the latest render', () => {
+    const window = source()
+    const first = vi.fn()
+    const latest = vi.fn()
+    const { container, rerender } = render(<Zone desktop={{ source: window, onPaths: first }} />)
+    rerender(<Zone desktop={{ source: window, onPaths: latest }} />)
+    place(container.firstElementChild!)
+
+    window.say({ type: 'drop', x: 150, y: 150, paths: ['/a.png'] })
+    expect(first).not.toHaveBeenCalled()
+    expect(latest).toHaveBeenCalledWith(['/a.png'])
+  })
+
+  it('leaves the browser path as it was', () => {
+    const window = source()
+    const onFiles = vi.fn()
+    render(<Zone onFiles={onFiles} desktop={{ source: window, onPaths: vi.fn() }} />)
+    fireEvent.drop(screen.getByText('Drop here').parentElement!, dropWith([file('a.txt', 'text/plain')]))
+    expect(onFiles).toHaveBeenCalledTimes(1)
   })
 })
