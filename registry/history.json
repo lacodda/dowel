@@ -295,6 +295,14 @@
       "version": "1.2.0",
       "changes": [
         {
+          "type": "fix",
+          "scope": "avatar",
+          "breaking": false,
+          "summary": "tuck a group's tiles by a quarter of their size",
+          "date": "2026-11-30",
+          "commit": "945ca0b231"
+        },
+        {
           "type": "feat",
           "scope": "avatar",
           "breaking": false,
