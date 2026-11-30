@@ -112,7 +112,10 @@ describe('Select', () => {
 
     await waitFor(() => expect(picked).toEqual(['pear']))
     await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull())
-  })
+    // The test's own limit has to hold the waits above: at the default five
+    // seconds the test was cut off while its first five-second wait was still
+    // allowed to run, and the weekly dry run of 23.11 failed on that alone.
+  }, 20_000)
 
   it('echoes the choice in the trigger, showing the placeholder until there is one', async () => {
     // `SelectValue` shows the raw *value* by default - `plum`, not `Plum`.
