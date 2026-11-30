@@ -342,6 +342,24 @@ test.describe('tooltip', () => {
   })
 })
 
+test.describe('avatar', () => {
+  test("says a tile's name under the pointer, goes on Escape, and adds no Tab stop for it", async ({ page }) => {
+    await open(page, 'avatar')
+    const things = row(page, 'a group of things - an icon, a tone of the palette, and the name in a tooltip')
+    const tile = things.getByRole('img', { name: 'Needs a look' }).first()
+    // A tile is a picture with a name, not a control: a table of works with
+    // four marks a row would be four Tab stops a row. The name is the tile's
+    // label, which is what a screen reader reads; the tooltip is the sighted
+    // pointer's half of it.
+    expect(await tile.evaluate((element) => element.tabIndex)).toBe(-1)
+    await tile.hover()
+    const tip = page.locator('[data-side]:not([role="presentation"])').filter({ hasText: /^Needs a look$/ })
+    await expect(tip).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(tip).toBeHidden()
+  })
+})
+
 test.describe('nav-rail', () => {
   test('names a collapsed destination in a tooltip when it has the focus', async ({ page }) => {
     await open(page, 'nav-rail')
