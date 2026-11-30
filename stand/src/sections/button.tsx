@@ -16,6 +16,18 @@ export function ButtonSection() {
         </Button>
       </Row>
 
+      <Row label="a pair of choices - the bordered danger beside a ghost, as in a row of the trash">
+        <Button variant="ghost" size="xs">
+          Restore
+        </Button>
+        <Button variant="danger-ghost" size="xs">
+          Delete for good
+        </Button>
+        <Button variant="danger-ghost" disabled>
+          Empty the trash
+        </Button>
+      </Row>
+
       <Row label="sizes - xs sits inside something, sm and md stand on the control rows">
         <Button variant="primary" size="xs">
           Extra small

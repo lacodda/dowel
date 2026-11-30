@@ -157,7 +157,7 @@ describe('styling', () => {
     // to the base, and no two may add the same thing.
     const base = buttonVariants({ variant: 'nonexistent' as never, size: 'nonexistent' as never })
 
-    const variants = ['primary', 'ghost', 'soft', 'danger', 'icon', 'link'] as const
+    const variants = ['primary', 'ghost', 'soft', 'danger', 'danger-ghost', 'icon', 'link'] as const
     const added = new Map(
       variants.map((variant) => [variant, buttonVariants({ variant, size: 'nonexistent' as never })]),
     )
@@ -176,6 +176,27 @@ describe('styling', () => {
     expect(new Set(sized.values()).size, 'two sizes draw the same').toBe(sizes.length)
   })
 
+  it("dresses the bordered danger in the ghost's outline and the danger's ink", () => {
+    // The pair it exists for: Restore and Delete for good, side by side in a
+    // row. With another border the two read as unrelated buttons; without the
+    // red the destructive one reads as the safe one.
+    const classes = (variant: 'ghost' | 'danger' | 'danger-ghost') =>
+      new Set(buttonVariants({ variant, size: 'nonexistent' as never }).split(/\s+/))
+    const ghost = classes('ghost')
+    const danger = classes('danger')
+    const bordered = classes('danger-ghost')
+    for (const border of ['border', 'border-line', 'not-data-disabled:hover:border-line-2']) {
+      expect(ghost.has(border)).toBe(true)
+      expect(bordered.has(border), `the outline lacks \`${border}\``).toBe(true)
+    }
+    for (const ink of ['text-bad', 'not-data-disabled:hover:bg-bad-soft']) {
+      expect(danger.has(ink)).toBe(true)
+      expect(bordered.has(ink), `the ink lacks \`${ink}\``).toBe(true)
+    }
+    // The ghost's quiet words would make it the safe-looking one of the two.
+    expect(bordered.has('text-dim')).toBe(false)
+  })
+
   it('does not light up under the pointer while disabled', async () => {
     // React will not fire the click either way, so a click test passes
     // regardless. What this guards is the rest of it: a disabled button that
@@ -185,7 +206,7 @@ describe('styling', () => {
     render(<Button disabled>Save</Button>)
     const button = screen.getByRole('button')
     expect(button.hasAttribute('data-disabled')).toBe(true)
-    for (const variant of ['primary', 'ghost', 'soft', 'danger', 'icon', 'link'] as const) {
+    for (const variant of ['primary', 'ghost', 'soft', 'danger', 'danger-ghost', 'icon', 'link'] as const) {
       const hovers = buttonVariants({ variant }).split(/\s+/).filter((c) => c.includes('hover:'))
       expect(hovers.length, `\`${variant}\` has no hover at all`).toBeGreaterThan(0)
       for (const hover of hovers) {
@@ -203,7 +224,7 @@ describe('styling', () => {
     // The rule the whole system rests on: a primitive never writes a raw
     // colour and never uses a `dark:` utility, because the theme swaps the
     // token underneath instead.
-    const everyCombination = (['primary', 'ghost', 'soft', 'danger', 'icon'] as const)
+    const everyCombination = (['primary', 'ghost', 'soft', 'danger', 'danger-ghost', 'icon'] as const)
       .flatMap((variant) =>
         SIZES.map((size) => buttonVariants({ variant, size })),
       )
@@ -298,7 +319,7 @@ describe('the icon inside', () => {
 
 describe('Button, for a reader and a keyboard', () => {
   it('passes axe in every variant', async () => {
-    for (const variant of ['primary', 'ghost', 'soft', 'danger'] as const) {
+    for (const variant of ['primary', 'ghost', 'soft', 'danger', 'danger-ghost'] as const) {
       const { unmount } = await expectNoA11yViolations(<Button variant={variant}>Save</Button>)
       unmount()
     }
