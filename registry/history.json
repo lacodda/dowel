@@ -292,6 +292,19 @@
   ],
   "avatar": [
     {
+      "version": "1.2.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "avatar",
+          "breaking": false,
+          "summary": "a group of things - an icon, a tone, a name in a tooltip",
+          "date": "2026-11-30",
+          "commit": "507759eb2c"
+        }
+      ]
+    },
+    {
       "version": "0.41.0",
       "changes": [
         {
@@ -550,6 +563,19 @@
     }
   ],
   "button": [
+    {
+      "version": "1.2.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "button",
+          "breaking": false,
+          "summary": "a bordered danger variant to stand beside a ghost",
+          "date": "2026-11-30",
+          "commit": "494a142dce"
+        }
+      ]
+    },
     {
       "version": "1.1.0",
       "changes": [
@@ -2219,6 +2245,19 @@
   ],
   "field-draft": [
     {
+      "version": "1.2.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "inline-field",
+          "breaking": false,
+          "summary": "wait for an async commit and keep the words when it fails",
+          "date": "2026-11-30",
+          "commit": "e9fa7caeca"
+        }
+      ]
+    },
+    {
       "version": "0.33.0",
       "changes": [
         {
@@ -2233,6 +2272,19 @@
     }
   ],
   "file-drop": [
+    {
+      "version": "1.2.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "file-drop",
+          "breaking": false,
+          "summary": "take drops from a Tauri window, through window-drop",
+          "date": "2026-11-30",
+          "commit": "6cdf97ff5d"
+        }
+      ]
+    },
     {
       "version": "0.41.0",
       "changes": [
@@ -2392,6 +2444,19 @@
     }
   ],
   "inline-field": [
+    {
+      "version": "1.2.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "inline-field",
+          "breaking": false,
+          "summary": "wait for an async commit and keep the words when it fails",
+          "date": "2026-11-30",
+          "commit": "e9fa7caeca"
+        }
+      ]
+    },
     {
       "version": "0.41.0",
       "changes": [
@@ -3863,6 +3928,19 @@
   ],
   "save-state": [
     {
+      "version": "1.2.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "inline-field",
+          "breaking": false,
+          "summary": "wait for an async commit and keep the words when it fails",
+          "date": "2026-11-30",
+          "commit": "e9fa7caeca"
+        }
+      ]
+    },
+    {
       "version": "0.20.0",
       "changes": [
         {
@@ -4095,6 +4173,19 @@
     }
   ],
   "section-nav": [
+    {
+      "version": "1.2.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "section-nav",
+          "breaking": false,
+          "summary": "set every described name semibold, the line under it quieter",
+          "date": "2026-11-30",
+          "commit": "f1a005288c"
+        }
+      ]
+    },
     {
       "version": "0.41.0",
       "changes": [
@@ -4800,6 +4891,19 @@
     }
   ],
   "table": [
+    {
+      "version": "1.2.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "table",
+          "breaking": false,
+          "summary": "keep the hairline under a sticky heading with it",
+          "date": "2026-11-30",
+          "commit": "bf4d4aaa2d"
+        }
+      ]
+    },
     {
       "version": "1.1.0",
       "changes": [
@@ -5919,6 +6023,21 @@
           "summary": "a long list, a deep one, and the facts beside them",
           "date": "2026-09-09",
           "commit": "4cbd42ec00"
+        }
+      ]
+    }
+  ],
+  "window-drop": [
+    {
+      "version": "1.2.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "file-drop",
+          "breaking": false,
+          "summary": "take drops from a Tauri window, through window-drop",
+          "date": "2026-11-30",
+          "commit": "6cdf97ff5d"
         }
       ]
     }

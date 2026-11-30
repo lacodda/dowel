@@ -1,6 +1,6 @@
 # dowel
 
-> The lacodda line design system: theme tokens and React primitives, distributed as a shadcn-compatible registry. Version 1.1.0.
+> The lacodda line design system: theme tokens and React primitives, distributed as a shadcn-compatible registry. Version 1.2.0.
 
 Components are copied into a project with `npx shadcn add <url>` rather than imported, so they become that project's own code. The theme is an npm package, `dowel-ui`. Every colour goes through a token and no component uses a `dark:` utility, so the same component is correct in both themes and in each product's accent.
 
@@ -35,7 +35,7 @@ Components are copied into a project with `npx shadcn add <url>` rather than imp
 - [BigCalendar](https://lacodda.github.io/dowel/components/big-calendar.md): A month at a time with what is on each day, filling the box it is given - a busy day folds into a count instead of growing.
 - [BigCalendarItem](https://lacodda.github.io/dowel/components/big-calendar-item.md): One thing on a day of a month view, in one line, in its own colour - a booking, a plan, or something that has happened.
 - [Breadcrumbs](https://lacodda.github.io/dowel/components/breadcrumbs.md): Where you are, as a trail rather than a word - the way back as links, the place you stand as text, and the middle folded away when it will not fit.
-- [Button](https://lacodda.github.io/dowel/components/button.md): The six buttons the products of the line actually reach for, on the vocabulary rather than on raw values.
+- [Button](https://lacodda.github.io/dowel/components/button.md): The seven buttons the products of the line actually reach for, on the vocabulary rather than on raw values.
 - [Calendar](https://lacodda.github.io/dowel/components/calendar.md): A month of days, built on Intl rather than on a date library - and a value that is a string, never a Date.
 - [calendar-math](https://lacodda.github.io/dowel/components/calendar-math.md): The date arithmetic under the Calendar, importable on its own - strings in, strings out, no Date and no library.
 - [Checkbox](https://lacodda.github.io/dowel/components/checkbox.md): A box, its tick, and the words next to it - including the dash that means "some of these".
@@ -139,6 +139,7 @@ Components are copied into a project with `npx shadcn add <url>` rather than imp
 - [Truncate](https://lacodda.github.io/dowel/components/truncate.md): Text that does not fit, cut with an ellipsis and still readable in full.
 - [VirtualGrid](https://lacodda.github.io/dowel/components/virtual-grid.md): Rows in columns, a hundred thousand of them, with one chosen - a window of rows, a keyboard that walks all of them, rows read by index, a heading that stands and a layer over the rows in view.
 - [VirtualList](https://lacodda.github.io/dowel/components/virtual-list.md): A hundred thousand rows that puts a screenful in the DOM, and keeps the scrollbar honest.
+- [window-drop](https://lacodda.github.io/dowel/components/window-drop.md): Files dragged onto a Tauri window from the desktop, as the source a FileDrop listens to.
 - [WindowFrame](https://lacodda.github.io/dowel/components/window-frame.md): The window's own frame for a window with no system frame - the title bar with its documents, the three buttons, drag and double-click, and the edges you resize by.
 - [Wizard](https://lacodda.github.io/dowel/components/wizard.md): A Stepper, the current step's content and Back / Next / Finish - with a check on every way forward, focus moved to each new step, and nothing lost on Back.
 

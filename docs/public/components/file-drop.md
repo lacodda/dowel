@@ -47,6 +47,23 @@ dropped file and the form the reader was filling in is simply gone. And the
 input's value is cleared after each change, without which choosing the same
 file twice in a row fires nothing the second time.
 
+**On the desktop, `desktop` is the way in.** A Tauri window with
+`dragDropEnabled` takes a drop from a folder before the page sees it, so no
+`drop` event reaches the zone. Give it the window's drops —
+`desktop={{ source: windowDrop, onPaths }}`, with `windowDrop` from
+[window-drop](/dowel/components/window-drop/) — and the zone lights while the
+drag is over its own box and hands over the paths that land on it. One prop
+rather than two, so a zone cannot listen without saying what it takes; and the
+only file that imports Tauri is window-drop, so a product in a browser pays for
+none of it.
+
+A path has no type and no size until something reads the disk. On that path
+`accept` is matched by its **extensions** alone and `maxSize` is not checked:
+list the extensions you want beside any type (`image/*,.png,.jpg,.webp`) and
+check a size when you open the file. A type with no extension beside it takes no
+path — each one comes back to `desktop.onReject` with the reason `type`, rather
+than being let through unchecked. `maxFiles` holds on both paths.
+
 **The lit state counts enters and leaves rather than toggling.** `dragleave`
 fires when the pointer crosses onto a *child* of the zone, so a zone that
 toggled on it flickers as the pointer moves over its own text — the commonest
@@ -69,3 +86,4 @@ defect in hand-written drop zones.
 | `aria-label` | `string` |  | Names the field for a screen reader, when there is no visible label. |
 | `aria-labelledby` | `string` |  | The `id` of the element that names the field, when it is not the zone's own text. |
 | `aria-describedby` | `string` |  | The `id` of the element that describes the field - the accepted types, the size limit. |
+| `desktop` | `DesktopDrop` |  | Drops from the desktop into a window that takes them before the page - Tauri's, with `dragDropEnabled`. `{ source: windowDrop, onPaths }`. |

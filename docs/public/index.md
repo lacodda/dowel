@@ -21,12 +21,12 @@ the steps it has, what a component will and will not do for you.
 
 ## Status
 
-**v1.1.0.** The theme and its scales, an accent for each of the nineteen
+**v1.2.0.** The theme and its scales, an accent for each of the nineteen
 products of the line, [every colour of each resolved](/dowel/reference/palettes/)
 for a product that does not draw with a browser - as JSON and as a Rust
 module, from one generator - the line's
 [marks](/dowel/components/product-mark/) at the level their size calls for, and
-a hundred and twenty primitives, each with a page of its own on
+a hundred and twenty-one primitives, each with a page of its own on
 [the stand](/dowel/stand/), which remembers the theme, the accent and the
 density you left it in, and measures the contrast of whichever you chose; each
 page ends with what axe found on it, in both themes, and the history of its

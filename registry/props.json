@@ -423,6 +423,12 @@
         "name": "Avatar",
         "props": [
           {
+            "name": "tone",
+            "type": "neutral | accent | good | warn | bad | info",
+            "default": "'neutral'",
+            "variant": true
+          },
+          {
             "name": "size",
             "type": "xs | sm | md | lg | xl",
             "default": "'md'",
@@ -468,7 +474,7 @@
       },
       {
         "name": "AvatarGroup",
-        "description": "A row of faces, overlapping, with a count for the rest.",
+        "description": "A row of faces - or of things - overlapping, with a count for the rest.",
         "props": [
           {
             "name": "max",
@@ -478,9 +484,9 @@
           },
           {
             "name": "people",
-            "type": "{ name: string; src?: string | undefined; }[]",
+            "type": "AvatarGroupItem[]",
             "required": true,
-            "description": "The people. Given as data rather than as children, because the group has to know how many there are to say how many are hidden."
+            "description": "The tiles - people, or things. Given as data rather than as children, because the group has to know how many there are to say how many are hidden."
           },
           {
             "name": "size",
@@ -888,7 +894,7 @@
         "props": [
           {
             "name": "variant",
-            "type": "primary | ghost | soft | danger | icon | link",
+            "type": "primary | ghost | soft | danger | danger-ghost | icon | link",
             "default": "'ghost'",
             "variant": true
           },
@@ -3277,6 +3283,11 @@
             "name": "aria-describedby",
             "type": "string",
             "description": "The `id` of the element that describes the field - the accepted types, the size limit."
+          },
+          {
+            "name": "desktop",
+            "type": "DesktopDrop",
+            "description": "Drops from the desktop into a window that takes them before the page - Tauri's, with `dragDropEnabled`. `{ source: windowDrop, onPaths }`."
           }
         ],
         "inherits": []
@@ -3592,9 +3603,9 @@
           },
           {
             "name": "onCommit",
-            "type": "(value: string | null) => boolean | void",
+            "type": "(value: string | null) => CommitAnswer",
             "required": true,
-            "description": "Called once, with the parsed value, when a change is kept. Return `false` to refuse it - a server that said no - and the field goes back to the stored value."
+            "description": "Called once, with the parsed value, when a change is kept. Return `false` to refuse it - a server that said no - and the field goes back to the stored value. Return a promise to have the field wait: a promise of `false` refuses the same way, and one that rejects leaves what was typed in the box, marked as not saved, to try again."
           },
           {
             "name": "codec",
@@ -5482,8 +5493,24 @@
         "description": "The indicator itself.",
         "props": [
           {
+            "name": "onRetry",
+            "type": "() => void",
+            "requiredWith": [
+              "retryLabel"
+            ],
+            "description": "Try the failed save again: a button beside the words of a failure."
+          },
+          {
+            "name": "retryLabel",
+            "type": "string",
+            "requiredWith": [
+              "onRetry"
+            ],
+            "description": "The button's words - \"Try again\". Required with `onRetry`."
+          },
+          {
             "name": "status",
-            "type": "idle | saving | saved",
+            "type": "idle | saving | saved | failed",
             "required": true,
             "description": "What to show. Usually from `useSaveStatus`."
           },
@@ -5496,6 +5523,11 @@
             "name": "savedLabel",
             "type": "ReactNode",
             "description": "What to say once it is saved."
+          },
+          {
+            "name": "failedLabel",
+            "type": "ReactNode",
+            "description": "What to say when the save failed - \"Not saved\". Without it a failure is not drawn here, for a product that says it elsewhere."
           },
           {
             "name": "className",
@@ -6860,7 +6892,7 @@
             "name": "sticky",
             "type": "boolean",
             "default": "false",
-            "description": "Keep the heading in view while the body scrolls under it."
+            "description": "Keep the heading in view while the body scrolls under it, with a hairline under it that moves with it."
           }
         ],
         "inherits": [

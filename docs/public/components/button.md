@@ -15,8 +15,11 @@ Every variant, size and state - in either theme, and in the accent of any produc
 `primary` is the one action a screen is about — one per screen, or it is not
 primary. `ghost` is the default and the quiet one. `soft` is for something
 already chosen. `danger` is destructive, and stays quiet until hovered, because
-a red button is not a warning if everything is red. `icon` is a glyph alone,
-and needs an `aria-label`.
+a red button is not a warning if everything is red. `danger-ghost` is the same in
+the ghost's outline, for the place where it stands beside a ghost as the other of
+two choices — Restore and Delete for good in a row of the trash; bare, the danger
+button reads as a link there rather than as a button of the same rank. `icon` is
+a glyph alone, and needs an `aria-label`.
 
 `link` reads as a link — "Show all", "Undo", "Open →" in a widget's header or a
 line of text — and still acts rather than goes. **It takes no size**: it sits in
@@ -160,7 +163,7 @@ list is correct in both themes and in every product's accent — there are no
 
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
-| `variant` | `primary \| ghost \| soft \| danger \| icon \| link` | `'ghost'` |  |
+| `variant` | `primary \| ghost \| soft \| danger \| danger-ghost \| icon \| link` | `'ghost'` |  |
 | `size` | `xs \| sm \| md \| icon-xs \| icon-sm \| icon-md` | `'md'` |  |
 | `disabledReason` | `string` |  | Why the button cannot be pressed, in the product's words - read only while `disabled`. |
 | `render` | `RenderProp<Record<string, unknown>>` |  | Render something else with the button's clothes on - a link, most often. |

@@ -58,7 +58,11 @@ row's `title` as well, so the whole name is there on hover.
 **A section can say what it holds.** `description` is a line under the label —
 "Theme, language, start screen" — so a reader chooses a section by its
 contents rather than guessing from one word. It is cut at two lines, for the
-same reason the label is cut at one.
+same reason the label is cut at one. With descriptions, every name is set
+semibold in the text's ink and the description is the quieter line under it:
+the column is read by its names, so they all carry the weight, and the current
+section is told by its tint and `aria-current` rather than by being the only
+bold one.
 
 **The heading is the other half.** `SectionHeading` is the title and the
 one-line hint above a section's body, so the column and the page it opens are

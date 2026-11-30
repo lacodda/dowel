@@ -47,6 +47,14 @@ be written at all; unreadable text is never handed to `onCommit`.
 **`onCommit` can refuse** by returning `false` — a server that said no — and the
 box goes back to what is stored.
 
+**`onCommit` can answer later**, with a promise. While it is out the box is
+`aria-busy`, and a refetch of the old value does not take the words back. A
+promise of `false` refuses like a plain `false`. A promise that rejects keeps
+the words in the box with `data-failed` on it, and the next Enter or leaving
+tries them again; the mark goes when the reader types, takes the words back with
+Escape, or the store comes to hold exactly what the box does. Only the latest
+attempt settles the box: a slow answer to an older one changes nothing.
+
 **Enter leaves the field**, which writes it — except with `multiline`, where
 Enter is a new line, and never while an input method is composing, where Enter
 picks the candidate.
@@ -60,9 +68,9 @@ the hook only wires it. Use it directly for a field the hook does not fit.
 ```ts
 useFieldDraft(
   value: string,
-  onCommit: (text: string) => boolean | void,
+  onCommit: (text: string) => boolean | void | Promise<boolean | void>,
   options?: { multiline?: boolean; readable?: (text: string) => boolean },
-): { value, 'aria-invalid', onFocus, onChange, onBlur, onKeyDown }
+): { value, 'aria-invalid', 'aria-busy', 'data-failed', onFocus, onChange, onBlur, onKeyDown }
 
 stepDraft(state: DraftState, event: DraftEvent): { state: DraftState; commit: string | null }
 startDraft(stored: string): DraftState
@@ -75,3 +83,7 @@ startDraft(stored: string): DraftState
 | `refuse` | Enter on unreadable text: keep it, mark it |
 | `escape` | Put back what is stored |
 | `leave` | Write the text if it changed |
+| `pending` | The write answered with a promise |
+| `saved` | The promise kept it |
+| `refused` | The promise answered `false`: back to what is stored, unless the words have changed since |
+| `failed` | The promise rejected: keep the words, mark them, try them again on the next leave |

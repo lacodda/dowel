@@ -58,6 +58,21 @@ A product's own — a key signature, a tempo range — is two functions:
 **`onCommit` can refuse.** Return `false` — a server that said no — and the
 field goes back to the stored value.
 
+**`onCommit` can take its time.** Return the product's own promise and the field
+waits for it: `aria-busy` while it is out, and a refetch of the old value in the
+meantime does not put the old text back. A promise of `false` refuses, the same
+as a plain `false`. A promise that **rejects** — the network, a server that fell
+over — leaves what was typed in the box, drawn in the colour of a failure, and
+the next Enter tries the same words again. Pair it with
+[SaveState](/dowel/components/save-state/)'s `failed` to say so in words.
+
+```tsx
+const save = useMutation({ mutationFn: (bpm: number | null) => api.patch(work.id, { bpm }) })
+
+<InlineField label={t('bpm')} codec={numberCodec} value={work.bpm} onCommit={(bpm) => save.mutateAsync(bpm)} />
+<SaveState status={useSaveStatus(save.isPending, save.isError)} failedLabel={t('save.failed')} />
+```
+
 **A cell under a column header** takes `labelHidden`: the caption stays the
 input's name for a reader and leaves the screen, because the header already
 says it.
@@ -72,5 +87,5 @@ says it.
 | `disabled` | `boolean` |  | Shows the value and refuses to edit it. |
 | `className` | `string` |  |  |
 | `value` (required) | `string \| null` |  | The stored value; `null` for none. |
-| `onCommit` (required) | `(value: string \| null) => boolean \| void` |  | Called once, with the parsed value, when a change is kept. Return `false` to refuse it - a server that said no - and the field goes back to the stored value. |
+| `onCommit` (required) | `(value: string \| null) => CommitAnswer` |  | Called once, with the parsed value, when a change is kept. Return `false` to refuse it - a server that said no - and the field goes back to the stored value. Return a promise to have the field wait: a promise of `false` refuses the same way, and one that rejects leaves what was typed in the box, marked as not saved, to try again. |
 | `codec` | `Codec<string>` |  | How the value is read from the text and spelled back. Left out, the value is plain text. |
