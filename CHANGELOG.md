@@ -2,6 +2,31 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.2.0] - 2026-11-30
+
+### Bug Fixes
+- Keep the hairline under a sticky heading with it
+- Tuck a group's tiles by a quarter of their size
+
+### Build
+- Regenerate the registry, v1.2 snapshot, props and llms
+- Regenerate the accessibility reference and the history
+
+### Documentation
+- Count a hundred and twenty-one primitives
+
+### Features
+- A bordered danger variant to stand beside a ghost
+- Set every described name semibold, the line under it quieter
+- Take drops from a Tauri window, through window-drop
+- Wait for an async commit and keep the words when it fails
+- A group of things - an icon, a tone, a name in a tooltip
+
+### Testing
+- Drive a group's tooltip in the keyboard contract
+- Let the keyboard test outlast its own waits under load
+- Record the baselines and the accessibility report
+
 ## [1.1.0] - 2026-11-23
 
 ### Bug Fixes
