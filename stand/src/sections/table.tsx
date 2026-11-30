@@ -164,7 +164,7 @@ export function TableSection() {
         </TableScroll>
       </Row>
 
-      <Row label="a sticky heading - scroll the box, the heading stays">
+      <Row label="a sticky heading - scroll the box, the heading and the line under it stay">
         <div tabIndex={0} role="region" aria-label="Recent works" className="h-48 w-64 overflow-y-auto rounded-md border border-line">
           <Table>
             <TableHead sticky>

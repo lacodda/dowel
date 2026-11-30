@@ -98,6 +98,14 @@ height; switched on by default it would silently do nothing in the common case
 on, the heading takes its own background: transparent, it would have the rows
 sliding visibly beneath its text.
 
+**A sticky heading draws its own hairline.** Under `border-collapse` a row's
+border belongs to the table's grid, not to the row: put `border-b` on a sticky
+heading's row and the heading sticks while the line scrolls away with the first
+row. So a sticky heading clears its rows' borders and paints the line at the
+foot of each heading cell, where it travels with the cell. It is painted as a
+background image, so a held corner cell can still set its own ground colour and
+its own shadow — write neither a border nor a line on the heading row yourself.
+
 **`numeric` on a cell** right-aligns it and sets tabular figures. It is a prop
 rather than a class the caller adds because a column of numbers that is not
 aligned is the commonest defect in a table, and the one nobody files a bug

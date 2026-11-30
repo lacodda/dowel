@@ -314,9 +314,29 @@ describe('the shell', () => {
     expect(head?.className).toContain('[z-index:var(--z-sticky)]')
   })
 
+  it("draws a sticky heading's hairline on its cells, where it sticks with them", () => {
+    // Under border-collapse a row's border belongs to the table's grid and
+    // stays behind when the heading sticks. The line has to be painted by the
+    // cells, and the row's own border cleared, or a heading at rest carries
+    // two lines and a heading in flight carries none.
+    const { container } = render(<Example sticky />)
+    const head = container.querySelector('thead')?.className ?? ''
+    expect(head).toContain('[&_tr]:border-b-0')
+    expect(head).toContain(
+      '[&_th]:[background-image:linear-gradient(var(--color-line),var(--color-line))]',
+    )
+    expect(head).toContain('[&_th]:[background-size:100%_1px]')
+    expect(head).toContain('[&_th]:[background-position:bottom]')
+    expect(head).toContain('[&_th]:[background-repeat:no-repeat]')
+  })
+
   it('does not stick unless asked', () => {
     const { container } = render(<Example />)
-    expect(container.querySelector('thead')?.className).not.toContain('sticky')
+    const head = container.querySelector('thead')?.className ?? ''
+    expect(head).not.toContain('sticky')
+    // A heading that scrolls with the table keeps the row's border model:
+    // nothing moves, so nothing needs repainting.
+    expect(head).not.toContain('background-image')
   })
 
   it('carries no colour outside the vocabulary', () => {

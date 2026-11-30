@@ -142,6 +142,34 @@ test.describe('Dialog', () => {
   })
 })
 
+test.describe('Table', () => {
+  test('keeps the hairline under a sticky heading while the rows scroll under it', async ({ page }) => {
+    // kilna drew `border-b border-line` on its heading row. Under
+    // border-collapse that border is the table's, not the row's: the heading
+    // stuck and the line scrolled away with the first row.
+    await page.goto('./table')
+    const region = page.getByRole('region', { name: 'Recent works' })
+    const head = region.locator('thead')
+    await region.evaluate((element) => {
+      element.scrollTop = 120
+    })
+    const [frame, stuck] = [await box(region), await box(head)]
+    expect(Math.abs(stuck.y - frame.y), 'the heading did not stick').toBeLessThanOrEqual(1)
+
+    const drawn = await head.evaluate((thead) => ({
+      rows: [...thead.querySelectorAll('tr')].map((row) => getComputedStyle(row).borderBottomWidth),
+      cells: [...thead.querySelectorAll('th')].map((cell) => {
+        const style = getComputedStyle(cell)
+        return [style.backgroundImage.startsWith('linear-gradient'), style.backgroundSize, style.backgroundPositionY]
+      }),
+    }))
+    // No border on the row: it would stay behind, and at rest it doubles the line.
+    expect(drawn.rows.every((width) => width === '0px'), 'a heading row still draws a border').toBe(true)
+    // Every cell paints the line at its own foot, so it moves with the cell.
+    for (const cell of drawn.cells) expect(cell).toEqual([true, '100% 1px', '100%'])
+  })
+})
+
 test.describe('Baseline', () => {
   test('stands on the plot at its value, among the bars and not above them', async ({ page }) => {
     // kasl-server measured a median twenty-two pixels high at 390px (the frame's
