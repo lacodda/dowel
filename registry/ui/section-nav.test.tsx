@@ -161,6 +161,29 @@ describe('SectionNav, told more', () => {
     expect(screen.getByRole('button', { name: /General.*Theme, language/ })).toBeDefined()
   })
 
+  it('sets every name semibold in the ink of the text, and the description quieter', () => {
+    // The mockup's column: names read first, each one, and the line under
+    // it is the quieter voice. Bold on the current row alone left the other
+    // names in the description's grey.
+    render(<SectionNav label="Settings" items={described} activeId="general" />)
+    for (const name of ['General', 'Data']) {
+      const label = screen.getByText(name).className
+      expect(label, `${name} is not semibold`).toContain('font-semibold')
+      expect(label, `${name} is in the description's grey`).toContain('text-text')
+    }
+    for (const line of ['Theme, language, start screen', 'Backups and the trash']) {
+      const description = screen.getByText(line).className
+      expect(description).toContain('text-dim')
+      expect(description).not.toContain('font-semibold')
+    }
+  })
+
+  it('tells the current row by its tint, not its weight', () => {
+    render(<SectionNav label="Settings" items={described} activeId="data" />)
+    expect(screen.getByText('Data').className).toBe(screen.getByText('General').className)
+    expect(screen.getByRole('button', { name: /Data/ }).className).toContain('bg-accent-soft')
+  })
+
   it('cuts a description at two lines, so the rows stay a list', () => {
     render(<SectionNav label="Settings" items={described} />)
     expect(screen.getByText('Backups and the trash').className).toContain('line-clamp-2')
