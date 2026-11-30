@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { Avatar, AvatarGroup, initialsOf } from './avatar'
 import { expectNoA11yViolations } from '../../tests/a11y'
@@ -81,6 +82,40 @@ describe('Avatar', () => {
     expect(className).not.toMatch(/#[0-9a-f]{3,8}\b/i)
   })
 
+  it('takes a tone of the palette when the caller names one, and only then', () => {
+    // A mark in the hue its profile named: chosen, never computed from the name.
+    const toned = render(<Avatar name="Needs a look" tone="warn" />)
+    const className = toned.container.firstElementChild?.className ?? ''
+    expect(className).toContain('bg-warn-soft')
+    expect(className).toContain('text-warn')
+    expect(className).not.toContain('bg-soft')
+    toned.unmount()
+    for (const [tone, ground] of [
+      ['accent', 'bg-accent-soft'],
+      ['good', 'bg-good-soft'],
+      ['bad', 'bg-bad-soft'],
+      ['info', 'bg-info-soft'],
+    ] as const) {
+      const { container, unmount } = render(<Avatar name="Mark" tone={tone} />)
+      expect(container.firstElementChild?.className, tone).toContain(ground)
+      unmount()
+    }
+  })
+
+  it('sizes an icon it is given by the size of the tile, unless the icon says its own', () => {
+    for (const [size, step] of [
+      ['xs', 'size-3'],
+      ['sm', 'size-3.5'],
+      ['md', 'size-4'],
+      ['lg', 'size-5'],
+      ['xl', 'size-7'],
+    ] as const) {
+      const { container, unmount } = render(<Avatar name="Mark" size={size} fallback={<svg />} />)
+      expect(container.firstElementChild?.className, size).toContain(`[&_svg:not([class*=size-])]:${step}`)
+      unmount()
+    }
+  })
+
   it('lets the caller win a conflict', () => {
     const { container } = render(<Avatar name="Ada Lovelace" className="rounded-none" />)
     const className = container.firstElementChild?.className ?? ''
@@ -143,7 +178,76 @@ describe('AvatarGroup', () => {
     expect(screen.getByRole('group', { name: 'Assignees' })).toBeDefined()
   })
 
-  it('passes the accessibility gate', async () => {
-    await expectNoA11yViolations(<AvatarGroup people={people} max={3} label="Assignees" />)
+  it('draws a thing with its icon and its tone', () => {
+    render(
+      <AvatarGroup
+        people={[
+          { name: 'The good one', fallback: <svg data-testid="star" />, tone: 'good' },
+          { name: 'Working on it', fallback: <svg data-testid="clock" />, tone: 'warn' },
+        ]}
+      />,
+    )
+    const [good, working] = screen.getAllByRole('img')
+    expect(good!.getAttribute('aria-label')).toBe('The good one')
+    expect(good!.className).toContain('bg-good-soft')
+    expect(working!.className).toContain('bg-warn-soft')
+    expect(screen.getByTestId('star')).toBeDefined()
+    expect(screen.getByTestId('clock')).toBeDefined()
+  })
+
+  it('says each tile’s name in a tooltip, on hover', async () => {
+    // Initials are not a name and an icon is not a word.
+    const user = userEvent.setup()
+    render(<AvatarGroup people={[{ name: 'Working on it', fallback: <svg /> }, { name: 'Alan Turing' }]} />)
+    await user.hover(screen.getByRole('img', { name: 'Working on it' }))
+    expect(await screen.findByText('Working on it', { selector: ':not([role="img"])' })).toBeDefined()
+  })
+
+  it('cuts a notch out of every tile the one before it overlaps, and none out of the first', () => {
+    // A ring in the page's colour cut a clean edge only on the page's ground:
+    // in a raised table row or a hovered one it was a band of the wrong
+    // colour. A notch is transparent, so any ground shows through it.
+    const { container } = render(<AvatarGroup people={people} max={3} size="md" />)
+    const tiles = [...container.querySelectorAll('[role="img"]')] as HTMLElement[]
+    const count = screen.getByText('+2') as HTMLElement
+    expect(tiles[0]!.style.maskImage).toBe('')
+    for (const tile of [tiles[1]!, tiles[2]!, count]) {
+      expect(tile.style.maskImage).toContain('radial-gradient')
+      // A md tile is 8 steps: the one in front is centred 2 - 4 = -2 steps
+      // from this tile's left edge, and cut at its radius of 4 steps plus 2px.
+      expect(tile.style.maskImage).toContain('calc(var(--spacing) * -2) 50%')
+      expect(tile.style.maskImage).toContain('transparent calc(var(--spacing) * 4 + 2px)')
+    }
+    for (const tile of [...tiles, count]) expect(tile.className).not.toMatch(/\bring-/)
+  })
+
+  it('measures the notch by the size of the tiles', () => {
+    for (const [size, centre, radius] of [
+      ['xs', -0.5, 2.5],
+      ['sm', -1, 3],
+      ['lg', -3, 5],
+      ['xl', -5, 7],
+    ] as const) {
+      const { container, unmount } = render(<AvatarGroup people={people} max={2} size={size} />)
+      const second = container.querySelectorAll('[role="img"]')[1] as HTMLElement
+      expect(second.style.maskImage, size).toContain(`calc(var(--spacing) * ${centre}) 50%`)
+      expect(second.style.maskImage, size).toContain(`transparent calc(var(--spacing) * ${radius} + 2px)`)
+      unmount()
+    }
+  })
+
+  it('draws a count alone with nothing to tuck under', () => {
+    render(<AvatarGroup people={people} max={0} />)
+    const count = screen.getByText('+5') as HTMLElement
+    expect(count.className).not.toContain('-ml-2')
+    expect(count.style.maskImage).toBe('')
+  })
+
+  it('passes the accessibility gate, for people and for things', async () => {
+    const faces = await expectNoA11yViolations(<AvatarGroup people={people} max={3} label="Assignees" />)
+    faces.unmount()
+    await expectNoA11yViolations(
+      <AvatarGroup label="Marks" people={[{ name: 'The good one', fallback: <svg aria-hidden />, tone: 'good' }]} />,
+    )
   })
 })

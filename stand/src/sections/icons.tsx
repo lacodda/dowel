@@ -72,3 +72,39 @@ export function MoreIcon(props: IconProps) {
     </Lucide>
   )
 }
+
+export function StarIcon(props: IconProps) {
+  return (
+    <Lucide name="star" {...props}>
+      <path d="M11.5 2.3a.6.6 0 0 1 1 0l2.6 5.3 5.8.8a.6.6 0 0 1 .3 1l-4.2 4.1 1 5.8a.6.6 0 0 1-.9.6L12 17.2l-5.2 2.7a.6.6 0 0 1-.9-.6l1-5.8-4.2-4.1a.6.6 0 0 1 .3-1l5.8-.8z" />
+    </Lucide>
+  )
+}
+
+export function EyeIcon(props: IconProps) {
+  return (
+    <Lucide name="eye" {...props}>
+      <path d="M2.1 12.3a1 1 0 0 1 0-.6 10.8 10.8 0 0 1 19.8 0 1 1 0 0 1 0 .6 10.8 10.8 0 0 1-19.8 0" />
+      <circle cx="12" cy="12" r="3" />
+    </Lucide>
+  )
+}
+
+export function ClockIcon(props: IconProps) {
+  return (
+    <Lucide name="clock" {...props}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </Lucide>
+  )
+}
+
+export function BoxIcon(props: IconProps) {
+  return (
+    <Lucide name="archive" {...props}>
+      <rect width="20" height="5" x="2" y="3" rx="1" />
+      <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+      <path d="M10 12h4" />
+    </Lucide>
+  )
+}

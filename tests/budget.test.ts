@@ -101,6 +101,14 @@ describe('what a primitive weighs', () => {
         'group the switches go in. Split, a product installs a ChipToggle and a Chip ' +
         'that disagree about padding and tone, which is the five recipes kilna had',
     },
+    /* Raised in v1.2 by the group that draws things as well as people. */
+    avatar: {
+      ceiling: 4864,
+      because:
+        'the group now draws things - an icon, a tone of the palette, a name in a tooltip - and cuts a ' +
+        'notch where tiles overlap instead of a ring in one ground colour. The notch is arithmetic on the ' +
+        'tile sizes declared beside it; in another file the two would drift and the cut would miss its tile',
+    },
     /* Raised in v1.2 by the save that answers later. */
     'field-draft': {
       ceiling: 5120,
@@ -771,7 +779,8 @@ describe('what a primitive drags in', () => {
     // initials are one function, and deriving a colour from the name - which
     // is what an avatar library brings - is the thing this deliberately does
     // not do.
-    avatar: ['class-variance-authority'],
+    // The tooltip each tile of a group says its name in, since v1.2.
+    avatar: ['class-variance-authority', 'tooltip'],
     // A circle and a word. The variants carry the status vocabulary, which is
     // exactly what `cva` is for and is the whole component.
     'status-dot': ['class-variance-authority'],
