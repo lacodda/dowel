@@ -1,6 +1,36 @@
 {
   "axe": "4.14.1",
   "rules": {
+    "aria-allowed-attr": {
+      "help": "Elements must only use supported ARIA attributes",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
+    "aria-conditional-attr": {
+      "help": "ARIA attributes must be used as specified for the element's role",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
+    "aria-prohibited-attr": {
+      "help": "Elements must only use permitted ARIA attributes",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
+    "aria-valid-attr": {
+      "help": "ARIA attributes must conform to valid names",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
+    "aria-valid-attr-value": {
+      "help": "ARIA attributes must conform to valid values",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
     "autocomplete-valid": {
       "help": "autocomplete attribute must be used correctly",
       "criteria": [
@@ -75,6 +105,11 @@
   },
   "dark": {
     "passes": [
+      "aria-allowed-attr",
+      "aria-conditional-attr",
+      "aria-prohibited-attr",
+      "aria-valid-attr",
+      "aria-valid-attr-value",
       "autocomplete-valid",
       "color-contrast",
       "duplicate-id-aria",
@@ -94,6 +129,11 @@
   },
   "light": {
     "passes": [
+      "aria-allowed-attr",
+      "aria-conditional-attr",
+      "aria-prohibited-attr",
+      "aria-valid-attr",
+      "aria-valid-attr-value",
       "autocomplete-valid",
       "color-contrast",
       "duplicate-id-aria",

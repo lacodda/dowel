@@ -23,6 +23,12 @@
         "4.1.2"
       ]
     },
+    "aria-hidden-focus": {
+      "help": "ARIA hidden element must not be focusable or contain focusable elements",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
     "aria-prohibited-attr": {
       "help": "Elements must only use permitted ARIA attributes",
       "criteria": [
@@ -101,6 +107,7 @@
       "aria-allowed-role",
       "aria-conditional-attr",
       "aria-deprecated-role",
+      "aria-hidden-focus",
       "aria-prohibited-attr",
       "aria-required-attr",
       "aria-roles",
@@ -123,6 +130,7 @@
       "aria-allowed-role",
       "aria-conditional-attr",
       "aria-deprecated-role",
+      "aria-hidden-focus",
       "aria-prohibited-attr",
       "aria-required-attr",
       "aria-roles",
