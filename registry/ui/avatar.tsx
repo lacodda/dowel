@@ -198,11 +198,21 @@ export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
   label?: string
 }
 
-/** How many spacing steps wide each size's tile is - its `size-*` above. */
-const TILE_STEPS = { xs: 5, sm: 6, md: 8, lg: 10, xl: 14 } as const
-
-/** How far each tile tucks under the one before it, in spacing steps: `-ml-2`. */
-const OVERLAP_STEPS = 2
+/**
+ * Each size's tile in spacing steps - its `size-*` above - and how far it
+ * tucks under the one before it, with the class that says so.
+ *
+ * The overlap is about a quarter of the tile. It was 8px at every size, which
+ * left a 20px tile half hidden: fine for initials, but an icon - a mark - was
+ * cut through its middle, and kilna drew its marks with 6px by hand.
+ */
+const TILES = {
+  xs: { steps: 5, overlap: 1.5, tuck: '-ml-1.5' },
+  sm: { steps: 6, overlap: 1.5, tuck: '-ml-1.5' },
+  md: { steps: 8, overlap: 2, tuck: '-ml-2' },
+  lg: { steps: 10, overlap: 2.5, tuck: '-ml-2.5' },
+  xl: { steps: 14, overlap: 3.5, tuck: '-ml-3.5' },
+} as const
 
 /**
  * The notch a tile cuts out of itself where the tile before it overlaps, with
@@ -221,9 +231,9 @@ const OVERLAP_STEPS = 2
  * cut away. Spelled in spacing steps, as the sizes are, so it stays exact at
  * any root font size. The mask colour is only its opacity: opaque keeps.
  */
-function notch(size: keyof typeof TILE_STEPS): CSSProperties {
-  const steps = TILE_STEPS[size]
-  const centre = `calc(var(--spacing) * ${OVERLAP_STEPS - steps / 2})`
+function notch(size: keyof typeof TILES): CSSProperties {
+  const { steps, overlap } = TILES[size]
+  const centre = `calc(var(--spacing) * ${overlap - steps / 2})`
   const edge = `calc(var(--spacing) * ${steps / 2} + 2px)`
   const mask = `radial-gradient(circle at ${centre} 50%, transparent ${edge}, black calc(${edge} + 0.5px))`
   return { maskImage: mask, WebkitMaskImage: mask }
@@ -282,7 +292,7 @@ export function AvatarGroup({
                 // Every tile but the first tucks under the one before it and
                 // cuts its notch; the first has nothing in front of it.
                 style={{ zIndex: shown.length - index, ...(index > 0 ? notch(tile) : undefined) }}
-                className={cn('relative', index > 0 && '-ml-2')}
+                className={cn('relative', index > 0 && TILES[tile].tuck)}
               />
             }
           />
@@ -291,7 +301,7 @@ export function AvatarGroup({
       ))}
       {hidden > 0 && (
         <span
-          className={cn(avatarVariants({ size, shape: 'circle' }), 'relative', shown.length > 0 && '-ml-2')}
+          className={cn(avatarVariants({ size, shape: 'circle' }), 'relative', shown.length > 0 && TILES[tile].tuck)}
           // Behind every tile, at the end of the row.
           style={{ zIndex: 0, ...(shown.length > 0 ? notch(tile) : undefined) }}
         >

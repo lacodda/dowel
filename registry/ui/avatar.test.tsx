@@ -222,14 +222,17 @@ describe('AvatarGroup', () => {
   })
 
   it('measures the notch by the size of the tiles', () => {
-    for (const [size, centre, radius] of [
-      ['xs', -0.5, 2.5],
-      ['sm', -1, 3],
-      ['lg', -3, 5],
-      ['xl', -5, 7],
+    // The overlap is about a quarter of the tile, and the notch is centred on
+    // the tile in front: overlap - tile / 2 from this tile's left edge.
+    for (const [size, tuck, centre, radius] of [
+      ['xs', '-ml-1.5', -1, 2.5],
+      ['sm', '-ml-1.5', -1.5, 3],
+      ['lg', '-ml-2.5', -2.5, 5],
+      ['xl', '-ml-3.5', -3.5, 7],
     ] as const) {
       const { container, unmount } = render(<AvatarGroup people={people} max={2} size={size} />)
       const second = container.querySelectorAll('[role="img"]')[1] as HTMLElement
+      expect(second.className, size).toContain(tuck)
       expect(second.style.maskImage, size).toContain(`calc(var(--spacing) * ${centre}) 50%`)
       expect(second.style.maskImage, size).toContain(`transparent calc(var(--spacing) * ${radius} + 2px)`)
       unmount()
@@ -239,7 +242,7 @@ describe('AvatarGroup', () => {
   it('draws a count alone with nothing to tuck under', () => {
     render(<AvatarGroup people={people} max={0} />)
     const count = screen.getByText('+5') as HTMLElement
-    expect(count.className).not.toContain('-ml-2')
+    expect(count.className).not.toMatch(/-ml-/)
     expect(count.style.maskImage).toBe('')
   })
 

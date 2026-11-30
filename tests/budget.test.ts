@@ -103,7 +103,7 @@ describe('what a primitive weighs', () => {
     },
     /* Raised in v1.2 by the group that draws things as well as people. */
     avatar: {
-      ceiling: 4864,
+      ceiling: 5376,
       because:
         'the group now draws things - an icon, a tone of the palette, a name in a tooltip - and cuts a ' +
         'notch where tiles overlap instead of a ring in one ground colour. The notch is arithmetic on the ' +

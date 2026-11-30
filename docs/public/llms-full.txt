@@ -16208,7 +16208,7 @@ a known gap rather than a fault of the product, and the way out is upstream: a
 label prop or a locale in Base UI. The command palette's input stands inside
 its popup, so it draws the button only while focus is trapped.
 
-Run by axe 4.14.1 against `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice`: 126 items of the stand, in two themes each; 47 rules applied, 13 WCAG criteria checked, 126 items with nothing owed.
+Run by axe 4.14.1 against `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice`: 127 items of the stand, in two themes each; 47 rules applied, 13 WCAG criteria checked, 127 items with nothing owed.
 
 ## Not yet passed
 
@@ -16233,7 +16233,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | activity-weeks | 4 |  |  |
 | alert | 10 |  |  |
 | app-shell | 17 |  |  |
-| avatar | 16 |  |  |
+| avatar | 17 |  |  |
 | badge | 4 |  |  |
 | banner | 10 |  |  |
 | bar-chart | 16 |  |  |
@@ -16273,7 +16273,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | filter-popover | 18 |  |  |
 | frame | 23 |  |  |
 | image | 14 |  |  |
-| inline-field | 13 |  |  |
+| inline-field | 18 |  |  |
 | input | 12 |  |  |
 | json-rows | 4 |  |  |
 | json-viewer | 19 | `color-contrast` |  |
@@ -16349,6 +16349,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | truncate | 5 |  |  |
 | virtual-grid | 23 | `color-contrast` |  |
 | virtual-list | 18 | `aria-required-children` `color-contrast` |  |
+| window-drop | 16 |  |  |
 | window-frame | 25 | `color-contrast` |  |
 | wizard | 19 |  |  |
 
