@@ -87,6 +87,19 @@ const pressableClasses = cn(
   'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
 )
 
+/*
+ * The count's ink, quieter than the label's.
+ *
+ * `faint` on the plain chips, whose ground is a neutral surface; on a tinted
+ * one - a tone, or the accent fill a pressed chip takes - the quiet ink is
+ * `dim`: `faint` is not promised on a tinted fill, so no product's palette
+ * is held to it there.
+ */
+const TINTED = new Set(['accent', 'good', 'warn', 'bad', 'info'])
+function countInk(variant: VariantProps<typeof chipVariants>['variant']): string {
+  return variant && TINTED.has(variant) ? 'text-dim' : 'text-faint in-data-[pressed]:text-dim'
+}
+
 interface ChipOwnProps extends Omit<VariantProps<typeof chipVariants>, 'removable'> {
   /** Shown after the label, for a count. */
   count?: number
@@ -171,7 +184,7 @@ export function Chip(props: ChipProps) {
         * The chip is a flex row, which draws a space-only run as nothing, so
         * the gap on screen is still the row's. */}
       {count !== undefined && ' '}
-      {count !== undefined && <span className="font-normal text-faint tabular-nums">{count}</span>}
+      {count !== undefined && <span className={cn('font-normal tabular-nums', countInk(variant))}>{count}</span>}
     </>
   )
 
