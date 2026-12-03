@@ -87,9 +87,11 @@ describe('what the theme promises', () => {
     // Quiet text is promised on tinted grounds only under more contrast.
     expect(named(normal)).not.toContain('faint on accent-soft over bg')
     expect(named(more)).toContain('faint on accent-soft over bg')
-    // Boundaries are promised only there.
-    expect(normal.some((promise) => promise.kind === 'boundary')).toBe(false)
-    expect(named(more)).toEqual(expect.arrayContaining(['line on bg', 'line-2 on soft over raise']))
+    // As drawn, the one boundary is the edge that identifies; the hairlines
+    // become boundaries only there.
+    expect([...new Set(normal.filter((promise) => promise.kind === 'boundary').map((promise) => promise.ink))]).toEqual(['edge'])
+    expect(named(normal)).toEqual(expect.arrayContaining(['edge on raise', 'edge on accent-soft over raise', 'edge on warn-soft over bg']))
+    expect(named(more)).toEqual(expect.arrayContaining(['line on bg', 'line-2 on soft over raise', 'edge on bad-soft over raise']))
   })
 
   it('promises the ink on each fill and each status on its own tint', () => {

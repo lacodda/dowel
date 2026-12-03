@@ -58,6 +58,23 @@
   --line-2: rgb(255 255 255 / 0.15);
 
   /*
+   * `--edge` - the edge that is the only thing telling a control from its
+   * ground, and the fill of a mark that is the only thing telling a state.
+   *
+   * WCAG 1.4.11 asks 3:1 of exactly those, and of nothing else: an empty
+   * field without a placeholder is found by its box alone, an unticked
+   * checkbox by its square, a neutral status dot by its dot. `line-2` is
+   * 1.6:1 here and stays so - it is the hairline of a button or a chip that
+   * its words already identify, and lifting it to 3:1 would have made every
+   * such border in the line heavier to pay for the few that owe it.
+   *
+   * So the few that owe it draw this, and `contrastPromises` holds it as a
+   * boundary on every ground a control stands on, tinted ones included, for
+   * every product: 3.4:1 at the least, here and in the light theme.
+   */
+  --edge: rgb(255 255 255 / 0.42);
+
+  /*
    * Three inks, and every one of them is text.
    *
    * `faint` used to be the exception: held to 3:1 against the ground, "for
@@ -292,6 +309,7 @@
     --softer: oklch(from color-mix(in oklab, var(--neutral-base) 45%, #181420) l c h / 0.03);
     --line: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.11);
     --line-2: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.2);
+    --edge: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.66);
 
     --text: color-mix(in oklab, var(--neutral-base) var(--neutral-tint), var(--ink));
     --dim: color-mix(in oklab, var(--neutral-base) var(--neutral-tint-strong), #45424d);
@@ -386,6 +404,7 @@
   --softer: oklch(from color-mix(in oklab, var(--neutral-base) 45%, #181420) l c h / 0.03);
   --line: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.11);
   --line-2: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.2);
+  --edge: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.66);
 
   --text: color-mix(in oklab, var(--neutral-base) var(--neutral-tint), var(--ink));
   --dim: color-mix(in oklab, var(--neutral-base) var(--neutral-tint-strong), #45424d);
@@ -488,6 +507,7 @@
     --softer: oklch(from color-mix(in oklab, var(--neutral-base) 45%, #181420) l c h / 0.03);
     --line: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.11);
     --line-2: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.2);
+    --edge: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.66);
     --text: color-mix(in oklab, var(--neutral-base) var(--neutral-tint), var(--ink));
     --dim: color-mix(in oklab, var(--neutral-base) var(--neutral-tint-strong), #45424d);
     --faint: color-mix(in oklab, var(--neutral-base) var(--neutral-tint-strong), #635f6a);
@@ -548,7 +568,8 @@
  * level - `text` and `dim` to AAA (7:1) on every ground, `faint` to AA on the
  * tinted fills as well as the neutral ones - and the hairlines become
  * boundaries that clear 3:1 (WCAG 1.4.11), `line` against both surfaces and
- * `line-2`, the edge of a control, against every ground a control stands on.
+ * `line-2`, the edge of a control, against every ground a control stands on;
+ * `edge`, which clears 3:1 as drawn already, rises with them.
  *
  * Written once for both themes: each is a mix of the theme's own text with
  * its own ground, so the light theme's values come out of the same lines as
@@ -564,6 +585,7 @@
     --faint: color-mix(in oklab, var(--text) 74%, var(--bg));
     --line: oklch(from var(--text) l c h / 0.52);
     --line-2: oklch(from var(--text) l c h / 0.62);
+    --edge: oklch(from var(--text) l c h / 0.7);
   }
 }
 
@@ -572,6 +594,7 @@
   --faint: color-mix(in oklab, var(--text) 74%, var(--bg));
   --line: oklch(from var(--text) l c h / 0.52);
   --line-2: oklch(from var(--text) l c h / 0.62);
+  --edge: oklch(from var(--text) l c h / 0.7);
 }
 
 /*
@@ -642,6 +665,7 @@
   --color-softer: var(--softer);
   --color-line: var(--line);
   --color-line-2: var(--line-2);
+  --color-edge: var(--edge);
   --color-text: var(--text);
   --color-dim: var(--dim);
   --color-faint: var(--faint);
@@ -977,15 +1001,91 @@
  *
  * A utility rather than a component because it is a role text plays inside
  * things that are already components: a `<legend>`, a `<th>`, a `<label>`.
- * Its colour is `dim`, not `faint`. `faint` is verified against the grounds at
- * body size; at 10px a live axe run measured it at 3.45:1 on a raised surface
- * in the light theme and 3.16:1 in the dark, against AA's 4.5:1 - a caption
- * nobody can read is a caption doing nothing. `dim` passes in both. That
- * `faint` fails at every small size, not only here, is still the contrast
- * work's to gate.
+ * Its colour is `dim`, not `faint`. A caption heads whatever it stands in -
+ * a panel, a menu's group, a selected row's details - and `dim` is the quiet
+ * ink promised on every ground, the tinted fills included; `faint` is
+ * promised on the neutral surfaces alone. (It was first chosen because
+ * `faint` measured 3.45:1 at 10px; the palette gate now holds every pair at
+ * every step of the scale, and `faint` was raised to clear AA there.)
  */
 @utility caption {
   @apply text-2xs font-semibold uppercase tracking-caption text-dim;
+}
+
+/*
+ * Forced colours - Windows' contrast themes, `forced-colors: active`.
+ *
+ * There the system paints with its own few colours: every background its
+ * Canvas (only the alpha is kept), every text, border and outline its
+ * CanvasText, every shadow nothing. The tokens stop mattering; what breaks
+ * is structure. A thing drawn by its fill alone is Canvas on Canvas there,
+ * and a state drawn by a fill or a weight looks like its neighbour. Four
+ * utilities say, once for the line, what such a thing becomes - and do
+ * nothing at all outside that mode.
+ *
+ * - `forced-selected`: a thing chosen, checked, current, pressed or under
+ *   the keyboard takes the system's own selection, Highlight with
+ *   HighlightText - the colours its reader picked for exactly this.
+ * - `forced-fill`: a mark that is ink - a thumb, a radio's dot, a marker -
+ *   is filled with the ink the system gave its place: CanvasText, or
+ *   HighlightText inside a selection.
+ * - `forced-edge`: a mark drawn only by its fill - a track, a bar, a
+ *   placeholder block - gets a line of CanvasText round it, drawn as an
+ *   outline inside its box, so nothing moves between the modes.
+ * - `forced-datum`: a mark whose colour is what it says - a status, a level
+ *   of a heatmap, a series, a colour someone picked - keeps the theme's
+ *   colour (`forced-color-adjust: none`) and the same line round it, so it
+ *   stands on whatever ground the system gives it. The system has no scale
+ *   of greens to put in its place.
+ *
+ * The gate is the stand, walked in that mode: `tests/visual/forced-colors.spec.ts`.
+ */
+/* Important, and only inside the mode: the element's own fill for the theme
+ * (`bg-accent`, `data-[checked]:bg-raise`) is a utility of the same weight,
+ * and whichever the compiler happens to write later wins - the forcing then
+ * puts Canvas in its place and the selection is gone. Nothing else in the
+ * line sets a colour in this mode, so nothing has a reason to beat these. */
+@utility forced-selected {
+  @media (forced-colors: active) {
+    /* Out of the forcing as well: the system lays a Canvas backplate behind
+     * any text it forces, and HighlightText on that is white on white. What
+     * is inside reads in the selection's ink - an icon in the accent or a
+     * note in `dim` would otherwise keep its theme colour on Highlight. */
+    forced-color-adjust: none;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+
+    & * {
+      color: inherit !important;
+      border-color: currentColor !important;
+    }
+  }
+}
+
+@utility forced-fill {
+  @media (forced-colors: active) {
+    /* `currentColor` is not a system colour, so the system would put Canvas
+     * in its place; taken out of the forcing, it is the ink the forcing gave
+     * this element's parent. */
+    forced-color-adjust: none;
+    background-color: currentColor !important;
+  }
+}
+
+@utility forced-edge {
+  @media (forced-colors: active) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+@utility forced-datum {
+  forced-color-adjust: none;
+
+  @media (forced-colors: active) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
 }
 
 @utility target-min {

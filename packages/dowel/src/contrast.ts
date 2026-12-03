@@ -107,12 +107,17 @@ function on(
  * the tinted fills; `faint` at AA on the neutral grounds only - on a tinted
  * fill the quiet ink is `dim`. The accent and the four statuses are text too
  * (a link, the word on a badge), on the neutral grounds and on their own soft
- * fill. A fill's partner (`on-accent`, `on-warn`) on the fill.
+ * fill. A fill's partner (`on-accent`, `on-warn`) on the fill. And one
+ * boundary (WCAG 1.4.11): `edge`, the line that is the only thing telling a
+ * field or a checkbox from its ground and the fill of a mark that is the only
+ * thing telling a state, against every ground a control stands on. The
+ * hairlines `line` and `line-2` are not promised as drawn: nothing the set
+ * identifies by them alone.
  *
  * Under more contrast the three neutral inks rise a level - `text` and `dim`
  * to AAA everywhere, `faint` to AA on the tinted fills as well - and the
- * hairlines become boundaries: `line` against both surfaces, `line-2` against
- * every ground a control stands on.
+ * hairlines become boundaries too: `line` against both surfaces, `line-2`
+ * against every ground a control stands on.
  */
 export function contrastPromises(mode: ContrastMode = 'normal'): ContrastPromise[] {
   const more = mode === 'more'
@@ -130,6 +135,7 @@ export function contrastPromises(mode: ContrastMode = 'normal'): ContrastPromise
     // own ground the glyph, which is the same pair as faint text read back.
     ...on('bg', [{ ground: 'faint' }], 'text', 'AA', 'a glyph on a neutral mark'),
     ...STATUSES.flatMap((status) => on(`on-${status}`, [{ ground: status }], 'text', 'AA', 'text on a fill')),
+    ...on('edge', [...NEUTRAL, ...TINTED], 'boundary', 'AA', 'the edge or the mark that alone identifies a control or a state'),
     ...(more
       ? [
           ...on('line', [{ ground: 'bg' }, { ground: 'raise' }], 'boundary', 'AA', 'a divider'),

@@ -12,7 +12,8 @@ import { classLists, registrySources, utilityOf } from './classes'
  * is read instead: wherever one class list sets both a text colour and a
  * background, the two have to be a promised pair, in some mode the theme
  * offers. A list is one element, so this is the set's own pairs; an ink on a
- * fill an ancestor paints is the browser run's to catch.
+ * fill an ancestor paints is the browser run's to catch
+ * (tests/visual/pairs.spec.ts).
  *
  * A variant is read through: `hover:bg-soft` beside `text-faint` is faint on
  * soft for as long as the pointer is there, which is long enough to read it.
@@ -25,7 +26,7 @@ const promised = new Set(promises.map((promise) => `${promise.ink} on ${promise.
 /** Colour tokens a class can name: the whole colour vocabulary, so that
  * `text-xs` (a size) and `bg-[url(...)]` are not mistaken for colours. */
 const COLOURS = new Set([
-  'bg', 'raise', 'soft', 'softer', 'line', 'line-2', 'text', 'dim', 'faint',
+  'bg', 'raise', 'soft', 'softer', 'line', 'line-2', 'edge', 'text', 'dim', 'faint',
   'accent', 'accent-2', 'accent-soft', 'on-accent',
   ...['good', 'warn', 'bad', 'info'].flatMap((status) => [status, `${status}-soft`, `on-${status}`]),
 ])

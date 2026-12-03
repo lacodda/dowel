@@ -121,7 +121,7 @@ describe('themes', () => {
     const values = (body: string) =>
       Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1]!, m[2]!.trim()]))
     expect(values(system)).toEqual(values(blockBody(':root.contrast-more')))
-    expect(Object.keys(values(system)).sort()).toEqual(['--dim', '--faint', '--line', '--line-2'])
+    expect(Object.keys(values(system)).sort()).toEqual(['--dim', '--edge', '--faint', '--line', '--line-2'])
   })
 
   it('lays print over the themes and more contrast over all three', () => {
@@ -138,7 +138,7 @@ describe('themes', () => {
     // and read as a bug on a white ground. Translucent surfaces and the
     // accent-derived tokens are the ones that must swap.
     const light = blockBody(':root.light')
-    for (const name of ['bg', 'raise', 'soft', 'softer', 'line', 'line-2', 'text', 'dim', 'faint', 'accent', 'accent-2', 'accent-soft', 'good', 'warn', 'bad', 'info', 'shadow-raise']) {
+    for (const name of ['bg', 'raise', 'soft', 'softer', 'line', 'line-2', 'edge', 'text', 'dim', 'faint', 'accent', 'accent-2', 'accent-soft', 'good', 'warn', 'bad', 'info', 'shadow-raise']) {
       expect(light, `\`--${name}\` does not swap in the light theme`).toContain(`--${name}:`)
     }
   })

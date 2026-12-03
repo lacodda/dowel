@@ -68,6 +68,7 @@ export const colorTokens = [
   'softer',
   'line',
   'line-2',
+  'edge',
   'text',
   'dim',
   'faint',
