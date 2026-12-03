@@ -2,6 +2,34 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.3.0] - 2026-12-03
+
+### Bug Fixes
+- Draw the focus rings outline-none was hiding
+- Set the count on a tinted or pressed chip in dim
+- Set a footnote reference at the scale's smallest step
+
+### Build
+- Regenerate the registry, v1.3 snapshot, props, llms and history
+- Regenerate tile-button in the registry and its v1.3 snapshot
+- Regenerate the accessibility reference
+
+### Documentation
+- The edge, forced colours and the pairs walk, with ADR 0011
+
+### Features
+- An edge held to 3:1, and four utilities for forced colours
+- Keep every mark, state and edge in a contrast theme
+- Name each row, and keep the stand's own marks in a contrast theme
+
+### Refactoring
+- Leave a default action's type to Base UI, and test the rest
+
+### Testing
+- Walk the stand under forced colours and through its promised pairs
+- Raise chip and table for the count's ink and the selected row in a contrast theme
+- Record the baselines and the accessibility report
+
 ## [1.2.0] - 2026-11-30
 
 ### Bug Fixes
