@@ -16326,7 +16326,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | calendar-math | 4 |  |  |
 | calendar | 21 |  |  |
 | checkbox | 18 | `aria-toggle-field-name` |  |
-| chip | 17 | `color-contrast` |  |
+| chip | 17 |  |  |
 | code-block | 17 | `color-contrast` |  |
 | collapsible | 15 |  |  |
 | color-field | 19 |  |  |
