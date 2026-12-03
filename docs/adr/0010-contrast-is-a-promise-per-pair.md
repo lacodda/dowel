@@ -28,4 +28,4 @@ Two adjacent orders were open: a `prefers-contrast` mode (#86) and print styles 
 - Every product's screens change: quieter text is less quiet, the light theme's statuses are darker, and sixteen of nineteen accents are lighter in the dark theme. The registry's colours are unchanged; the theme draws them legibly.
 - An ink on two translucent layers is a pair no promise covers. The set does not stack them (a soft button on a tinted banner, a soft row on a soft surface), and the docs say so.
 - The light theme is declared three times - for the system, for the class, for print - and the tests hold the copies to each other value for value. Rewriting the theme on `light-dark()` would remove the copies; it was rejected while relative colour over a `light-dark()` origin and `contrast-color()` are not dependable, and while three tools read the blocks by selector.
-- `forced-colors` (Windows contrast themes) is a different mode - the system replaces the palette - and is not covered here.
+- `forced-colors` (Windows contrast themes) is a different mode - the system replaces the palette - and is not covered here; ADR 0011 covers it, and non-text contrast as drawn.
