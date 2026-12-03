@@ -135,6 +135,12 @@ jobs:
       - name: Hold the stand to its accessibility report
         if: ${{ inputs.update_snapshots != true }}
         run: pnpm exec playwright test tests/visual/a11y.spec.ts --workers=4
+      # Two walks beside axe, with nothing to record: every section under
+      # forced colours (marks, states and focus still seen), and every word
+      # drawn in a pair the theme promises, at a step of the scale.
+      - name: Walk the stand under forced colours and through its promised pairs
+        if: ${{ inputs.update_snapshots != true }}
+        run: pnpm exec playwright test tests/visual/forced-colors.spec.ts tests/visual/pairs.spec.ts --workers=4
       - name: Keep what failed, so it can be looked at
         if: ${{ failure() && inputs.update_snapshots != true }}
         uses: actions/upload-artifact@v7
