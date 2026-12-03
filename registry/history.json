@@ -57,6 +57,19 @@
   ],
   "action-bar": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.20.0",
       "changes": [
         {
@@ -71,6 +84,19 @@
     }
   ],
   "activity-heatmap": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "0.39.0",
       "changes": [
@@ -384,6 +410,19 @@
   ],
   "bar-chart": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "1.0.0",
       "changes": [
         {
@@ -652,6 +691,19 @@
   ],
   "calendar": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.41.0",
       "changes": [
         {
@@ -823,6 +875,19 @@
   ],
   "checkbox": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "1.1.0",
       "changes": [
         {
@@ -863,6 +928,27 @@
     }
   ],
   "chip": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "chip",
+          "breaking": false,
+          "summary": "set the count on a tinted or pressed chip in dim",
+          "date": "2026-12-03",
+          "commit": "5ac529da49"
+        },
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "1.1.0",
       "changes": [
@@ -1006,6 +1092,19 @@
   ],
   "collapsible": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "draw the focus rings outline-none was hiding",
+          "date": "2026-12-03",
+          "commit": "36b2bc29c9"
+        }
+      ]
+    },
+    {
       "version": "0.31.0",
       "changes": [
         {
@@ -1020,6 +1119,19 @@
     }
   ],
   "color-field": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "0.41.0",
       "changes": [
@@ -1063,6 +1175,19 @@
     }
   ],
   "combobox": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "1.1.0",
       "changes": [
@@ -1971,6 +2096,19 @@
   ],
   "divider": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.41.0",
       "changes": [
         {
@@ -2281,6 +2419,19 @@
   ],
   "file-drop": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "draw the focus rings outline-none was hiding",
+          "date": "2026-12-03",
+          "commit": "36b2bc29c9"
+        }
+      ]
+    },
+    {
       "version": "1.2.0",
       "changes": [
         {
@@ -2425,6 +2576,19 @@
   ],
   "image": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.37.0",
       "changes": [
         {
@@ -2506,6 +2670,19 @@
     }
   ],
   "input": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "1.1.0",
       "changes": [
@@ -2735,6 +2912,19 @@
   ],
   "line-chart": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.39.0",
       "changes": [
         {
@@ -2831,6 +3021,19 @@
     }
   ],
   "list-row": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "changes": [
@@ -2955,6 +3158,19 @@
   ],
   "menu": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.40.0",
       "changes": [
         {
@@ -3029,6 +3245,19 @@
     }
   ],
   "nav-rail": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "0.41.0",
       "changes": [
@@ -3670,6 +3899,19 @@
   ],
   "progress": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.23.0",
       "changes": [
         {
@@ -3692,6 +3934,19 @@
     }
   ],
   "prose": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "prose",
+          "breaking": false,
+          "summary": "set a footnote reference at the scale's smallest step",
+          "date": "2026-12-03",
+          "commit": "96b23bfc69"
+        }
+      ]
+    },
     {
       "version": "0.25.0",
       "changes": [
@@ -3762,6 +4017,19 @@
   ],
   "radio-group": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.41.0",
       "changes": [
         {
@@ -3789,6 +4057,19 @@
     }
   ],
   "rating-scale": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "0.41.0",
       "changes": [
@@ -4035,6 +4316,27 @@
   ],
   "scroll-area": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        },
+        {
+          "type": "fix",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "draw the focus rings outline-none was hiding",
+          "date": "2026-12-03",
+          "commit": "36b2bc29c9"
+        }
+      ]
+    },
+    {
       "version": "1.1.0",
       "changes": [
         {
@@ -4182,6 +4484,19 @@
   ],
   "section-nav": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "1.2.0",
       "changes": [
         {
@@ -4288,6 +4603,19 @@
   ],
   "segmented-control": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.41.0",
       "changes": [
         {
@@ -4315,6 +4643,19 @@
     }
   ],
   "select": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "0.41.0",
       "changes": [
@@ -4540,6 +4881,19 @@
   ],
   "skeleton": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.41.0",
       "changes": [
         {
@@ -4581,6 +4935,19 @@
   ],
   "skeleton-of": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.37.0",
       "changes": [
         {
@@ -4608,6 +4975,19 @@
     }
   ],
   "slider": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "changes": [
@@ -4719,6 +5099,19 @@
   ],
   "splash": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.42.0",
       "changes": [
         {
@@ -4759,6 +5152,27 @@
     }
   ],
   "splitter": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        },
+        {
+          "type": "fix",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "draw the focus rings outline-none was hiding",
+          "date": "2026-12-03",
+          "commit": "36b2bc29c9"
+        }
+      ]
+    },
     {
       "version": "0.31.0",
       "changes": [
@@ -4816,6 +5230,19 @@
   ],
   "status-dot": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.27.0",
       "changes": [
         {
@@ -4830,6 +5257,19 @@
     }
   ],
   "stepper": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "0.41.0",
       "changes": [
@@ -4858,6 +5298,19 @@
     }
   ],
   "switch": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "0.41.0",
       "changes": [
@@ -4899,6 +5352,19 @@
     }
   ],
   "table": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "1.2.0",
       "changes": [
@@ -5034,6 +5500,27 @@
   ],
   "tabs": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        },
+        {
+          "type": "fix",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "draw the focus rings outline-none was hiding",
+          "date": "2026-12-03",
+          "commit": "36b2bc29c9"
+        }
+      ]
+    },
+    {
       "version": "0.32.0",
       "changes": [
         {
@@ -5143,6 +5630,19 @@
     }
   ],
   "theme": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "an edge held to 3:1, and four utilities for forced colours",
+          "date": "2026-12-03",
+          "commit": "c36073bd73"
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "changes": [
@@ -5446,6 +5946,19 @@
   ],
   "tier": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.41.0",
       "changes": [
         {
@@ -5512,6 +6025,19 @@
     }
   ],
   "tile-button": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "1.1.0",
       "changes": [
@@ -5594,6 +6120,19 @@
     }
   ],
   "timeline": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "0.39.0",
       "changes": [
@@ -5799,6 +6338,19 @@
   ],
   "track": [
     {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
+    {
       "version": "0.41.0",
       "changes": [
         {
@@ -5972,6 +6524,19 @@
     }
   ],
   "virtual-grid": [
+    {
+      "version": "1.3.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "ui",
+          "breaking": false,
+          "summary": "keep every mark, state and edge in a contrast theme",
+          "date": "2026-12-03",
+          "commit": "4b4d23036d"
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "changes": [

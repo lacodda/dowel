@@ -27,6 +27,7 @@ resolved. A pair that is not on the list is a pair the set does not draw.
 | `on-warn` | `warn` | 4.5:1 (AA) | text on a fill |
 | `on-bad` | `bad` | 4.5:1 (AA) | text on a fill |
 | `on-info` | `info` | 4.5:1 (AA) | text on a fill |
+| `edge` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 3:1 (a boundary) | the edge or the mark that alone identifies a control or a state |
 
 A translucent ground is measured the way the screen draws it: `soft over raise`
 is the raised surface with the soft veil composited on top. The floor is WCAG's
@@ -46,6 +47,21 @@ three.
 **`faint` is not for a tinted fill.** A selected row, a status, the accent's
 soft fill: the quiet ink there is `dim`. Holding `faint` to AA on tints as well
 would have pushed it above `dim` and left two inks where there were three.
+
+## The edge, and the marks that carry a state
+
+A line or a fill that is the only thing telling a control from its ground - a
+field's border, a checkbox's box, a radio's ring - or the only thing telling a
+state - the idle segments of a meter, a rating's empty marks, a neutral status
+dot - is drawn in `edge`, and `edge` is promised as a boundary (WCAG 1.4.11,
+3:1) on every ground a control stands on. The hairlines stay hairlines: `line`
+and `line-2` border cards and panels, which a reader identifies by what is in
+them, and at 3:1 they would make every screen heavier.
+
+```tsx
+<input className="rounded-md border border-edge bg-transparent ..." />
+<span className={cn('h-5 flex-1 rounded-sm', filled ? 'bg-accent' : 'bg-edge')} />
+```
 
 **Fills do not stack.** An ink on two translucent layers - a soft button on a
 tinted banner, a soft row on a soft surface - is a pair nobody promised, and
@@ -71,6 +87,7 @@ product to do:
 | `dim` | AA, 4.5:1 | AAA, 7:1, on every ground |
 | `faint` | AA on the neutral grounds | AA on every ground, tints included |
 | `line`, `line-2` | a hairline | a boundary, 3:1 |
+| `edge` | a boundary, 3:1 | a boundary, rising with the text |
 
 | Ink | On | Held to | For |
 | --- | --- | --- | --- |
@@ -89,6 +106,7 @@ product to do:
 | `on-warn` | `warn` | 4.5:1 (AA) | text on a fill |
 | `on-bad` | `bad` | 4.5:1 (AA) | text on a fill |
 | `on-info` | `info` | 4.5:1 (AA) | text on a fill |
+| `edge` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 3:1 (a boundary) | the edge or the mark that alone identifies a control or a state |
 | `line` | `bg`, `raise` | 3:1 (a boundary) | a divider |
 | `line-2` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 3:1 (a boundary) | the edge of a control |
 
@@ -111,6 +129,10 @@ they are.
   products, in both themes and both modes, and measures every pair above.
 - **The ink gate** reads the set's source: where one class list names an ink
   and a fill, the two have to be a promised pair.
+- **The pairs walk** reads every word the stand draws, in both themes, back to
+  the token it was drawn in and the fill under it: the pair has to be one the
+  list names, and the size a step of the scale. It catches what one class list
+  cannot show - `faint` on a fill an ancestor paints.
 - **axe**, in a browser, over every item of the stand in both themes - see the
   [accessibility report](/dowel/reference/accessibility/). It sees one accent;
   the palette gate sees all of them.
@@ -118,8 +140,40 @@ they are.
 The [stand](/dowel/stand/) measures the same list live, in the accent, theme
 and contrast mode on screen.
 
-## What is not covered
+## Forced colours
 
 Windows' contrast themes (`forced-colors: active`) replace the palette with the
-system's own; the tokens do not reach that far, and the set has not yet been
-walked in that mode.
+system's own few colours: every background becomes Canvas, every text, border
+and outline CanvasText, every shadow nothing. The tokens stop mattering, and
+what breaks is structure - a mark drawn only by its fill is Canvas on Canvas,
+a state drawn only by its fill looks like its neighbour.
+
+The theme gives a product four utilities for that mode; each does nothing
+outside it:
+
+| Utility | For | Under forced colours |
+| --- | --- | --- |
+| `forced-selected` | a chosen state: checked, selected, pressed, current, highlighted | Highlight behind, HighlightText on it and on everything inside |
+| `forced-fill` | a mark drawn by its fill: a thumb, a dot, a hairline | the ink the system gave its parent |
+| `forced-edge` | a track, a skeleton, a meter's frame | an inset 1px CanvasText outline |
+| `forced-datum` | a mark whose colour is the datum: a heatmap's square, a bar | its own colour kept, with an inset outline |
+
+Put the utility under the same variant as the fill it stands in for:
+
+```tsx
+'data-[checked]:bg-raise data-[checked]:forced-selected'
+```
+
+Every primitive and block of the set does. The stand is walked in the mode -
+every mark still seen, every state painted differently from its neighbour,
+every stop of the keyboard painted differently once it is reached - and a
+class gate fails a file that fills a state through a variant without saying
+what the state is under forced colours.
+
+## What is not covered
+
+The pairs walk reads the stand at rest: a word under the pointer or mid-press
+is held by the ink gate where one class list names both colours, and by
+nothing else. A colour no token resolves to - a chart's series, the syntax of
+a code block, an avatar's tone - is measured by axe in the stand's accent
+alone.

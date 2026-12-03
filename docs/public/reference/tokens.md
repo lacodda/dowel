@@ -50,10 +50,11 @@ What a screen is built on: the page, the raised card, and the two translucent li
 
 ## Hairlines
 
-Borders and separators. `line-2` is the one that has to be seen — a scrollbar thumb, a focused edge.
+Borders and separators. `line` divides; `line-2` is the stronger hairline — a hovered edge, a dashed placeholder. `edge` is the one a reader has to find: a field's border, a checkbox, a mark that alone carries a state — held to 3:1 on every ground.
 
 - `--line`
 - `--line-2`
+- `--edge`
 
 ## Ink
 

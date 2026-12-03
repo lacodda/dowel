@@ -42,6 +42,30 @@ runs.
 The stand's axe run sees one accent, dowel's own; this is what sees the other
 eighteen. It is how cobalt's link at 3.7:1 was found, after a clean axe report.
 
+A third walks the stand itself: every word on every section, in both themes,
+is resolved back to the token it was drawn in and the fill under it, and the
+pair has to be on the list - at a size that is a step of the scale. It found a
+pressed chip's count in `faint` on the accent's fill, and a footnote reference
+at 8.4px, both with axe clean.
+
+## Forced colours
+
+Every section of the stand is opened as drawn, and then switched to Windows'
+contrast mode in place (`forced-colors: active`, which Chromium paints the
+way Windows does). There, every mark found as drawn - an element with a fill
+and nothing of its own inside - has to keep an edge or a colour; every
+checked, selected, pressed or current element has to be painted differently
+from a neighbour of its kind without it; and every stop of the keyboard has to
+be painted differently once it is reached. The walk found forty-six sections
+broken on its first run, and four focus rings that were never drawn in any
+theme: `outline-none` in Tailwind 4 sets the outline's style to none, and a
+`focus-visible:outline-2` beside it only sets a width.
+
+A class gate reads the source for the same two things: a state filled through
+a variant (`data-[checked]:bg-raise`) needs a `forced-*` utility under the same
+variant in the same file, and `outline-none` cannot share a class list with a
+focus ring.
+
 ## Every class compiles
 
 Tailwind takes a class it cannot make and makes nothing: no error, no warning,
