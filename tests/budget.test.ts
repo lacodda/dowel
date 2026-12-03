@@ -94,8 +94,10 @@ describe('what a primitive weighs', () => {
      * removable and a switch is most of the growth, and it is the part that
      * must not be split off - a cross inside a toggle is a button inside a
      * button, and the types are what refuse it. */
+    /* Raised in v1.3 by the count's ink, which follows the chip's ground:
+     * `faint` on a plain chip, `dim` on a tinted or pressed one. */
     chip: {
-      ceiling: 5376,
+      ceiling: 5632,
       because:
         'the three things a chip is - a label, a removable value, a switch - and the ' +
         'group the switches go in. Split, a product installs a ChipToggle and a Chip ' +
@@ -236,8 +238,10 @@ describe('what a primitive weighs', () => {
         'opens - which the drawer and the confirm dialog take from here, as they take ' +
         'the parts: three copies of that rule would be three answers by the next version.',
     },
+    /* Raised in v1.3 by seven bytes: a selected row says so under forced
+     * colours. */
     table: {
-      ceiling: 5120,
+      ceiling: 5248,
       because:
         'Ten parts of one table - the scroll container, the table, the head, the body, ' +
         'the row, the plain heading, the sorting heading, the sort button on its own (for a ' +
