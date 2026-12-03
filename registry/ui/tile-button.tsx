@@ -137,9 +137,10 @@ export function TileAction({ label, corner = 'top-end', render, ref, type, class
     ref,
     defaultTagName: 'button',
     props: {
-      // A type nobody gave is passed to nothing a `render` draws: a menu's
-      // trigger sets its own, and `undefined` would overwrite it.
-      ...(render === undefined ? { type: type ?? 'button' } : type === undefined ? {} : { type }),
+      // A type nobody gave is not passed at all: `undefined` would overwrite
+      // the one a menu's trigger sets, and the button drawn by default is
+      // given `type="button"` by Base UI already.
+      ...(type === undefined ? {} : { type }),
       'aria-label': label,
       title: label,
       className: cn(

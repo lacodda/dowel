@@ -277,6 +277,32 @@ describe('TileAction', () => {
     expect(trigger.hasAttribute('data-popup-open')).toBe(true)
   })
 
+  it('takes the type it is given, drawn as itself or as something else', () => {
+    render(
+      <Tile>
+        <TileAction label="Send" type="submit">
+          <svg aria-hidden />
+        </TileAction>
+        <TileAction label="Clear" type="reset" render={<button />}>
+          <svg aria-hidden />
+        </TileAction>
+      </Tile>,
+    )
+    expect(screen.getByRole('button', { name: 'Send' }).getAttribute('type')).toBe('submit')
+    expect(screen.getByRole('button', { name: 'Clear' }).getAttribute('type')).toBe('reset')
+  })
+
+  it('gives no type to what a render draws, when nobody gave one', () => {
+    render(
+      <Tile>
+        <TileAction label="Open the frame" render={<a href="#frame" />}>
+          <svg aria-hidden />
+        </TileAction>
+      </Tile>,
+    )
+    expect(screen.getByRole('link', { name: 'Open the frame' }).hasAttribute('type')).toBe(false)
+  })
+
   it('draws its ground as a list item when asked', () => {
     render(
       <ul>
