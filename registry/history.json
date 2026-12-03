@@ -6029,6 +6029,14 @@
       "version": "1.3.0",
       "changes": [
         {
+          "type": "refactor",
+          "scope": "tile-button",
+          "breaking": false,
+          "summary": "leave a default action's type to Base UI, and test the rest",
+          "date": "2026-12-03",
+          "commit": "e941c39465"
+        },
+        {
           "type": "feat",
           "scope": "ui",
           "breaking": false,
