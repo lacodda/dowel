@@ -6,16 +6,16 @@ import type { ReactNode } from 'react'
  * Its own module so a section can live in a file of its own under
  * `sections/` rather than in the one file every component used to share.
  *
- * The caption is `text-dim`, not `text-faint`: `--faint` is verified against
- * the grounds at body size, and at `text-2xs` it measured 3.03:1 in the light
- * theme against AA's 4.5:1. A caption nobody can read is a caption doing
- * nothing.
+ * The caption is `text-dim`, the ink the `caption` utility uses: the quiet
+ * ink promised on every ground. It was `text-faint` until a live axe run
+ * measured that at 3.03:1 at `text-2xs`; the contrast gates now hold every
+ * pair at every step of the scale.
  */
 
 /** A row of examples with a label above it. */
 export function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="mb-4">
+    <div className="mb-4" data-stand-row={label}>
       <div className="mb-2 text-2xs uppercase tracking-caption text-dim">{label}</div>
       {/* `items-end`, not `items-center`.
         *

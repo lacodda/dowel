@@ -40,7 +40,7 @@ export function PageHeaderSection() {
             <div key={width}>
               <div className="mb-1 text-2xs uppercase tracking-caption text-dim">{width}</div>
               <Container width={width}>
-                <div className="h-2 rounded-full bg-accent-soft" />
+                <div className="h-2 rounded-full bg-accent-soft forced-edge" />
               </Container>
             </div>
           ))}

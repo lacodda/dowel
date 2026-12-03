@@ -18,7 +18,7 @@ export function WindowFrameSection() {
     <>
       <Row label="a frameless window's chrome, inside a frame - the strips along the edges are tinted here so they can be seen">
         <div className="relative h-56 w-full overflow-hidden rounded-lg border border-line bg-bg">
-          <ResizeEdges className="absolute bg-accent/40" />
+          <ResizeEdges className="absolute bg-accent/40 forced-datum" />
           <TitleBar
             labels={windowLabels}
             mark={<span className="size-4 [&>svg]:size-full">{splashMark}</span>}
