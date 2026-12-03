@@ -89,7 +89,7 @@ export function TabsList({ variant, className, children, ...props }: TabsListPro
 }
 
 const tabBase = cn(
-  'flex cursor-default items-center gap-1.5 whitespace-nowrap text-dim outline-none select-none',
+  'flex cursor-default items-center gap-1.5 whitespace-nowrap text-dim select-none',
   // An icon beside a tab's name is sized like one in a small button: at its
   // own 24px it stood taller than the text it labels.
   '[&_svg:not([class*=size-])]:size-3.5 [&_svg]:shrink-0',
@@ -205,7 +205,7 @@ export function TabsPanel({ className, ...props }: Base.Panel.Props) {
   return (
     <Base.Panel
       className={cn(
-        'min-w-0 flex-1 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
+        'min-w-0 flex-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
         className,
       )}
       {...props}

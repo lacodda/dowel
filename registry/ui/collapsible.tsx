@@ -37,7 +37,10 @@ export const collapsibleTriggerClasses = cn(
   // `group` is what the chevron below hangs its rotation off: the state
   // (`data-panel-open`) lands on this element, not on the svg inside it.
   'group flex w-full cursor-pointer items-center justify-between gap-2 rounded-md py-2 text-left text-sm font-medium text-text',
-  'outline-none transition-colors duration-quick',
+  // No `outline-none` here: in Tailwind 4 it sets the outline's style to
+  // none for every state, and `focus-visible:outline-2` below only sets a
+  // width - the ring was never drawn.
+  'transition-colors duration-quick',
   'hover:text-accent',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
   'disabled:cursor-not-allowed disabled:opacity-50',

@@ -64,7 +64,7 @@ const viewportStyle: Record<Orientation, CSSProperties | undefined> = {
 
 export const scrollAreaViewportVariants = cva(
   cn(
-    'size-full rounded-[inherit] outline-none',
+    'size-full rounded-[inherit]',
     'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
     // On paper nothing scrolls: what was below the fold is printed below it.
     // Important, because Base UI writes the overflow inline.
