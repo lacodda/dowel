@@ -402,10 +402,14 @@
  * A footnote reference and the notes at the bottom - what `remark-gfm`
  * produces. Smaller and dimmer, because a footnote that reads at the weight of
  * the text interrupts the sentence carrying it.
+ *
+ * The reference is the scale's smallest step, not a fraction of the `<sup>`
+ * around it: the reset already takes the `<sup>` to 75%, and 0.8em of that was
+ * 8.4px - under every size the contrast promises are measured at.
  */
 .prose sup a {
   text-decoration: none;
-  font-size: 0.8em;
+  font-size: var(--text-2xs);
 }
 .prose .footnotes {
   font-size: var(--text-sm);
