@@ -76,7 +76,7 @@ export function TabsList({ variant, className, children, ...props }: TabsListPro
           className={cn(
             // Base UI measures the active tab and hands its box over as CSS
             // variables, so the rule slides between tabs rather than jumping.
-            'absolute bottom-0 left-(--active-tab-left) h-0.5 w-(--active-tab-width) translate-y-px bg-accent',
+            'absolute bottom-0 left-(--active-tab-left) h-0.5 w-(--active-tab-width) translate-y-px bg-accent forced-fill',
             'transition-[left,width] duration-quick ease-out',
             'data-[orientation=vertical]:top-(--active-tab-top) data-[orientation=vertical]:right-0 data-[orientation=vertical]:bottom-auto data-[orientation=vertical]:left-auto',
             'data-[orientation=vertical]:h-(--active-tab-height) data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:translate-x-px data-[orientation=vertical]:translate-y-0',
@@ -95,6 +95,9 @@ const tabBase = cn(
   '[&_svg:not([class*=size-])]:size-3.5 [&_svg]:shrink-0',
   'transition-colors duration-quick',
   'hover:text-text data-[active]:text-text',
+  // The rule under a line tab and the edge over a bar tab are a fill and a
+  // shadow, and a contrast theme draws neither.
+  'data-[active]:forced-selected',
   'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
   'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
 )
@@ -166,7 +169,7 @@ export function TabsTab({
       <span className="min-w-0 max-w-56 truncate">{children}</span>
       {modified && (
         <>
-          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent" />
+          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent forced-fill" />
           {/* A space of its own, outside the spans: name computation trims
               each element's text, so a space inside one is lost and the
               reader hears "plan.mdunsaved changes". */}

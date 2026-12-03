@@ -113,7 +113,7 @@ export function ColorField({
               />
               <span
                 aria-hidden
-                className="size-5 rounded"
+                className="size-5 rounded forced-datum"
                 /* The one place a colour is set from a value rather than a
                  * class, because the value *is* the colour - a palette that
                  * could not show its own colours would be a list of words. */

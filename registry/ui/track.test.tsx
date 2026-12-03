@@ -38,7 +38,7 @@ describe('what reaches the screen', () => {
     const { container } = render(<Track segments={day} label="A working day" />)
     const spans = [...container.querySelectorAll('span')]
     expect(spans[0]!.className).toContain('bg-accent')
-    expect(spans[1]!.className).toContain('bg-line-2')
+    expect(spans[1]!.className).toContain('bg-edge')
   })
 
   it('can draw every segment exactly to scale, floor and all', () => {

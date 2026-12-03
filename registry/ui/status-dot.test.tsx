@@ -31,7 +31,7 @@ describe('StatusDot', () => {
       ['warn', 'bg-warn'],
       ['bad', 'bg-bad'],
       ['info', 'bg-info'],
-      ['neutral', 'bg-line-2'],
+      ['neutral', 'bg-edge'],
     ] as const) {
       const { container, unmount } = render(<StatusDot status={status} label={status} />)
       const dot = container.querySelector('span > span')

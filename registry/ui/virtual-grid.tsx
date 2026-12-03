@@ -219,7 +219,7 @@ export function VirtualGrid({
         className={cn(
           'grid cursor-pointer items-center text-sm transition-colors',
           columns,
-          isChosen ? 'bg-accent-soft text-text' : 'hover:bg-soft',
+          isChosen ? 'bg-accent-soft text-text forced-selected' : 'hover:bg-soft',
         )}
         style={{ height: rowHeight }}
       >

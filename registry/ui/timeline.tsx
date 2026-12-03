@@ -34,7 +34,7 @@ import { cn } from 'dowel-ui'
 export type TimelineStatus = 'good' | 'warn' | 'bad' | 'info' | 'neutral' | 'accent'
 
 export const timelineMarkerVariants = cva(
-  'relative z-1 flex shrink-0 items-center justify-center rounded-full',
+  'relative z-1 flex shrink-0 items-center justify-center rounded-full forced-datum',
   {
     variants: {
       status: {
@@ -55,7 +55,7 @@ export const timelineMarkerVariants = cva(
        * glyph is `dim`, whatever the status: the fill it was paired with is
        * not there to read it against. */
       pending: {
-        true: 'border-2 border-line-2 bg-bg text-dim',
+        true: 'border-2 border-edge bg-bg text-dim',
         false: '',
       },
     },
@@ -160,7 +160,7 @@ export function TimelineItem({
         {!last && (
           // From just under the marker to the bottom of the entry, which is
           // where the next marker begins.
-          <span aria-hidden className="mt-1 w-px flex-1 bg-line" />
+          <span aria-hidden className="mt-1 w-px flex-1 bg-line forced-fill" />
         )}
       </div>
 

@@ -74,6 +74,8 @@ export function TileButton({ selected = false, render, disabled, className, ...p
           // The second line of the chosen edge: over the picture, inside the
           // border, following its corners.
           'after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-accent',
+          // A ring is a shadow, which a contrast theme does not draw.
+          'forced-selected',
         ],
         className,
       ),

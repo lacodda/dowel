@@ -291,6 +291,8 @@ function StepperItem({
       className={cn(
         'transition-colors duration-(--duration-base) ease-(--ease-out)',
         done ? 'bg-accent' : 'bg-line',
+        // A rule in a contrast theme is ink; the marks say which steps are done.
+        'forced-fill',
         horizontal ? 'h-px min-w-3 flex-1' : 'absolute top-8 bottom-0 left-3 w-px',
       )}
     />

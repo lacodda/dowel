@@ -142,8 +142,10 @@ export function RatingScale({
             className={cn(
               'h-5 flex-1 rounded-sm transition-colors',
               disabled ? 'cursor-not-allowed' : 'cursor-pointer',
-              filled ? 'bg-accent' : 'bg-soft',
-              !disabled && (filled ? 'hover:bg-accent-2' : 'hover:bg-line-2'),
+              // An unscored mark is `edge`: a scale not judged yet is all unscored
+              // marks, and they are the only thing there is of it (WCAG 1.4.11).
+              filled ? 'bg-accent forced-selected' : 'bg-edge forced-edge',
+              !disabled && (filled ? 'hover:bg-accent-2' : 'hover:bg-faint'),
             )}
           />
         )

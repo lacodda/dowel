@@ -57,7 +57,7 @@ import { cn } from 'dowel-ui'
  * `Image` follows that precedent rather than inventing a second one.
  */
 
-export const aspectRatioVariants = cva('relative w-full overflow-hidden bg-soft', {
+export const aspectRatioVariants = cva('relative w-full overflow-hidden bg-soft forced-edge', {
   variants: {
     /** How the box is shaped. `square` and `video` are named because those
      * are the two ratios a product reaches for by name; anything else is a
@@ -166,7 +166,7 @@ export function Image({ fallback, fit, className, src, alt, ...props }: ImagePro
         />
       )}
       {status === 'loading' && (
-        <span aria-hidden className="absolute inset-0 animate-pulse motion-reduce:animate-none rounded-md bg-soft" />
+        <span aria-hidden className="absolute inset-0 animate-pulse motion-reduce:animate-none rounded-md bg-soft forced-edge" />
       )}
       {status === 'failed' && fallback && (
         <span className="absolute inset-0 flex items-center justify-center text-dim">{fallback}</span>

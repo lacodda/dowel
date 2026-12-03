@@ -82,6 +82,7 @@ const pressableClasses = cn(
   'target-min cursor-pointer',
   'hover:border-line-2 hover:text-text',
   'data-[pressed]:border-transparent data-[pressed]:bg-accent-soft data-[pressed]:font-semibold data-[pressed]:text-accent',
+  'data-[pressed]:forced-selected',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
   'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
 )

@@ -104,7 +104,7 @@ describe('Timeline', () => {
       </Timeline>,
     )
     const marker = container.querySelector('li > div > span')
-    expect(marker?.className).toContain('border-line-2')
+    expect(marker?.className).toContain('border-edge')
     expect(marker?.className).toContain('bg-bg')
   })
 

@@ -111,7 +111,7 @@ describe('TierRuler', () => {
         const name = band.className
         if (name.includes('bg-accent/40')) return 'passed'
         if (name.includes('bg-accent')) return 'standing'
-        if (name.includes('bg-line-2')) return 'ahead'
+        if (name.includes('bg-edge')) return 'ahead'
         return 'unknown'
       })
     expect(states).toEqual(['passed', 'standing', 'ahead', 'ahead'])

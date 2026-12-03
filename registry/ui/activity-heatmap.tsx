@@ -50,7 +50,8 @@ export const activityHeatmapVariants = cva('inline-flex flex-col gap-2 print:bre
   defaultVariants: { size: 'md' },
 })
 
-export const activityCellVariants = cva('rounded-[3px]', {
+// `forced-datum`: the shade is the amount, and a contrast theme has one grey.
+export const activityCellVariants = cva('rounded-[3px] forced-datum', {
   variants: {
     kind: {
       /* The bare square. Not the faintest step of the ramp - that is a value,
