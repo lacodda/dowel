@@ -542,6 +542,36 @@ describe('Dialog', () => {
     expect(css.indexOf(String.raw`.group-last\/body\:pb-5`)).toBeGreaterThan(plain)
   })
 
+  it('holds still for a body whose parts scroll themselves, a column they can fill', async () => {
+    // kilna's file viewer: a picture that fits the popup, a PDF frame told to
+    // fill the body. Flowing, the content grows with them and a frame told to
+    // fill fills nothing; held, the body is the bounded column itself.
+    const ref = { current: null as HTMLDivElement | null }
+    const { container } = render(
+      <Dialog open>
+        <DialogPopup>
+          <DialogTitle>Title</DialogTitle>
+          <DialogBody scroll="held" ref={ref} data-testid="body" className="gap-2">
+            <iframe title="Document" className="min-h-0 flex-1" />
+          </DialogBody>
+        </DialogPopup>
+      </Dialog>,
+    )
+    const body = screen.getByTestId('body')
+    expect(ref.current).toBe(body)
+    expect(body.hasAttribute('data-dialog-body')).toBe(true)
+    expect(body.parentElement).toBe(screen.getByRole('dialog'))
+    expect(body.querySelector('.base-ui-disable-scrollbar')).toBeNull()
+    expect(container.ownerDocument.querySelector('.base-ui-disable-scrollbar')).toBeNull()
+    const classes = body.className.split(/\s+/)
+    expect(classes).toEqual(expect.arrayContaining(['flex', 'flex-col', 'min-h-0', 'flex-1', 'overflow-hidden', 'gap-2']))
+    // The same room for a ring, and the same edges where a header or a foot
+    // is missing - on the body itself, which is the popup's child.
+    expect(classes).toEqual(expect.arrayContaining(['px-5', 'py-1.5', 'first:pt-5', 'last:pb-5']))
+    const css = await compileClasses(classes)
+    expect(css.indexOf(String.raw`.first\:pt-5`)).toBeGreaterThan(css.indexOf(String.raw`.py-1\.5`))
+  })
+
   it('draws the size it is asked for, over a scrim unless told not to', () => {
     // The wires from the props, which the variant tests do not cross.
     const { unmount } = render(

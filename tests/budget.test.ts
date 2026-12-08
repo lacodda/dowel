@@ -217,11 +217,12 @@ describe('what a primitive weighs', () => {
         'TreeView - and the cells are two parts of a line each.',
     },
     dialog: {
-      ceiling: 5376,
+      ceiling: 5632,
       because:
         'The popup, its three parts and the rule for where the focus lands when it ' +
         'opens - which the drawer and the confirm dialog take from here, as they take ' +
-        'the parts: three copies of that rule would be three answers by the next version.',
+        'the parts: three copies of that rule would be three answers by the next version. ' +
+        'Then (v1.4) a body that holds still, for parts that fill it and scroll themselves.',
     },
     /* Raised in v1.3 by seven bytes: a selected row says so under forced
      * colours. */
