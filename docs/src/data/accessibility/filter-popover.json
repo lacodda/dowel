@@ -7,8 +7,18 @@
         "4.1.2"
       ]
     },
+    "aria-allowed-role": {
+      "help": "ARIA role should be appropriate for the element",
+      "criteria": []
+    },
     "aria-conditional-attr": {
       "help": "ARIA attributes must be used as specified for the element's role",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
+    "aria-deprecated-role": {
+      "help": "Deprecated ARIA roles must not be used",
       "criteria": [
         "4.1.2"
       ]
@@ -25,6 +35,18 @@
         "4.1.2"
       ]
     },
+    "aria-required-attr": {
+      "help": "Required ARIA attributes must be provided",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
+    "aria-roles": {
+      "help": "ARIA roles used must conform to valid values",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
     "aria-valid-attr": {
       "help": "ARIA attributes must conform to valid names",
       "criteria": [
@@ -35,6 +57,12 @@
       "help": "ARIA attributes must conform to valid values",
       "criteria": [
         "4.1.2"
+      ]
+    },
+    "avoid-inline-spacing": {
+      "help": "Inline text spacing must be adjustable with custom stylesheets",
+      "criteria": [
+        "1.4.12"
       ]
     },
     "button-name": {
@@ -104,11 +132,16 @@
   "dark": {
     "passes": [
       "aria-allowed-attr",
+      "aria-allowed-role",
       "aria-conditional-attr",
+      "aria-deprecated-role",
       "aria-hidden-focus",
       "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-roles",
       "aria-valid-attr",
       "aria-valid-attr-value",
+      "avoid-inline-spacing",
       "button-name",
       "color-contrast",
       "empty-heading",
@@ -128,11 +161,16 @@
   "light": {
     "passes": [
       "aria-allowed-attr",
+      "aria-allowed-role",
       "aria-conditional-attr",
+      "aria-deprecated-role",
       "aria-hidden-focus",
       "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-roles",
       "aria-valid-attr",
       "aria-valid-attr-value",
+      "avoid-inline-spacing",
       "button-name",
       "color-contrast",
       "empty-heading",

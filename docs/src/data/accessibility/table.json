@@ -59,6 +59,12 @@
         "4.1.2"
       ]
     },
+    "avoid-inline-spacing": {
+      "help": "Inline text spacing must be adjustable with custom stylesheets",
+      "criteria": [
+        "1.4.12"
+      ]
+    },
     "button-name": {
       "help": "Buttons must have discernible text",
       "criteria": [
@@ -142,6 +148,7 @@
       "aria-roles",
       "aria-valid-attr",
       "aria-valid-attr-value",
+      "avoid-inline-spacing",
       "button-name",
       "color-contrast",
       "empty-heading",
@@ -173,6 +180,7 @@
       "aria-roles",
       "aria-valid-attr",
       "aria-valid-attr-value",
+      "avoid-inline-spacing",
       "button-name",
       "color-contrast",
       "empty-heading",

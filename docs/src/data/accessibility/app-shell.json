@@ -17,6 +17,12 @@
         "4.1.2"
       ]
     },
+    "aria-deprecated-role": {
+      "help": "Deprecated ARIA roles must not be used",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
     "aria-hidden-focus": {
       "help": "ARIA hidden element must not be focusable or contain focusable elements",
       "criteria": [
@@ -25,6 +31,18 @@
     },
     "aria-prohibited-attr": {
       "help": "Elements must only use permitted ARIA attributes",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
+    "aria-required-attr": {
+      "help": "Required ARIA attributes must be provided",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
+    "aria-roles": {
+      "help": "ARIA roles used must conform to valid values",
       "criteria": [
         "4.1.2"
       ]
@@ -92,6 +110,10 @@
         "4.1.2"
       ]
     },
+    "tabindex": {
+      "help": "Elements should not have tabindex greater than zero",
+      "criteria": []
+    },
     "target-size": {
       "help": "All touch targets must be 24px large, or leave sufficient space",
       "criteria": [
@@ -104,8 +126,11 @@
       "aria-allowed-attr",
       "aria-allowed-role",
       "aria-conditional-attr",
+      "aria-deprecated-role",
       "aria-hidden-focus",
       "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-roles",
       "aria-valid-attr",
       "aria-valid-attr-value",
       "avoid-inline-spacing",
@@ -117,6 +142,7 @@
       "list",
       "listitem",
       "nested-interactive",
+      "tabindex",
       "target-size"
     ],
     "incomplete": [],
@@ -127,8 +153,11 @@
       "aria-allowed-attr",
       "aria-allowed-role",
       "aria-conditional-attr",
+      "aria-deprecated-role",
       "aria-hidden-focus",
       "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-roles",
       "aria-valid-attr",
       "aria-valid-attr-value",
       "avoid-inline-spacing",
@@ -140,6 +169,7 @@
       "list",
       "listitem",
       "nested-interactive",
+      "tabindex",
       "target-size"
     ],
     "incomplete": [],
