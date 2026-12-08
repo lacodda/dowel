@@ -44,6 +44,9 @@ export interface SurfaceShape {
   /** The classes of the part its content scrolls in, when that is not the
    * surface itself - a dialog's body. */
   body?: string[]
+  /** When the body is a ScrollArea, the classes of its viewport: the box
+   * that scrolls, inside the root the body's classes are on. */
+  viewport?: string[]
 }
 
 export interface Surface {
@@ -203,7 +206,7 @@ function surfaceAt(file: string, line: number, module: string, tag: Tag, imports
     }
   }
   const body = BODIES[file]
-  const bodyClasses = body ? partClasses(body.file, body.part) : undefined
+  const bodyClasses = body ? bodyOf(body.file, body.part) : undefined
 
   return {
     file,
@@ -216,14 +219,15 @@ function surfaceAt(file: string, line: number, module: string, tag: Tag, imports
         part,
         classes: expression ? evaluate(file, expression, env) : [],
       })),
-      ...(bodyClasses ? { body: bodyClasses } : {}),
+      ...(bodyClasses ? { body: bodyClasses.classes } : {}),
+      ...(bodyClasses?.viewport ? { viewport: bodyClasses.viewport } : {}),
     })),
   }
 }
 
-function classNameOf(tag: Tag): ts.Expression | undefined {
+function classNameOf(tag: Tag, name = 'className'): ts.Expression | undefined {
   for (const attribute of tag.attributes.properties) {
-    if (!ts.isJsxAttribute(attribute) || attribute.name.getText() !== 'className') continue
+    if (!ts.isJsxAttribute(attribute) || attribute.name.getText() !== name) continue
     const value = attribute.initializer
     if (value === undefined) return undefined
     if (ts.isStringLiteral(value)) return value
@@ -278,10 +282,19 @@ function axesOf(call: ts.CallExpression): string[] {
 
 /** The classes a className expression gives, with `env` choosing the
  * variants. The caller's own `className` adds nothing: it is theirs. */
-function evaluate(file: string, expression: ts.Expression, env: Map<string, string>): string[] {
+/** `given`: the classes a caller hands a component through its props - the
+ * `className` and `viewportClassName` a part puts on a ScrollArea. A prop not
+ * given adds nothing, which is what `cn` makes of `undefined`. */
+function evaluate(
+  file: string,
+  expression: ts.Expression,
+  env: Map<string, string>,
+  given: ReadonlyMap<string, string[]> = new Map(),
+): string[] {
   if (ts.isStringLiteral(expression) || ts.isNoSubstitutionTemplateLiteral(expression)) return words(expression.text)
-  if (ts.isParenthesizedExpression(expression)) return evaluate(file, expression.expression, env)
+  if (ts.isParenthesizedExpression(expression)) return evaluate(file, expression.expression, env, given)
   if (ts.isIdentifier(expression)) {
+    if (given.has(expression.text)) return given.get(expression.text)!
     if (expression.text === 'className') return []
     return constant(file, expression.text)
   }
@@ -291,7 +304,7 @@ function evaluate(file: string, expression: ts.Expression, env: Map<string, stri
     // be dropped for a size written after it - the tooltip's `max-w-64` took
     // out its room's `max-w-[var(--available-width)]` exactly so.
     if (expression.expression.text === 'cn') {
-      return words(cn(expression.arguments.map((argument) => evaluate(file, argument, env).join(' '))))
+      return words(cn(expression.arguments.map((argument) => evaluate(file, argument, env, given).join(' '))))
     }
     const config = cvaNamed(file, expression.expression.text)
     const chosen = new Map(axesOf(expression).map((axis) => [axis, env.get(axis) ?? config.defaults[axis]] as const))
@@ -403,11 +416,16 @@ function literal(node: ts.Expression): string {
   throw new Unreadable(`value ${node.getText()}`)
 }
 
-/** A list of classes written as a string, an array of them, or a constant. */
+/** A list of classes written as a string, an array of them, a constant, or
+ * a `cn` of those. */
 function listOf(file: string, node: ts.Expression): string[] {
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return words(node.text)
   if (ts.isArrayLiteralExpression(node)) return node.elements.flatMap((element) => listOf(file, element))
   if (ts.isIdentifier(node)) return constant(file, node.text)
+  // A config written as `cn('...', '...')`, one reason per line.
+  if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'cn') {
+    return words(cn(node.arguments.map((argument) => listOf(file, argument).join(' '))))
+  }
   throw new Unreadable(`${file}: classes ${node.getText()}`)
 }
 
@@ -416,9 +434,9 @@ function constant(file: string, name: string): string[] {
   return listOf(found.file, found.initializer)
 }
 
-/** The classes of an exported part: the className of the element it returns,
- * through an alias (`export const DrawerBody = DialogBody`). */
-export function partClasses(file: string, part: string): string[] {
+/** The element an exported part returns, through an alias
+ * (`export const DrawerBody = DialogBody`). */
+function returnedTag(file: string, part: string): { file: string; tag: Tag } {
   const tree = treeOf(file)
   for (const statement of tree.statements) {
     if (ts.isFunctionDeclaration(statement) && statement.name?.text === part) {
@@ -431,12 +449,62 @@ export function partClasses(file: string, part: string): string[] {
         if (tag === undefined) ts.forEachChild(node, visit)
       }
       visit(statement)
-      const expression = tag && classNameOf(tag)
-      if (expression === undefined) throw new Unreadable(`${file}: ${part} returns no element with a className`)
-      return evaluate(file, expression, new Map())
+      if (tag === undefined) throw new Unreadable(`${file}: ${part} returns no element`)
+      return { file, tag }
     }
   }
   const alias = declarationOf(file, part)
-  if (ts.isIdentifier(alias.initializer)) return partClasses(alias.file, alias.initializer.text)
+  if (ts.isIdentifier(alias.initializer)) return returnedTag(alias.file, alias.initializer.text)
   throw new Unreadable(`${file}: ${part} is not a component`)
+}
+
+/** The element named `name` that the component `part` draws: `Base.Viewport`
+ * inside `ScrollArea`. */
+function tagIn(file: string, part: string, name: string): Tag {
+  let found: Tag | undefined
+  const visit = (node: ts.Node) => {
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && node.tagName.getText() === name) found ??= node
+    if (found === undefined) ts.forEachChild(node, visit)
+  }
+  for (const statement of treeOf(file).statements) {
+    if (ts.isFunctionDeclaration(statement) && statement.name?.text === part) visit(statement)
+  }
+  if (found === undefined) throw new Unreadable(`${file}: ${part} draws no ${name}`)
+  return found
+}
+
+function classesOf(file: string, tag: Tag, given?: ReadonlyMap<string, string[]>): string[] {
+  const expression = classNameOf(tag)
+  if (expression === undefined) throw new Unreadable(`${file}: ${tag.tagName.getText()} has no className`)
+  return evaluate(file, expression, new Map(), given)
+}
+
+/** The classes of an exported part: the className of the element it returns. */
+export function partClasses(file: string, part: string): string[] {
+  const found = returnedTag(file, part)
+  return classesOf(found.file, found.tag)
+}
+
+/** The part a surface's content scrolls in. Most are one element. A part that
+ * returns a ScrollArea is two: the root its className lands on, which clips,
+ * and the viewport inside it, which scrolls - and measuring the root alone
+ * reported a dialog body that "does not scroll" when its viewport did. The
+ * viewport is drawn as ScrollArea draws it, with the `viewportClassName` the
+ * part gives; Base UI's inline `overflow: scroll` is put on it where measured. */
+export function bodyOf(file: string, part: string): { classes: string[]; viewport?: string[] } {
+  const found = returnedTag(file, part)
+  if (found.tag.tagName.getText() !== 'ScrollArea') return { classes: classesOf(found.file, found.tag) }
+  const prop = (name: string) => {
+    const expression = classNameOf(found.tag, name)
+    return expression === undefined ? [] : evaluate(found.file, expression, new Map())
+  }
+  const given = new Map([
+    ['className', prop('className')],
+    ['viewportClassName', prop('viewportClassName')],
+  ])
+  const area = 'ui/scroll-area.tsx'
+  return {
+    classes: classesOf(area, tagIn(area, 'ScrollArea', 'Base.Root'), given),
+    viewport: classesOf(area, tagIn(area, 'ScrollArea', 'Base.Viewport'), given),
+  }
 }

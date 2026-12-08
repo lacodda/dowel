@@ -175,7 +175,7 @@ async function measureCeilings(): Promise<CeilingMeasure[] | { error: string }> 
     return { error: String(error) }
   }
   const css = await compiled([
-    ...new Set(found.flatMap((surface) => surface.shapes.flatMap((shape) => [...shape.layers.flatMap((layer) => layer.classes), ...(shape.body ?? [])]))),
+    ...new Set(found.flatMap((surface) => surface.shapes.flatMap((shape) => [...shape.layers.flatMap((layer) => layer.classes), ...(shape.body ?? []), ...(shape.viewport ?? [])]))),
   ])
   const attribute = (classes: string[]) => classes.join(' ').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
   // What a positioner publishes, set where Base UI sets it.
@@ -189,7 +189,12 @@ async function measureCeilings(): Promise<CeilingMeasure[] | { error: string }> 
     const page = await browser.newPage({ viewport: CEILING_WINDOW })
     for (const surface of found) {
       for (const shape of surface.shapes) {
-        const inner = shape.body ? `<div data-body class="${attribute(shape.body)}">${content}</div>` : content
+        // A body that is a ScrollArea scrolls in its viewport, which Base UI
+        // gives `overflow: scroll` inline.
+        const scrolled = shape.viewport
+          ? `<div data-scroller class="${attribute(shape.viewport)}" style="overflow:scroll">${content}</div>`
+          : content
+        const inner = shape.body ? `<div data-body class="${attribute(shape.body)}">${scrolled}</div>` : content
         const html = shape.layers.reduceRight((within, layer, at) => {
           const last = at === shape.layers.length - 1
           const style = layer.part === 'Positioner' ? ` style="${room}"` : ''
@@ -199,7 +204,7 @@ async function measureCeilings(): Promise<CeilingMeasure[] | { error: string }> 
         const read = await page.evaluate(() => {
           const surface = document.querySelector('[data-surface]')!
           const body = document.querySelector('[data-body]')
-          const scroller = body ?? surface
+          const scroller = document.querySelector('[data-scroller]') ?? body ?? surface
           const rect = surface.getBoundingClientRect()
           const own = getComputedStyle(surface)
           const style = getComputedStyle(scroller)
