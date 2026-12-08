@@ -49,7 +49,7 @@
   "registry/ui/calendar-popover.tsx": 96.2,
   "registry/ui/calendar.tsx": 90.9,
   "registry/ui/checkbox.tsx": 90.9,
-  "registry/ui/chip.tsx": 90.6,
+  "registry/ui/chip.tsx": 100,
   "registry/ui/code-block.tsx": 74.4,
   "registry/ui/collapsible.tsx": 100,
   "registry/ui/color-field.tsx": 75.6,

@@ -30,6 +30,56 @@ describe('Chip', () => {
   it('adds no space where there is no count', () => {
     const { container } = render(<Chip>tags</Chip>)
     expect(container.firstElementChild?.textContent).toBe('tags')
+    // Nor an empty box for one: a span with nothing in it is still a flex
+    // item, and the row's gap is drawn before it.
+    expect(container.firstElementChild?.children).toHaveLength(0)
+  })
+
+  it('writes the count in the quiet ink its ground promises', () => {
+    // `faint` is promised on the neutral surfaces of the plain chips, and
+    // `dim` on a tinted fill - a tone, or the accent a pressed chip takes.
+    const ink = (chip: React.ReactElement) => {
+      const { unmount } = render(chip)
+      const classes = screen.getByText('3').className
+      unmount()
+      return classes
+    }
+    for (const variant of ['outline', 'dashed', 'soft'] as const) {
+      const plain = ink(<Chip variant={variant} count={3}>tags</Chip>)
+      expect(plain, variant).toContain('text-faint')
+      expect(plain, variant).toContain('in-data-[pressed]:text-dim')
+    }
+    expect(ink(<Chip count={3}>tags</Chip>)).toContain('text-faint')
+    for (const variant of ['accent', 'good', 'warn', 'bad', 'info'] as const) {
+      const tinted = ink(<Chip variant={variant} count={3}>tags</Chip>)
+      expect(tinted, variant).toContain('text-dim')
+      expect(tinted, variant).not.toContain('text-faint')
+    }
+  })
+
+  it('wears its tone whether it is a label, a removable one or a switch', () => {
+    const tone = chipVariants({ variant: 'good' }).split(' ').find((name) => name.startsWith('bg-'))!
+    render(
+      <>
+        <Chip variant="good">label</Chip>
+        <Chip variant="good" onRemove={() => {}} removeLabel="Remove">
+          removable
+        </Chip>
+        <Chip variant="good" pressed={false} onPressedChange={() => {}}>
+          switch
+        </Chip>
+      </>,
+    )
+    const label = screen.getByText('label')
+    const removable = screen.getByText('removable').closest('span')!
+    const toggle = screen.getByRole('button', { name: 'switch' })
+    for (const chip of [label, removable, toggle]) expect(chip.className).toContain(tone)
+    // The right padding makes room for a remove button, and only there: a
+    // switch has none, whatever else it is.
+    expect(label.className).toContain('pr-2.5')
+    expect(removable.className).toContain('pr-1')
+    expect(toggle.className).toContain('pr-2.5')
+    expect(toggle.className).not.toContain('pr-1')
   })
 
   it('has no remove button unless it can be removed', () => {
