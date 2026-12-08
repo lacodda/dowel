@@ -103,11 +103,20 @@ describe('Select', () => {
     // second on 13.11 and the dry run failed on this wait alone. The wait is
     // for the same state; only how long a busy machine may take is longer.
     const highlight = { timeout: 5000 }
-    await waitFor(() => expect(screen.getByRole('option', { name: 'Apple' }).hasAttribute('data-highlighted')).toBe(true), highlight)
+    // And the focus with it: a key goes where the focus is, and the weekly
+    // run of 7.12 pressed Down while Apple was drawn highlighted and the
+    // focus had not reached it yet - the key was lost, and Apple stayed lit
+    // through every second of the wait after it.
+    const settledOn = (name: string) => () => {
+      const option = screen.getByRole('option', { name })
+      expect(option.hasAttribute('data-highlighted')).toBe(true)
+      expect(document.activeElement).toBe(option)
+    }
+    await waitFor(settledOn('Apple'), highlight)
     await user.keyboard('{ArrowDown}')
     // The same moment again: under load the highlight moves after the next
     // key has gone, and Enter picks the item it was still on.
-    await waitFor(() => expect(screen.getByRole('option', { name: 'Pear' }).hasAttribute('data-highlighted')).toBe(true), highlight)
+    await waitFor(settledOn('Pear'), highlight)
     await user.keyboard('{Enter}')
 
     await waitFor(() => expect(picked).toEqual(['pear']))
