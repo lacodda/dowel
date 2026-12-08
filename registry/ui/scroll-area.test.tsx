@@ -214,3 +214,80 @@ describe('ScrollArea, one way only', () => {
     expect(container.querySelector(`[data-orientation="${other}"]`)).toBeNull()
   })
 })
+
+describe('ScrollArea, drawn as a landmark', () => {
+  it('is the landmark itself, with no group around it saying it again', async () => {
+    // A screen's `<main>` and a rail's `<nav>` are the box that scrolls; a
+    // named group inside them would make a reader hear the place twice.
+    overflowing(1000)
+    render(
+      <ScrollArea render={<nav aria-label="Screens" />} orientation="vertical" className="h-40">
+        <a href="#a">A</a>
+      </ScrollArea>,
+    )
+    const nav = screen.getByRole('navigation', { name: 'Screens' })
+    expect(screen.queryByRole('group')).toBeNull()
+    expect(nav.className).toMatch(/base-ui-disable-scrollbar/)
+    await waitFor(() => expect(nav.tabIndex).toBe(0))
+  })
+
+  it('keeps the props of the element it is drawn as', () => {
+    render(
+      <ScrollArea render={<main id="screen" className="scroll-smooth" />}>
+        <p>content</p>
+      </ScrollArea>,
+    )
+    const main = screen.getByRole('main')
+    expect(main.id).toBe('screen')
+    expect(main.className).toContain('scroll-smooth')
+    expect(main.className).toMatch(/base-ui-disable-scrollbar/)
+  })
+
+  it('has no accessibility violations as a landmark that scrolls', async () => {
+    overflowing(1000)
+    const tree = (
+      <ScrollArea render={<main />} orientation="vertical" className="h-40">
+        <h1>A screen</h1>
+      </ScrollArea>
+    )
+    const { container, unmount } = await expectNoA11yViolations(tree)
+    await waitFor(() => expect(screen.getByRole('main').tabIndex).toBe(0))
+    const settled = await axe.run(container, {
+      rules: { 'color-contrast': { enabled: false }, region: { enabled: false } },
+    })
+    expect(settled.violations.map((violation) => violation.id)).toEqual([])
+    unmount()
+  })
+})
+
+describe('ScrollArea, the boxes a product can reach', () => {
+  it('lays the content out in the box it is given, so a spacer can reach the foot', () => {
+    render(
+      <ScrollArea label="Recent activity" contentClassName="flex min-h-full flex-col">
+        <p>Entry</p>
+      </ScrollArea>,
+    )
+    const content = screen.getByText('Entry').parentElement!
+    expect(content.className).toContain('min-h-full')
+    expect(content.parentElement).toBe(viewport())
+  })
+
+  it('takes a ceiling on the root as well as a height', () => {
+    // `size-full` on the viewport was `100%` of a root with no height of its
+    // own - no height at all - so a `max-h-80` root clipped its content and
+    // nothing scrolled. The viewport is a flex item of the root instead, as
+    // tall as its content, the root's height or its ceiling.
+    render(
+      <ScrollArea label="Recent activity" className="max-h-80" viewportClassName="overscroll-contain">
+        <p>Entry</p>
+      </ScrollArea>,
+    )
+    const root = viewport().parentElement!
+    expect(root.className).toContain('max-h-80')
+    expect(root.className).toMatch(/(^|\s)flex-col(\s|$)/)
+    expect(viewport().className).toContain('flex-auto')
+    expect(viewport().className).toContain('min-h-0')
+    expect(viewport().className).not.toContain('size-full')
+    expect(viewport().className).toContain('overscroll-contain')
+  })
+})

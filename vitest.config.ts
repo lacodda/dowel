@@ -53,5 +53,7 @@ export default defineConfig({
     // The browser the palette checks need, run once before the workers start
     // rather than beside them - see the file for why.
     globalSetup: ['tests/browser.setup.ts'],
+    // What jsdom leaves out and the set's components reach for in every file.
+    setupFiles: ['tests/jsdom.setup.ts'],
   },
 })
