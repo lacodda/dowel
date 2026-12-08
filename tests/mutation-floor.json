@@ -46,6 +46,7 @@
   "registry/ui/breadcrumbs.tsx": 70,
   "registry/ui/button.tsx": 80.4,
   "registry/ui/calendar-math.tsx": 98.5,
+  "registry/ui/calendar-popover.tsx": 96.2,
   "registry/ui/calendar.tsx": 90.9,
   "registry/ui/checkbox.tsx": 90.9,
   "registry/ui/chip.tsx": 90.6,

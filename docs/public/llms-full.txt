@@ -32,7 +32,7 @@ products of the line, [every colour of each resolved](/dowel/reference/palettes/
 for a product that does not draw with a browser - as JSON and as a Rust
 module, from one generator - the line's
 [marks](/dowel/components/product-mark/) at the level their size calls for, and
-a hundred and twenty-one primitives, each with a page of its own on
+a hundred and twenty-two primitives, each with a page of its own on
 [the stand](/dowel/stand/), which remembers the theme, the accent and the
 density you left it in, and measures the contrast of whichever you chose; each
 page ends with what axe found on it, in both themes, and the history of its
@@ -869,6 +869,13 @@ engine start waking the bar by itself, that control goes red and the wake can go
 Every grab is read beside the width, because a mode that quietly went back to a
 classic bar also lets every press land.
 
+## On this site
+
+The pages here are Starlight's, which does not load the theme, so the site
+carries the theme's scrollbar rules in its own stylesheet, on Starlight's greys,
+and measures the engine's overlay bar the way a product does. A test holds the
+copy to the theme rule for rule. Code blocks keep Expressive Code's own bar.
+
 ---
 
 # What stays put
@@ -1002,7 +1009,7 @@ drawn in all nineteen.
 
 ## Primitive
 
-A single component: Button, Dialog, Select. A hundred and twenty-one of them.
+A single component: Button, Dialog, Select. A hundred and twenty-two of them.
 
 A primitive is not a widget with options bolted on — its parts are exposed
 (`DialogPopup`, `DialogTitle`, `DialogActions`) rather than hidden behind props,

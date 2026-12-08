@@ -237,6 +237,7 @@
     "button",
     "calendar",
     "calendar-math",
+    "calendar-popover",
     "checkbox",
     "chip",
     "code-block",

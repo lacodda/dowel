@@ -295,6 +295,26 @@ test.describe('date-picker', () => {
   })
 })
 
+test.describe('calendar-popover', () => {
+  test('opens a picker built on the shell on its day, and its own rule picks', async ({ page }) => {
+    // The stand's week picker: the shell's focus and names, the product's
+    // arithmetic - any day chosen stands for the Monday of its week.
+    await open(page, 'calendar-popover')
+    const trigger = page.getByRole('button', { name: /^Sprint/ })
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('dialog', { name: 'Sprint' })).toBeVisible()
+    await expect.poll(() => focusedText(page)).toBe('14')
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('ArrowDown')
+    await expect.poll(() => focusedText(page)).toBe('22')
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('grid')).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+    await expect(trigger).toContainText('Week of 21 September')
+  })
+})
+
 test.describe('date-range-picker', () => {
   test('picks both ends with the keyboard', async ({ page }) => {
     await open(page, 'date-range-picker')
