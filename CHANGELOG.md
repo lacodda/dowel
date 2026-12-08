@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Build
 - Regenerate the registry, v1.4 snapshot, props, llms and history
+- Regenerate dialog and app-shell in the registry and its v1.4 snapshot
 
 ### Documentation
 - Draw the line's scrollbars on the documentation site
@@ -15,6 +16,7 @@ All notable changes to this project are documented in this file.
 - A column to assemble a rail of several runs in
 - Scroll the set's own boxes under the overlay bar
 - One shell for the two date pickers
+- A held body, for parts that fill it and scroll themselves
 
 ### Testing
 - Measure a body that is a ScrollArea in its viewport
@@ -22,6 +24,8 @@ All notable changes to this project are documented in this file.
 - Record the stand with its boxes under the overlay bar
 - Give CalendarPopover its floor, keyboard walk, baselines and report
 - Hold the count's ink and each shape's tone and padding
+- Hold tree-view, app-shell and table above their floors again
+- Wait for the focus on an item as well as its highlight
 
 ## [1.3.0] - 2026-12-03
 
