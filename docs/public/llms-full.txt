@@ -1,4 +1,4 @@
-# dowel 1.3.0
+# dowel 1.4.0
 
 The complete documentation of the lacodda line design system, generated from the same sources the site is built from.
 
@@ -27,7 +27,7 @@ the steps it has, what a component will and will not do for you.
 
 ## Status
 
-**v1.3.0.** The theme and its scales, an accent for each of the nineteen
+**v1.4.0.** The theme and its scales, an accent for each of the nineteen
 products of the line, [every colour of each resolved](/dowel/reference/palettes/)
 for a product that does not draw with a browser - as JSON and as a Rust
 module, from one generator - the line's
@@ -44,7 +44,11 @@ from the JSON Schema its data already has, by
 settings, a sign-in, a dashboard's first day, a text read a paragraph at a
 time - and the first four are drawn together in [kilna-lite](/dowel/demo/). Dates
 and numbers are written in the application's language, never the browser's, and
-a month of days holds the screen it is given. A key is written once, in one
+a month of days holds the screen it is given; the two date pickers are one
+[shell](/dowel/components/calendar-popover/) a product's own picker is drawn
+in too. Every box the set scrolls - a screen, a rail, a dialog's body, a table,
+a code block, a long list - scrolls under the line's
+[overlay bar](/dowel/concepts/scrollbars/), and so does this site. A key is written once, in one
 [list of commands](/dowel/components/commands/) the keyboard, the palette and
 the sheet of shortcuts all read, and it works on any keyboard layout. Size now
 comes from the scale and is held there by a
@@ -16502,7 +16506,7 @@ a known gap rather than a fault of the product, and the way out is upstream: a
 label prop or a locale in Base UI. The command palette's input stands inside
 its popup, so it draws the button only while focus is trapped.
 
-Run by axe 4.14.1 against `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice`: 127 items of the stand, in two themes each; 47 rules applied, 13 WCAG criteria checked, 127 items with nothing owed.
+Run by axe 4.14.1 against `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice`: 128 items of the stand, in two themes each; 47 rules applied, 13 WCAG criteria checked, 128 items with nothing owed.
 
 ## Not yet passed
 
@@ -16526,7 +16530,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | activity-legend | 4 |  |  |
 | activity-weeks | 4 |  |  |
 | alert | 10 |  |  |
-| app-shell | 17 |  |  |
+| app-shell | 21 |  |  |
 | avatar | 17 |  |  |
 | badge | 4 |  |  |
 | banner | 10 |  |  |
@@ -16536,13 +16540,14 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | breadcrumbs | 15 |  |  |
 | button | 16 |  |  |
 | calendar-math | 4 |  |  |
+| calendar-popover | 15 |  |  |
 | calendar | 21 |  |  |
 | checkbox | 18 | `aria-toggle-field-name` |  |
 | chip | 17 |  |  |
-| code-block | 17 | `color-contrast` |  |
+| code-block | 18 | `color-contrast` |  |
 | collapsible | 15 |  |  |
 | color-field | 19 |  |  |
-| column-resize-handle | 19 |  |  |
+| column-resize-handle | 21 |  |  |
 | combobox | 21 |  |  |
 | command-palette | 7 |  |  |
 | commands | 21 |  |  |
@@ -16554,7 +16559,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | date-range-picker | 15 |  |  |
 | dialog | 12 |  |  |
 | diff-lines | 4 |  |  |
-| diff-view | 17 | `color-contrast` |  |
+| diff-view | 18 | `color-contrast` |  |
 | divider | 16 |  |  |
 | drawer | 12 |  |  |
 | duration-field | 13 |  |  |
@@ -16564,7 +16569,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | field-draft | 14 |  |  |
 | field | 24 |  |  |
 | file-drop | 13 |  |  |
-| filter-popover | 18 |  |  |
+| filter-popover | 23 |  |  |
 | frame | 23 |  |  |
 | image | 14 |  |  |
 | inline-field | 18 |  |  |
@@ -16581,7 +16586,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | login-screen | 23 | `color-contrast` |  |
 | marked-text | 13 | `color-contrast` |  |
 | menu | 13 |  |  |
-| nav-rail | 12 |  |  |
+| nav-rail | 18 |  |  |
 | notification-bell | 15 |  |  |
 | number-field | 19 |  |  |
 | number-format | 4 |  |  |
@@ -16626,7 +16631,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | stepper | 18 | `color-contrast` |  |
 | switch | 18 |  |  |
 | table-sort | 4 |  |  |
-| table | 23 | `color-contrast` |  |
+| table | 24 | `color-contrast` |  |
 | tabs | 20 |  |  |
 | tag-input | 15 |  |  |
 | textarea | 7 |  |  |
@@ -16642,7 +16647,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | tree-view | 21 | `color-contrast` |  |
 | truncate | 5 |  |  |
 | virtual-grid | 23 | `color-contrast` |  |
-| virtual-list | 18 | `aria-required-children` `color-contrast` |  |
+| virtual-list | 19 | `aria-required-children` |  |
 | window-drop | 16 |  |  |
 | window-frame | 25 | `color-contrast` |  |
 | wizard | 19 |  |  |

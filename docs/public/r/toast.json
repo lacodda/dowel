@@ -7,7 +7,7 @@
   "dependencies": [
     "@base-ui/react",
     "class-variance-authority",
-    "dowel-ui@^1.3.0"
+    "dowel-ui@^1.4.0"
   ],
   "registryDependencies": [
     "https://lacodda.github.io/dowel/r/scroll-area.json"
