@@ -65,7 +65,9 @@ A hundred and twenty-two primitives so far - controls, forms drawn from a JSON
 Schema, overlays on [Base UI](https://base-ui.com), menus, the command palette
 and every key it lists, tables and long lists, charts, a month of days, loading
 and empty screens, markdown, code and diffs, a screen's frame and how it
-divides, a desktop window's own chrome, and the line's marks.
+divides, a desktop window's own chrome, and the line's marks. Every box among
+them that scrolls - a screen, a rail, a dialog's body, a table, a code block, a
+long list - scrolls under the line's overlay bar, never beside a gutter.
 
 Each is written in the vocabulary - no raw colours, no `dark:` utilities, no
 date in the browser's language - and runs its own gate: axe, the keyboard, a

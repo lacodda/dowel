@@ -35,7 +35,7 @@ the steps it has, what a component will and will not do for you.
 
 ## Status
 
-**v1.3.0.** The theme and its scales, an accent for each of the nineteen
+**v1.4.0.** The theme and its scales, an accent for each of the nineteen
 products of the line, [every colour of each resolved](/dowel/reference/palettes/)
 for a product that does not draw with a browser - as JSON and as a Rust
 module, from one generator - the line's
@@ -52,7 +52,11 @@ from the JSON Schema its data already has, by
 settings, a sign-in, a dashboard's first day, a text read a paragraph at a
 time - and the first four are drawn together in [kilna-lite](/dowel/demo/). Dates
 and numbers are written in the application's language, never the browser's, and
-a month of days holds the screen it is given. A key is written once, in one
+a month of days holds the screen it is given; the two date pickers are one
+[shell](/dowel/components/calendar-popover/) a product's own picker is drawn
+in too. Every box the set scrolls - a screen, a rail, a dialog's body, a table,
+a code block, a long list - scrolls under the line's
+[overlay bar](/dowel/concepts/scrollbars/), and so does this site. A key is written once, in one
 [list of commands](/dowel/components/commands/) the keyboard, the palette and
 the sheet of shortcuts all read, and it works on any keyboard layout. Size now
 comes from the scale and is held there by a
