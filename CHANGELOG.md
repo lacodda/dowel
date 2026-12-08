@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.4.0] - 2026-12-08
+
+### Build
+- Regenerate the registry, v1.4 snapshot, props, llms and history
+
+### Documentation
+- Draw the line's scrollbars on the documentation site
+
+### Features
+- Draw the viewport as a landmark, and take a ceiling on the root
+- A column to assemble a rail of several runs in
+- Scroll the set's own boxes under the overlay bar
+- One shell for the two date pickers
+
+### Testing
+- Measure a body that is a ScrollArea in its viewport
+- Keep popups unmounting at once under jsdom
+- Record the stand with its boxes under the overlay bar
+- Give CalendarPopover its floor, keyboard walk, baselines and report
+- Hold the count's ink and each shape's tone and padding
+
 ## [1.3.0] - 2026-12-03
 
 ### Bug Fixes
