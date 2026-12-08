@@ -42,6 +42,11 @@ clicking a third time.
 - half made or whole - the popup offers it under the month, the way DatePicker
 does; `onValueChange` is told the empty range, `{}`.
 
+**Drawn in [CalendarPopover](/dowel/components/calendar-popover/).** The
+trigger, the popup and the button under the month are the shell's, shared with
+the other picker, so a fix to them lands in both. A picker of something else —
+a week, a month — is the same shell around its own arithmetic.
+
 ## Props
 
 | Prop | Type | Default | |

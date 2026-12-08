@@ -21,6 +21,7 @@ import { DurationFieldSection } from './sections/duration-field'
 import { PasswordFieldSection } from './sections/password-field'
 import { CalendarMathSection } from './sections/calendar-math'
 import { CalendarSection } from './sections/calendar'
+import { CalendarPopoverSection } from './sections/calendar-popover'
 import { DatePickerSection } from './sections/date-picker'
 import { DateRangePickerSection } from './sections/date-range-picker'
 import { TimeFieldSection } from './sections/time-field'
@@ -171,6 +172,7 @@ export const sections: Section[] = [
   { id: 'password-field', title: 'PasswordField', render: () => <PasswordFieldSection /> },
   { id: 'calendar-math', title: 'calendar-math', kind: 'utility', render: () => <CalendarMathSection /> },
   { id: 'calendar', title: 'Calendar', render: () => <CalendarSection /> },
+  { id: 'calendar-popover', title: 'CalendarPopover', render: () => <CalendarPopoverSection /> },
   { id: 'date-picker', title: 'DatePicker', render: () => <DatePickerSection /> },
   { id: 'date-range-picker', title: 'DateRangePicker', render: () => <DateRangePickerSection /> },
   { id: 'time-field', title: 'TimeField', render: () => <TimeFieldSection /> },

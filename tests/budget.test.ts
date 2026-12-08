@@ -196,24 +196,6 @@ describe('what a primitive weighs', () => {
         'font and stood a third taller than every other list in the set. Then (v0.40) ' +
         'the room it hangs in on both axes, per size, which tests/ceilings.test.ts holds.',
     },
-    'date-range-picker': {
-      ceiling: 4608,
-      because:
-        'One field with three states the reader moves through - nothing, a start waiting ' +
-        'for its end, a whole range - each named on the trigger with the label first ' +
-        '(WCAG 2.5.3), and the way back to nothing under the month. The calendar, its ' +
-        'sums and the field classes are already their own modules. Then (v0.40) a name ' +
-        'for its popup, which is a dialog, and the focus on the day rather than the first ' +
-        'button in it.',
-    },
-    'date-picker': {
-      ceiling: 4352,
-      because:
-        'The trigger named with its label first (WCAG 2.5.3), a hidden input for a form, ' +
-        'the way back to nothing under the month, and (v0.40) a name for its popup and ' +
-        'the focus on the chosen day. The calendar, its sums and the field classes are ' +
-        'already their own modules; what the two pickers still share is one popup shape.',
-    },
     'tree-view': {
       ceiling: 6912,
       because:
@@ -548,10 +530,14 @@ describe('what a primitive drags in', () => {
     // whole reason it exists as a file of its own.
     'calendar-math': [],
     // A field that opens a month: Input's clothes on the trigger, our own
-    // Popover for the panel, and the calendar inside it.
-    // Button: the way back to no date, in the product's words.
-    'date-picker': ['button', 'input', 'popover', 'calendar', 'calendar-math'],
-    'date-range-picker': ['button', 'input', 'popover', 'calendar', 'calendar-math'],
+    // Popover for the panel, and the calendar inside it. Button: the way back
+    // to nothing, in the product's words.
+    'calendar-popover': ['button', 'calendar', 'input', 'popover'],
+    // The two pickers are the shell around their own arithmetic. Each carried
+    // the popup shape until v1.4, both over the ceiling for it, and the focus
+    // defect of v0.40 had to be fixed in each.
+    'date-picker': ['calendar-math', 'calendar-popover'],
+    'date-range-picker': ['calendar-math', 'calendar-popover'],
     // The month view: the Calendar's weeks and keys from `calendar-math`, the
     // overlay scrollbar for a day opened in place, and the line whose height
     // the fold is counted in.

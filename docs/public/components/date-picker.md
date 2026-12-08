@@ -66,6 +66,11 @@ alone. A press on the label opens the month.
 The value, the arithmetic and the keyboard are the
 [Calendar](/dowel/components/calendar/)'s; this is the field around it.
 
+**Drawn in [CalendarPopover](/dowel/components/calendar-popover/).** The
+trigger, the popup and the button under the month are the shell's, shared with
+the other picker, so a fix to them lands in both. A picker of something else —
+a week, a month — is the same shell around its own arithmetic.
+
 ## Props
 
 | Prop | Type | Default | |

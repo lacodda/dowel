@@ -38,6 +38,7 @@ Components are copied into a project with `npx shadcn add <url>` rather than imp
 - [Button](https://lacodda.github.io/dowel/components/button.md): The seven buttons the products of the line actually reach for, on the vocabulary rather than on raw values.
 - [Calendar](https://lacodda.github.io/dowel/components/calendar.md): A month of days, built on Intl rather than on a date library - and a value that is a string, never a Date.
 - [calendar-math](https://lacodda.github.io/dowel/components/calendar-math.md): The date arithmetic under the Calendar, importable on its own - strings in, strings out, no Date and no library.
+- [CalendarPopover](https://lacodda.github.io/dowel/components/calendar-popover.md): A field that opens a month - the shell DatePicker and DateRangePicker are drawn in, and the one a product's own picker is drawn in too.
 - [Checkbox](https://lacodda.github.io/dowel/components/checkbox.md): A box, its tick, and the words next to it - including the dash that means "some of these".
 - [Chip](https://lacodda.github.io/dowel/components/chip.md): A badge you can act on: removable, switchable, or with a count - and a row of them that switch together.
 - [CodeBlock](https://lacodda.github.io/dowel/components/code-block.md): Code shown inside a product - the frame, the gutter, the copy button. The highlighter is deliberately yours.
