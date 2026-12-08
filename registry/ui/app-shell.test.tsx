@@ -70,6 +70,9 @@ describe('AppShell', () => {
     const withNeither = (alone.firstElementChild as HTMLElement).style
     expect(zeroless(withNeither.gridTemplateColumns)).toBe('minmax(0, 1fr)')
     expect(zeroless(withNeither.gridTemplateRows)).toBe('minmax(0, 1fr)')
+    // Nor a box for either: an empty cell would take the one track there is,
+    // and push the screen into a row and a column that do not exist.
+    expect(alone.firstElementChild?.children).toHaveLength(1)
   })
 
   it('takes the chrome sizes from the theme rather than inventing them', () => {
@@ -189,6 +192,14 @@ describe('Screen', () => {
     expect(new Set(drawn.values()).size, 'two pad steps draw the same').toBe(steps.length)
     expect(drawn.get('none')).not.toContain('px-')
     expect(screenPadVariants({})).toBe(drawn.get('default'))
+  })
+
+  it('pads a flowing screen by the step it is given, on the content box', () => {
+    const { rerender } = render(<Screen pad="tight">content</Screen>)
+    const box = () => screen.getByText('content')
+    expect(box().className).toContain('px-4')
+    rerender(<Screen pad="none">content</Screen>)
+    expect(box().className).not.toContain('px-')
   })
 
   it('pads a held screen as well', () => {

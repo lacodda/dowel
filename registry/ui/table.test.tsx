@@ -271,6 +271,35 @@ describe('the rows', () => {
     expect(not?.hasAttribute('aria-selected')).toBe(false)
   })
 
+  it('keeps a plain heading and cell at the start, and a numeric pair at the end', () => {
+    render(
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableHeader>Name</TableHeader>
+            <TableHeader numeric>Plays</TableHeader>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          <TableRow>
+            <TableCell>Hook</TableCell>
+            <TableCell numeric>12</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    )
+    const [name, plays] = screen.getAllByRole('columnheader')
+    const [hook, count] = screen.getAllByRole('cell')
+    for (const plain of [name!, hook!]) {
+      expect(plain.className).not.toContain('text-right')
+      expect(plain.className).not.toContain('tabular-nums')
+    }
+    for (const numeric of [plays!, count!]) {
+      expect(numeric.className).toContain('text-right')
+      expect(numeric.className).toContain('tabular-nums')
+    }
+  })
+
   it('gives a numeric cell the lining figures and the right edge', () => {
     // A column of numbers that is not aligned is the commonest defect in a
     // table and the one nobody files a bug about.
@@ -328,6 +357,22 @@ describe('the shell', () => {
     expect(ref.current).toBe(box)
     // The ceiling is the root's, which is where it makes the box scroll.
     expect(box.parentElement!.className).toContain('max-h-96')
+  })
+
+  it('claims no group without a name, so a table inside a named region is not named twice', () => {
+    const { container } = render(
+      <TableScroll>
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell>a</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </TableScroll>,
+    )
+    expect(screen.queryByRole('group')).toBeNull()
+    expect(scroller(container).hasAttribute('aria-label')).toBe(false)
   })
 
   it('gives a sticky heading its own ground', () => {

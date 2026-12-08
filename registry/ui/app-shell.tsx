@@ -188,7 +188,7 @@ export function Screen({ scroll, pad, className, children, ...props }: ScreenPro
     <ScrollArea
       render={<main {...props} />}
       orientation="vertical"
-      className={screenVariants({ scroll })}
+      className={screenVariants()}
       contentClassName={cn(screenPadVariants({ pad }), className)}
     >
       {children}

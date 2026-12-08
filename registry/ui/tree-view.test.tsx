@@ -412,3 +412,104 @@ describe('the window, measured', () => {
     expect(tree.scrollTop).toBe(24 * 12 - 240)
   })
 })
+
+describe('the keys and the clicks it owns', () => {
+  it('keeps every key it acts on from the page', () => {
+    // An arrow the tree moved on that also scrolled the page moved two things
+    // at once; Space would have paged the screen.
+    render(<TreeView nodes={nodes} open={new Set(['src'])} label="Files" />)
+    const tree = screen.getByRole('tree')
+    for (const key of ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End', 'Enter', ' ']) {
+      expect(fireEvent.keyDown(tree, { key }), `${key} reached the page`).toBe(false)
+    }
+    // And a key it has nothing to do with goes on its way.
+    expect(fireEvent.keyDown(tree, { key: 'a' })).toBe(true)
+  })
+
+  it('chooses a leaf with Space as it does with Enter', async () => {
+    const onSelect = vi.fn()
+    render(<TreeView nodes={nodes} label="Files" onSelect={onSelect} />)
+    await userEvent.tab()
+    await userEvent.keyboard('{End}{ArrowUp}')
+    expect(cursor()).toBe('tree-readme')
+    await userEvent.keyboard(' ')
+    expect(onSelect).toHaveBeenCalledWith('readme')
+  })
+
+  it('jumps from a closed folder to its parent with Left, rather than closing it again', async () => {
+    render(<TreeView nodes={nodes} open={new Set(['src'])} label="Files" />)
+    await userEvent.tab()
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}')
+    expect(cursor()).toBe('tree-ui')
+    await userEvent.keyboard('{ArrowLeft}')
+    expect(cursor()).toBe('tree-src')
+  })
+
+  it('stays put on Left at a row with no parent', async () => {
+    render(<TreeView nodes={nodes} label="Files" />)
+    await userEvent.tab()
+    await userEvent.keyboard('{ArrowDown}')
+    expect(cursor()).toBe('tree-readme')
+    await userEvent.keyboard('{ArrowLeft}')
+    expect(cursor()).toBe('tree-readme')
+  })
+
+  it('chooses a leaf with nobody listening, by key and by click', async () => {
+    render(<TreeView nodes={nodes} label="Files" />)
+    await userEvent.tab()
+    await userEvent.keyboard('{ArrowDown}{Enter}')
+    await userEvent.click(row('README.md'))
+    expect(cursor()).toBe('tree-readme')
+  })
+
+  it('opens and shuts a folder by click, and leaves the open set alone for a leaf', async () => {
+    const onOpenChange = vi.fn()
+    render(<TreeView nodes={nodes} label="Files" onOpenChange={onOpenChange} />)
+    await userEvent.click(row('README.md'))
+    expect(onOpenChange).not.toHaveBeenCalled()
+    await userEvent.click(row('src'))
+    expect(row('src').getAttribute('aria-expanded')).toBe('true')
+    await userEvent.click(row('src'))
+    expect(row('src').getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('moves the cursor to the row clicked, so the arrows go on from there', async () => {
+    render(<TreeView nodes={nodes} label="Files" />)
+    await userEvent.click(row('README.md'))
+    expect(cursor()).toBe('tree-readme')
+    await userEvent.keyboard('{ArrowDown}')
+    expect(cursor()).toBe('tree-empty')
+  })
+
+  it('draws an empty tree without a cursor', () => {
+    render(<TreeView nodes={[]} label="Files" />)
+    expect(screen.getByRole('tree').hasAttribute('aria-activedescendant')).toBe(false)
+  })
+})
+
+describe('the box it is drawn in', () => {
+  it('is the tree itself when every row is drawn, with nothing scrolling round it', () => {
+    const { container } = render(<TreeView nodes={nodes} label="Files" className="mt-2" />)
+    const tree = screen.getByRole('tree')
+    expect(container.firstElementChild).toBe(tree)
+    expect(tree.className).toContain('focus-visible:outline-accent')
+    expect(tree.className).toContain('mt-2')
+  })
+
+  it('is the scroller when windowed, its rows riding down the spacer as it scrolls', () => {
+    const height = Object.getOwnPropertyDescriptor(Element.prototype, 'clientHeight')!
+    Object.defineProperty(Element.prototype, 'clientHeight', { configurable: true, get: () => 240 })
+    try {
+      const many: TreeNode[] = Array.from({ length: 500 }, (_, index) => ({ id: `f${index}`, label: `f${index}` }))
+      render(<TreeView nodes={many} label="Files" rowHeight={24} overscan={0} />)
+      const tree = screen.getByRole('tree')
+      expect(tree.classList.contains('base-ui-disable-scrollbar')).toBe(true)
+      tree.scrollTop = 24 * 100
+      fireEvent.scroll(tree)
+      const riding = screen.getAllByRole('treeitem')[0]!.parentElement as HTMLElement
+      expect(riding.style.transform).toBe('translateY(2400px)')
+    } finally {
+      Object.defineProperty(Element.prototype, 'clientHeight', height)
+    }
+  })
+})
