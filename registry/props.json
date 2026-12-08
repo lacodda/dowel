@@ -2646,7 +2646,14 @@
       {
         "name": "DialogBody",
         "description": "The part that scrolls. It takes the height the header and the actions leave, and only it moves when there is more than fits. It takes a ref, for a dialog that opens with the focus on what it says rather than on a button.",
-        "props": [],
+        "props": [
+          {
+            "name": "scroll",
+            "type": "flow | held",
+            "default": "'flow'",
+            "description": "`flow` (the default) scrolls the body under the overlay bar, and `className` is the content's. `held` is a body that does not scroll itself: a bounded column, `className` on it, for a body whose parts fill it and scroll on their own - a viewer whose picture fits the popup, a PDF frame, a `pre` with its own overflow. Flowing, such a part would be measured against content that grows with it, and a frame told to fill would fill nothing."
+          }
+        ],
         "inherits": [
           {
             "kind": "react",

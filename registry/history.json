@@ -293,6 +293,14 @@
       "version": "1.4.0",
       "changes": [
         {
+          "type": "test",
+          "scope": null,
+          "breaking": false,
+          "summary": "hold tree-view, app-shell and table above their floors again",
+          "date": "2026-12-08",
+          "commit": "c99061ba8d"
+        },
+        {
           "type": "feat",
           "scope": "ui",
           "breaking": false,
@@ -1992,6 +2000,14 @@
     {
       "version": "1.4.0",
       "changes": [
+        {
+          "type": "feat",
+          "scope": "dialog",
+          "breaking": false,
+          "summary": "a held body, for parts that fill it and scroll themselves",
+          "date": "2026-12-08",
+          "commit": "dd17cf5c88"
+        },
         {
           "type": "feat",
           "scope": "ui",

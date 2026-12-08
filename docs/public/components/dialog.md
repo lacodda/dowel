@@ -77,6 +77,20 @@ keeps a little room at its top and bottom, because it scrolls and so it clips:
 the focus ring of its first or last field would otherwise be cut where it meets
 the edge.
 
+The body scrolls under the line's overlay bar, so `className` is the content's
+- its layout and its margins, `flex flex-col gap-3` - and the ref is the
+scrolling box's. A body whose parts fill it and scroll on their own - a viewer
+whose picture fits the popup, a PDF frame, a `pre` with its own overflow - is
+`scroll="held"`: a bounded column with `className` on it, the same edges, and
+no scroll of its own. Flowing, such a part is measured against content that
+grows with it, and a frame told to fill the body fills nothing.
+
+```tsx
+<DialogBody scroll="held" className="gap-2">
+  <iframe title={name} src={url} className="min-h-0 flex-1" />
+</DialogBody>
+```
+
 ## Popups inside it
 
 A select, a menu, a date picker or a tooltip opened inside the dialog opens
@@ -163,7 +177,11 @@ And every prop of `HTMLAttributes<HTMLDivElement>`, passed on.
 
 The part that scrolls. It takes the height the header and the actions leave, and only it moves when there is more than fits. It takes a ref, for a dialog that opens with the focus on what it says rather than on a button.
 
-Every prop of `ComponentProps<'div'>`, passed on.
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `scroll` | `flow \| held` | `'flow'` | `flow` (the default) scrolls the body under the overlay bar, and `className` is the content's. `held` is a body that does not scroll itself: a bounded column, `className` on it, for a body whose parts fill it and scroll on their own - a viewer whose picture fits the popup, a PDF frame, a `pre` with its own overflow. Flowing, such a part would be measured against content that grows with it, and a frame told to fill would fill nothing. |
+
+And every prop of `ComponentProps<'div'>`, passed on.
 
 ### `DialogActions`
 
