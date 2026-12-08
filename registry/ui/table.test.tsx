@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { scroller } from '../../tests/overflow'
 import { compileClasses, utilityRules } from '../../tests/compile'
 import {
   Table,
@@ -299,8 +300,34 @@ describe('the shell', () => {
   it('scrolls in the wrapper, because a table cannot scroll itself', () => {
     // `overflow` on a `<table>` does nothing. The wrapper is the only place a
     // scrollbar can live, and the only thing a sticky heading can stick in.
+    // The wrapper is a ScrollArea, so its bar is laid over the rows and takes
+    // no room: a strip under the last row is what a thin browser bar is.
     const { container } = render(<Example />)
-    expect(container.firstElementChild?.className).toContain('overflow-x-auto')
+    const box = scroller(container)
+    expect(box.contains(container.querySelector('table'))).toBe(true)
+    expect(box.style.overflowX).not.toBe('hidden')
+    expect(box.style.overflowY).not.toBe('hidden')
+    expect(container.firstElementChild?.className).toContain('w-full')
+  })
+
+  it('names the box when told, and gives the rest of the props to the box that scrolls', () => {
+    const ref = { current: null as HTMLDivElement | null }
+    render(
+      <TableScroll label="Works" id="works" viewportRef={ref} className="max-h-96">
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell>a</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </TableScroll>,
+    )
+    const box = screen.getByRole('group', { name: 'Works' })
+    expect(box.id).toBe('works')
+    expect(ref.current).toBe(box)
+    // The ceiling is the root's, which is where it makes the box scroll.
+    expect(box.parentElement!.className).toContain('max-h-96')
   })
 
   it('gives a sticky heading its own ground', () => {

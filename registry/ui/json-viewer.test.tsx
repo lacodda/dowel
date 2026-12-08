@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { scroller } from '../../tests/overflow'
 import { JsonViewer } from './json-viewer'
 
 /*
@@ -235,7 +236,16 @@ describe('JsonViewer', () => {
 
   it('hands selection back, because data is read to be taken away', () => {
     const { container } = render(<JsonViewer value={{}} label="Payload" />)
-    expect(container.firstElementChild?.className).toContain('select-text')
+    expect(scroller(container).firstElementChild?.className).toContain('select-text')
+  })
+
+  it('is the box that scrolls, and a tab stop whether it overflows or not', () => {
+    // The tree is a composite: the arrows move a cursor inside it, so the
+    // stop is there for a short payload too. Its bar is the overlay one.
+    render(<JsonViewer value={{ a: 1 }} label="Payload" />)
+    const tree = screen.getByRole('tree', { name: 'Payload' })
+    expect(tree.className).toMatch(/base-ui-disable-scrollbar/)
+    expect(tree.tabIndex).toBe(0)
   })
 
   it('lets the caller win a conflict', () => {

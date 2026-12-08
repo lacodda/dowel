@@ -148,7 +148,7 @@ Every prop of Base UI's `Toast.Title`, passed on.
 
 ### `ToastDescription`
 
-The sentence under it, and the toast's `aria-describedby`. The part that scrolls when the sentence is longer than the window.
+The sentence under it, and the toast's `aria-describedby`. The part that scrolls when the sentence is longer than the window - under the line's overlay bar, so the one toast that runs long does not wrap its sentence again around a strip of browser bar.
 
 Every prop of Base UI's `Toast.Description`, passed on.
 

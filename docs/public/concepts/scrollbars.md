@@ -142,8 +142,10 @@ area:
 - **[ScrollArea](/dowel/components/scroll-area/)** is a real overlay: the native
   bar is hidden, and a thumb is drawn over the content and takes no space.
 - **`scrollbar-gutter: stable`** keeps the strip reserved whether or not anything
-  scrolls, so nothing moves. The flow form of
-  [`Screen`](/dowel/components/app-shell/) does this for a whole page.
+  scrolls, so nothing moves — at the price of a strip down the edge that is there
+  even when nothing scrolls, which is the gutter the rule forbids. The set uses
+  it nowhere: every box of its own that scrolls is a ScrollArea, the flow form
+  of [`Screen`](/dowel/components/app-shell/) among them.
 
 ## Under a strict Content-Security-Policy
 

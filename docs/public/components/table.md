@@ -86,8 +86,13 @@ the sorted columns alone came out in title case.
 
 **`TableScroll` is not decoration.** `overflow` on a `<table>` does nothing, so
 the wrapper is the only place a scrollbar can live — and the only thing a
-sticky heading can stick inside. The scrollbar it gets is the theme's overlay
-one, which takes no room in the layout.
+sticky heading can stick inside. It is a
+[ScrollArea](/dowel/components/scroll-area/), so its bar is laid over the rows
+and takes no room: a table wider than its box does not grow a strip under its
+last row, and one that grows past the fold does not shift the column beside
+it. Its height or ceiling goes in `className` — the box a sticky heading sticks
+inside — and `label` names it, since it becomes a tab stop when the table runs
+past it.
 
 **`sticky` is off by default.** A sticky heading needs a container with a
 height; switched on by default it would silently do nothing in the common case
@@ -125,7 +130,12 @@ Every prop of `HTMLAttributes<HTMLTableElement>`, passed on.
 
 The scroll container a table needs, and the one a sticky heading sticks in.
 
-Every prop of `HTMLAttributes<HTMLDivElement>`, passed on.
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Names the box, which becomes a tab stop when the table is wider or taller than it: "Works". Leave it out and the stop is the box alone, as a browser's own scroller is - a reader tabbing onto it then hears the table and nothing that says what it is. |
+| `viewportRef` | `Ref<HTMLDivElement>` |  | The scrolling element, for a product that sets or reads its position. |
+
+And every prop of `HTMLAttributes<HTMLDivElement>`, passed on.
 
 ### `TableHead`
 

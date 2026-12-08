@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { overflowing, scroller } from '../../tests/overflow'
 import { DiffView } from './diff-view'
 
 /*
@@ -26,7 +27,7 @@ describe('DiffView', () => {
     )
     // Three lines against five, so a filtered pair of columns would be three
     // rows and five. Paired, it is five rows of two cells: ten in one grid.
-    const grid = container.querySelector('.overflow-auto > .grid') as HTMLElement
+    const grid = scroller(container).querySelector('.grid') as HTMLElement
     expect(grid.children).toHaveLength(10)
 
     // And the cells alternate side, which is what keeps a line opposite its
@@ -87,7 +88,7 @@ describe('DiffView', () => {
       <DiffView before={'a\nb'} after={'a\nc'} beforeLabel="v1" afterLabel="v2" />,
     )
     const scrollers = [...container.querySelectorAll('*')].filter((element) =>
-      element.className.toString().includes('overflow-auto'),
+      /overflow-(auto|scroll)|base-ui-disable-scrollbar/.test(element.className.toString()),
     )
     expect(scrollers, 'a diff has one scroller; two come apart when either is touched').toHaveLength(1)
   })
@@ -147,7 +148,7 @@ describe('DiffView', () => {
     const { container } = render(
       <DiffView before={'a\nb'} after="a" beforeLabel="v1" afterLabel="v2" numbered={false} />,
     )
-    const cells = container.querySelectorAll('.overflow-auto .flex > span:first-child')
+    const cells = scroller(container).querySelectorAll('.flex > span:first-child')
     expect(cells.length).toBeGreaterThan(0)
     for (const cell of cells) expect(cell.className).toContain('select-none')
   })
@@ -251,17 +252,30 @@ describe('DiffView', () => {
     expect(container.textContent).toContain(' ')
   })
 
-  it('lets the scrolling region be reached by the keyboard', () => {
-    const { container } = render(
-      <DiffView before={'a\nb'} after={'a\nc'} beforeLabel="v1" afterLabel="v2" />,
-    )
-    expect(container.querySelector('[tabindex="0"]')).not.toBeNull()
+  it('lets the scrolling region be reached by the keyboard', async () => {
+    // A tab stop while it scrolls, and only then: a stop that scrolls
+    // nowhere is one the reader wastes.
+    const restore = overflowing()
+    try {
+      const { container } = render(
+        <DiffView before={'a\nb'} after={'a\nc'} beforeLabel="v1" afterLabel="v2" />,
+      )
+      await waitFor(() => expect(scroller(container).tabIndex).toBe(0))
+    } finally {
+      restore()
+    }
+  })
+
+  it('scrolls under the overlay bar, down and never across', () => {
+    // The lines wrap; a sideways bar would only ever be a strip of nothing.
+    const { container } = render(<DiffView before="a" after="b" beforeLabel="v1" afterLabel="v2" />)
+    expect(scroller(container).style.overflowX).toBe('hidden')
+    expect(scroller(container).parentElement!.className).toContain('max-h-[var(--diff-max)]')
   })
 
   it('hands selection back, because a comparison is read to copy from', () => {
     const { container } = render(<DiffView before="a" after="b" beforeLabel="v1" afterLabel="v2" />)
-    const scroller = container.querySelector('.overflow-auto') as HTMLElement
-    expect(scroller.className).toContain('select-text')
+    expect(scroller(container).firstElementChild!.className).toContain('select-text')
   })
 
   it('lets the caller win a conflict', () => {

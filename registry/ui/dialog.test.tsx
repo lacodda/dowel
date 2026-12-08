@@ -417,8 +417,13 @@ describe('Dialog', () => {
     expect(popup, 'the popup scrolls as a whole again').not.toContain('overflow-y-auto')
     expect(popup).toEqual(expect.arrayContaining(['flex', 'flex-col', 'overflow-hidden']))
 
-    const body = screen.getByTestId('body').className.split(/\s+/)
-    expect(body).toEqual(expect.arrayContaining(['min-h-0', 'flex-1', 'overflow-y-auto']))
+    // The body is a ScrollArea's viewport: its own bar is hidden and the
+    // drawn one sits over the content, so a body one line too long does not
+    // lose a bar's width from every line. The area takes the height left.
+    const body = screen.getByTestId('body')
+    expect(body.className).toMatch(/base-ui-disable-scrollbar/)
+    expect(body.style.overflowX, 'a body scrolls down, not across').toBe('hidden')
+    expect(body.parentElement!.className.split(/\s+/)).toEqual(expect.arrayContaining(['min-h-0', 'flex-1']))
 
     expect(screen.getByTestId('actions').className.split(/\s+/)).toContain('shrink-0')
     const header = screen.getByRole('heading', { name: 'Edit style' }).closest('.shrink-0')
@@ -491,8 +496,34 @@ describe('Dialog', () => {
     // that is first or last takes the edge the missing part would have given.
     render(<Editor />)
     expect(screen.getByRole('dialog').className.split(/\s+/)).not.toContain('p-5')
-    const body = screen.getByTestId('body').className.split(/\s+/)
-    expect(body).toEqual(expect.arrayContaining(['px-5', 'first:pt-5', 'last:pb-5']))
+    // The margins are the content's, so they scroll with it; whether the body
+    // is first or last is the area's, which is the popup's child.
+    const body = screen.getByTestId('body')
+    expect(body.parentElement!.className.split(/\s+/)).toContain('group/body')
+    expect(body.parentElement!.parentElement).toBe(screen.getByRole('dialog'))
+    const content = body.firstElementChild!.className.split(/\s+/)
+    expect(content).toEqual(expect.arrayContaining(['px-5', 'group-first/body:pt-5', 'group-last/body:pb-5']))
+  })
+
+  it('lays the content out as the product asks, and hands the ref the box that scrolls', () => {
+    // `className` is the content's - `flex flex-col gap-3` in every product -
+    // and a ref is for a dialog that opens with the focus on what it says.
+    const ref = { current: null as HTMLDivElement | null }
+    render(
+      <Dialog open>
+        <DialogPopup>
+          <DialogTitle>Title</DialogTitle>
+          <DialogBody ref={ref} data-testid="body" className="flex flex-col gap-3">
+            <p>Text</p>
+          </DialogBody>
+        </DialogPopup>
+      </Dialog>,
+    )
+    const body = screen.getByTestId('body')
+    expect(ref.current).toBe(body)
+    expect(body.hasAttribute('data-dialog-body')).toBe(true)
+    expect(body.firstElementChild!.className).toContain('gap-3')
+    expect(body.className).not.toContain('gap-3')
   })
 
   it('leaves room above and below the body for a ring', async () => {
@@ -500,15 +531,15 @@ describe('Dialog', () => {
     // no padding at the top or the bottom, and the ring of its first or last
     // field was cut where it met the edge (kilna, order 8065).
     render(<Editor />)
-    const body = screen.getByTestId('body').className.split(/\s+/)
-    expect(body).toContain('py-1.5')
+    const content = screen.getByTestId('body').firstElementChild!.className.split(/\s+/)
+    expect(content).toContain('py-1.5')
     // ...and the edge a missing header or foot would have given still wins,
     // because a variant is written after the plain class it overrides.
-    const css = await compileClasses(body)
+    const css = await compileClasses(content)
     const plain = css.indexOf(String.raw`.py-1\.5`)
     expect(plain).toBeGreaterThan(-1)
-    expect(css.indexOf(String.raw`.first\:pt-5`)).toBeGreaterThan(plain)
-    expect(css.indexOf(String.raw`.last\:pb-5`)).toBeGreaterThan(plain)
+    expect(css.indexOf(String.raw`.group-first\/body\:pt-5`)).toBeGreaterThan(plain)
+    expect(css.indexOf(String.raw`.group-last\/body\:pb-5`)).toBeGreaterThan(plain)
   })
 
   it('draws the size it is asked for, over a scrim unless told not to', () => {

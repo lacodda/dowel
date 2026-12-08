@@ -2,6 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { scroller } from '../../tests/overflow'
 import { VirtualList, scrollToShow, windowFor } from './virtual-list'
 
 /*
@@ -176,7 +177,7 @@ describe('what the component puts in the document', () => {
 
   it('carries the spacer that makes the scrollbar honest', () => {
     const { container } = render(<Example />)
-    const spacer = container.querySelector('[style*="height"]')
+    const spacer = scroller(container).querySelector('[style*="height"]')
     expect(spacer?.getAttribute('style')).toContain('2000000px')
   })
 

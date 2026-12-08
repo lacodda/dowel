@@ -4241,6 +4241,36 @@
     "dir": "ui",
     "components": [
       {
+        "name": "NavColumn",
+        "description": "The column a rail of several runs is assembled in. It draws the frame once, scrolls with the line's overlay bar, and lets a NavSpacer reach the foot.",
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "required": true,
+            "description": "Names the column, which becomes a tab stop when its runs are taller than the window: \"Navigation\". Each run inside is named by its own `label`."
+          },
+          {
+            "name": "collapsed",
+            "type": "boolean",
+            "default": "false",
+            "description": "The column with only its icons: narrower margins, and every entry, caption and foot centred on one line. Pass the same `collapsed` to the runs and captions inside."
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "description": "On the column itself: its width, its edge."
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "required": true,
+            "description": "NavRails, NavGroups, a NavSpacer - the rail the product assembles."
+          }
+        ],
+        "inherits": []
+      },
+      {
         "name": "NavRail",
         "props": [
           {
@@ -5608,8 +5638,12 @@
           {
             "name": "label",
             "type": "string",
-            "required": true,
             "description": "Names the viewport, which becomes a tab stop when its content overflows: \"Recent activity\", \"Diff of main.rs\". No default - it is the product's word."
+          },
+          {
+            "name": "render",
+            "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+            "description": "The element the scrolling box is drawn as, when that box is a landmark of its own - `<main />` for a screen, `<nav aria-label=\"Screens\" />` for a rail. Its role and name are the tab stop's, so `label` is left out."
           },
           {
             "name": "fade",
@@ -5631,12 +5665,17 @@
           {
             "name": "className",
             "type": "string",
-            "description": "On the root: its size is the area's size, so the height goes here."
+            "description": "On the root: its size is the area's size, so a height or a ceiling - `h-64`, `max-h-80`, `flex-1` - goes here."
           },
           {
             "name": "viewportClassName",
             "type": "string",
-            "description": "On the scrolling element, for padding that should scroll with the content."
+            "description": "On the scrolling element: what scrolls with it, such as `overscroll-contain`."
+          },
+          {
+            "name": "contentClassName",
+            "type": "string",
+            "description": "On the box the content is laid out in: `flex min-h-full flex-col` lets a spacer push what follows to the foot of an area taller than its content."
           },
           {
             "name": "children",
@@ -6877,7 +6916,18 @@
       {
         "name": "TableScroll",
         "description": "The scroll container a table needs, and the one a sticky heading sticks in.",
-        "props": [],
+        "props": [
+          {
+            "name": "label",
+            "type": "string",
+            "description": "Names the box, which becomes a tab stop when the table is wider or taller than it: \"Works\". Leave it out and the stop is the box alone, as a browser's own scroller is - a reader tabbing onto it then hears the table and nothing that says what it is."
+          },
+          {
+            "name": "viewportRef",
+            "type": "Ref<HTMLDivElement>",
+            "description": "The scrolling element, for a product that sets or reads its position."
+          }
+        ],
         "inherits": [
           {
             "kind": "react",
@@ -7680,7 +7730,7 @@
       },
       {
         "name": "ToastDescription",
-        "description": "The sentence under it, and the toast's `aria-describedby`. The part that scrolls when the sentence is longer than the window.",
+        "description": "The sentence under it, and the toast's `aria-describedby`. The part that scrolls when the sentence is longer than the window - under the line's overlay bar, so the one toast that runs long does not wrap its sentence again around a strip of browser bar.",
         "props": [],
         "inherits": [
           {

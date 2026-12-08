@@ -2,6 +2,7 @@ import type { HTMLAttributes } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'dowel-ui'
 import { CopyButton, type CopyButtonProps } from './copy-button'
+import { ScrollArea } from './scroll-area'
 
 /*
  * Code, shown inside a product.
@@ -197,86 +198,89 @@ export function CodeBlock({
        * `<pre>` inside the scroller rather than around it, so the horizontal
        * scrollbar belongs to the code and the header stays put above it.
        *
-       * `tabIndex={0}` is not decoration: a region that scrolls has to be
-       * reachable by the keyboard, or a reader who does not use a pointer
-       * cannot see the right-hand end of a long line. It carries a role and a
-       * label for the same reason.
+       * The scroller is a ScrollArea: a line longer than the block used to
+       * grow a strip under the last line, the browser's bar, however thin the
+       * theme drew it. It is a tab stop exactly when a line runs past the
+       * edge - a region that scrolls has to be reachable by the keyboard, or a
+       * reader who does not use a pointer cannot see the end of a long line,
+       * and one that does not scroll is a stop that leads nowhere. Wrapped,
+       * nothing runs past the edge, and the content is held to the width.
        */}
-      <pre
-        tabIndex={0}
-        className={cn(
-          'overflow-x-auto py-2 leading-relaxed',
-          // Restored here because a product's shell usually turns selection
-          // off - and code that cannot be selected cannot be taken away.
-          'select-text',
-          'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
-        )}
-      >
-        <code className="block">
-          {lines.map((line, index) => {
-            const number = firstLine + index
-            return (
-              <span
-                key={number}
-                className={cn(
-                  'flex px-3',
-                  /* A left rule as well as a tint: a marked line that says so
-                   * only by a wash of accent is a line nobody notices, and one
-                   * that a reader who does not see the hue never notices at
-                   * all. */
-                  marked.has(number) &&
-                    'border-l-2 border-accent bg-accent-soft pl-[calc(0.75rem-2px)]',
-                )}
-              >
-                {numbered && (
-                  /*
-                   * `user-select: none` is the whole reason the numbers are
-                   * drawn here rather than in a counter or a background: a
-                   * reader who selects the block to copy it must not get "1"
-                   * welded to the front of every line. That is the defect this
-                   * gutter exists to avoid, and it is invisible until someone
-                   * pastes.
-                   */
-                  <span
-                    className="mr-3 shrink-0 select-none text-right tabular-nums text-faint"
-                    style={{ width: `${String(firstLine + lines.length - 1).length}ch` }}
-                    aria-hidden
-                  >
-                    {number}
-                  </span>
-                )}
-                {/* `break-words` alongside the wrapping, not instead of it.
-                  * `pre-wrap` breaks at spaces, and the case `wrap` exists for
-                  * - a URL, a token, a stack frame - has none: a live run
-                  * showed a JWT sitting 320px outside a block that had asked
-                  * to wrap. Only `overflow-wrap` breaks inside a word. */}
+      <ScrollArea render={<div />} orientation={wrap ? 'vertical' : 'horizontal'}>
+        <pre
+          className={cn(
+            'py-2 leading-relaxed',
+            // Restored here because a product's shell usually turns selection
+            // off - and code that cannot be selected cannot be taken away.
+            'select-text',
+          )}
+        >
+          <code className="block">
+            {lines.map((line, index) => {
+              const number = firstLine + index
+              return (
                 <span
+                  key={number}
                   className={cn(
-                    'min-w-0',
-                    wrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
+                    'flex px-3',
+                    /* A left rule as well as a tint: a marked line that says so
+                     * only by a wash of accent is a line nobody notices, and one
+                     * that a reader who does not see the hue never notices at
+                     * all. */
+                    marked.has(number) &&
+                      'border-l-2 border-accent bg-accent-soft pl-[calc(0.75rem-2px)]',
                   )}
                 >
-                  {/* A line with nothing on it still needs its height, or a
-                    * blank line between two paragraphs of code closes up and
-                    * the numbering drifts away from the file. */}
-                  {line.length === 0 ? (
-                    '\n'
-                  ) : (
-                    line.map((token, at) => (
-                      <span
-                        key={at}
-                        className={token.kind === undefined ? undefined : tokenColor[token.kind]}
-                      >
-                        {token.text}
-                      </span>
-                    ))
+                  {numbered && (
+                    /*
+                     * `user-select: none` is the whole reason the numbers are
+                     * drawn here rather than in a counter or a background: a
+                     * reader who selects the block to copy it must not get "1"
+                     * welded to the front of every line. That is the defect this
+                     * gutter exists to avoid, and it is invisible until someone
+                     * pastes.
+                     */
+                    <span
+                      className="mr-3 shrink-0 select-none text-right tabular-nums text-faint"
+                      style={{ width: `${String(firstLine + lines.length - 1).length}ch` }}
+                      aria-hidden
+                    >
+                      {number}
+                    </span>
                   )}
+                  {/* `break-words` alongside the wrapping, not instead of it.
+                    * `pre-wrap` breaks at spaces, and the case `wrap` exists for
+                    * - a URL, a token, a stack frame - has none: a live run
+                    * showed a JWT sitting 320px outside a block that had asked
+                    * to wrap. Only `overflow-wrap` breaks inside a word. */}
+                  <span
+                    className={cn(
+                      'min-w-0',
+                      wrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
+                    )}
+                  >
+                    {/* A line with nothing on it still needs its height, or a
+                      * blank line between two paragraphs of code closes up and
+                      * the numbering drifts away from the file. */}
+                    {line.length === 0 ? (
+                      '\n'
+                    ) : (
+                      line.map((token, at) => (
+                        <span
+                          key={at}
+                          className={token.kind === undefined ? undefined : tokenColor[token.kind]}
+                        >
+                          {token.text}
+                        </span>
+                      ))
+                    )}
+                  </span>
                 </span>
-              </span>
-            )
-          })}
-        </code>
-      </pre>
+              )
+            })}
+          </code>
+        </pre>
+      </ScrollArea>
     </div>
   )
 }

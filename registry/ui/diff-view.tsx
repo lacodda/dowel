@@ -3,6 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'dowel-ui'
 import { CopyButton, type CopyButtonProps } from './copy-button'
 import { countChanges, diffLines, rows, type DiffRow } from './diff-lines'
+import { ScrollArea } from './scroll-area'
 
 /*
  * Two drafts of the same text, with what moved between them shown.
@@ -168,17 +169,20 @@ export function DiffView({
           </span>
         </div>
 
-        <div
-          /* The one scrolling region. Focusable because it scrolls: a region a
-           * pointer can reach and a keyboard cannot is the usual way a long
-           * diff hides its end. */
-          tabIndex={0}
-          className={cn(
-            'max-h-[var(--diff-max)] overflow-auto py-1 font-mono text-xs leading-relaxed',
+        {/* The one scrolling region, under the line's overlay bar: a diff one
+          * line past its ceiling used to take the width of a bar from every
+          * line, and wrap them again. A tab stop while it scrolls: a region a
+          * pointer can reach and a keyboard cannot is the usual way a long
+          * diff hides its end. Down only - the lines wrap. */}
+        <ScrollArea
+          render={<div />}
+          orientation="vertical"
+          className="max-h-[var(--diff-max)]"
+          contentClassName={cn(
+            'py-1 font-mono text-xs leading-relaxed',
             // A desktop shell turns selection off; a comparison is read in
             // order to copy something out of it.
             'select-text',
-            'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
           )}
         >
           <div className="grid grid-cols-1 @3xl:grid-cols-2">
@@ -188,7 +192,7 @@ export function DiffView({
               <Row key={index} row={row} numbered={numbered} width={width} />
             ))}
           </div>
-        </div>
+        </ScrollArea>
       </div>
     </div>
   )

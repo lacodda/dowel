@@ -80,14 +80,17 @@ describe('what a primitive weighs', () => {
      * little above what it measures, so the next growth still has to argue
      * for itself. */
     'nav-rail': {
-      ceiling: 5632,
+      ceiling: 6912,
       because:
         'one list of destinations in the three shapes a product actually needs it - ' +
         'a rail, a row of tabs, a phone bar. Three components would be three answers ' +
         'to "which entry is the current one", which is the drift this exists to end. ' +
         'Raised in v0.33 for the collapsed column: the same entries with their names ' +
         'moved into a tooltip, which has to be the same entry wrapped - a second ' +
-        'component would be a second answer to which entry is current',
+        'component would be a second answer to which entry is current. Raised in v1.4 ' +
+        'for NavColumn, the column a rail of several runs is assembled in: the frame a ' +
+        'NavRail on its own draws and the one around several runs are one frame, and ' +
+        'apart they would be two answers to how a rail scrolls',
     },
     /* Grown in v0.33 by the switch: a chip that is on or off, and the row that
      * switches them together. The union that keeps a chip from being both
@@ -241,7 +244,7 @@ describe('what a primitive weighs', () => {
     /* Raised in v1.3 by seven bytes: a selected row says so under forced
      * colours. */
     table: {
-      ceiling: 5248,
+      ceiling: 5632,
       because:
         'Ten parts of one table - the scroll container, the table, the head, the body, ' +
         'the row, the plain heading, the sorting heading, the sort button on its own (for a ' +
@@ -249,7 +252,8 @@ describe('what a primitive weighs', () => {
         'and none of them can be used without the others: a cell outside a row renders ' +
         'nothing. The split the gate was asking for was already made, in the other ' +
         'direction: the arithmetic is `table-sort`, with no React in it, which is what a ' +
-        'product sorting on the server imports instead of any of this.',
+        'product sorting on the server imports instead of any of this. Raised in v1.4 ' +
+        'for the scroll container drawn as a ScrollArea, with its name and its ref.',
     },
     'code-block': {
       ceiling: 4480,
@@ -439,7 +443,9 @@ describe('what a primitive drags in', () => {
     // scrolls and what margins it has are two independent variants, and the
     // shell's own geometry is inline style because a track size is a value,
     // not a class.
-    'app-shell': ['class-variance-authority'],
+    // The screen that flows scrolls through a ScrollArea, drawn as the `<main>`:
+    // the browser's bar with a reserved gutter was a strip down every screen.
+    'app-shell': ['class-variance-authority', 'scroll-area'],
     // The strip is Base UI's Toolbar - `role="toolbar"` and the arrow keys
     // that make a bar one tab stop. Writing that by hand is how an action bar
     // ends up as five tab stops between the last field and Save.
@@ -527,7 +533,7 @@ describe('what a primitive drags in', () => {
     // The tick and the dash are drawn here; Base UI carries the role, the
     // keyboard and the indeterminate state a native input cannot express.
     checkbox: ['@base-ui/react'],
-    dialog: ['@base-ui/react', 'class-variance-authority', 'layer'],
+    dialog: ['@base-ui/react', 'class-variance-authority', 'layer', 'scroll-area'],
     // Its own element rather than Base UI's Separator, which renders no
     // `role` at all - the one thing a separator is for. See the component.
     divider: ['class-variance-authority'],
@@ -565,7 +571,7 @@ describe('what a primitive drags in', () => {
     // `useRender` for the entry, which is the product's own link, and `cva`
     // for the three shapes the same list takes.
     // The tooltip carries a collapsed entry's name beside its icon.
-    'nav-rail': ['@base-ui/react', 'class-variance-authority', 'tooltip'],
+    'nav-rail': ['@base-ui/react', 'class-variance-authority', 'scroll-area', 'tooltip'],
     panel: ['class-variance-authority'],
     // The group is the control - one tab stop, arrows within it - and that is
     // Base UI's roving focus rather than anything drawn here.
@@ -627,7 +633,7 @@ describe('what a primitive drags in', () => {
     // Base UI drives the queue, the live region, the timers and the swipe.
     // What is here is the clothes and the tone vocabulary, so the manager a
     // product already has is the one it keeps.
-    toast: ['@base-ui/react', 'class-variance-authority'],
+    toast: ['@base-ui/react', 'class-variance-authority', 'scroll-area'],
     tooltip: ['@base-ui/react', 'class-variance-authority', 'layer'],
     truncate: [],
     // The sums a column is ordered by, with no React in them - the same split
@@ -638,7 +644,7 @@ describe('what a primitive drags in', () => {
     // Base UI, and what it offers is a model of columns and pages that the
     // line's one real table did not need - the rule it did need, absence
     // sorting last, the model does not have.
-    table: ['class-variance-authority', 'table-sort'],
+    table: ['class-variance-authority', 'scroll-area', 'table-sort'],
     // Button, and nothing else: the row of pages and the two arrows.
     pagination: ['button'],
     // `cva` for the container's four measures. The header itself is a row.
@@ -656,17 +662,17 @@ describe('what a primitive drags in', () => {
     // The window arithmetic and the box that scrolls. No virtualisation
     // library: `react-window` and its kin solve variable heights, horizontal
     // windows and grids, and a design system's long lists are all a column of
-    // rows of one height.
-    'virtual-list': [],
+    // rows of one height. The box that scrolls is a ScrollArea.
+    'virtual-list': ['scroll-area'],
     // The window's arithmetic and the walk's scroll are VirtualList's; the
     // grid adds the cursor and the heading, and no dependency.
-    'virtual-grid': ['virtual-list'],
+    'virtual-grid': ['scroll-area', 'virtual-list'],
     // Which rows a tree shows, with no React in them - the same split
     // `table-sort` is. A product windowing a large tree imports this alone.
     'tree-rows': [],
     // The clothes and the keyboard; the sums are next door, and the window's
     // arithmetic is VirtualList's.
-    'tree-view': ['tree-rows', 'virtual-list'],
+    'tree-view': ['scroll-area', 'tree-rows', 'virtual-list'],
     // A `<dl>` and two layouts, and the layouts need different markup - which
     // is the whole reason the pair is a component rather than two divs.
     'key-value': ['class-variance-authority'],
@@ -711,13 +717,13 @@ describe('what a primitive drags in', () => {
     // component is copied into a product, so what it imports becomes that
     // product's dependency for good - and Shiki is a megabyte of grammars
     // resolved asynchronously. Colour arrives as tokens the product produces.
-    'code-block': ['class-variance-authority', 'copy-button'],
+    'code-block': ['class-variance-authority', 'copy-button', 'scroll-area'],
     // Plain LCS and the pairing of its result into rows, with no React in it -
     // so a product that only wants to know how much moved takes the numbers.
     'diff-lines': [],
     // The two columns and the one scroller that keeps them in step, plus the
     // copy button in each header.
-    'diff-view': ['class-variance-authority', 'copy-button', 'diff-lines'],
+    'diff-view': ['class-variance-authority', 'copy-button', 'diff-lines', 'scroll-area'],
     // Flattening a value into rows, the paths that name them, and the bounded
     // walk behind "expand all". No React, like its sibling `tree-rows`.
     'json-rows': [],
@@ -725,7 +731,7 @@ describe('what a primitive drags in', () => {
     // separated, for the reason `tree-view` states: the handler works on the
     // flattened list the same function renders. The split the size gate would
     // ask for is already made, in the other direction, as `json-rows`.
-    'json-viewer': ['json-rows'],
+    'json-viewer': ['json-rows', 'scroll-area'],
     // Boxes that pulse. Nothing at all: the useful part is the shapes, and a
     // shape is a few divs with the right widths.
     skeleton: [],
@@ -744,7 +750,7 @@ describe('what a primitive drags in', () => {
     // The crash screen is an EmptyState in its error variant, with Button's
     // retry - the alternative was a hand-drawn button, which is exactly the
     // drift the set exists to prevent.
-    'error-boundary': ['button', 'empty-state'],
+    'error-boundary': ['button', 'empty-state', 'scroll-area'],
     // Two layers of the same text, and nothing else: the mirror is divs and
     // `<mark>`s, the field is a native textarea, and the metrics are the
     // caller's. No editor library - what CodeMirror would add is a document
@@ -756,7 +762,7 @@ describe('what a primitive drags in', () => {
     'section-nav': ['@base-ui/react'],
     // The frame is Popover's and the buttons are Button's, so the panel
     // opens, positions and closes the way every other panel in the set does.
-    'notification-bell': ['button', 'popover'],
+    'notification-bell': ['button', 'popover', 'scroll-area'],
     // The Tauri window API, and it is the first dependency here that is not a
     // UI library: the component is the line's desktop chrome, and the window
     // it drives is Tauri's. A product without Tauri has no use for it and

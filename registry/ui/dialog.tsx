@@ -3,6 +3,7 @@ import { Dialog as Base } from '@base-ui/react/dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'dowel-ui'
 import { LayerProvider } from './layer'
+import { ScrollArea } from './scroll-area'
 
 /*
  * Dialog.
@@ -207,14 +208,27 @@ export function DialogHeader({ action, className, children, ...props }: DialogHe
 
 /** The part that scrolls. It takes the height the header and the actions
  * leave, and only it moves when there is more than fits. It takes a ref, for
- * a dialog that opens with the focus on what it says rather than on a button. */
-export function DialogBody({ className, ...props }: ComponentProps<'div'>) {
+ * a dialog that opens with the focus on what it says rather than on a button.
+ *
+ * A ScrollArea, so a body that grows past the popup's height by one line
+ * does not lose the width of a bar from every line in it. `className` is the
+ * content's - its layout and its margins, `flex flex-col gap-3` - and the
+ * rest of the props, the ref among them, are the scrolling element's. */
+export function DialogBody({ className, children, ref, ...props }: ComponentProps<'div'>) {
   return (
-    <div
-      // Where the dialog looks for the control to open on.
-      data-dialog-body
-      className={cn(
-        'min-h-0 flex-1 overflow-y-auto overscroll-contain px-5',
+    <ScrollArea
+      // `data-dialog-body`: where the dialog looks for the control to open on.
+      render={<div data-dialog-body {...props} />}
+      viewportRef={ref}
+      orientation="vertical"
+      // `group/body` so the content can ask whether the body is first or last
+      // in the popup: the root is the popup's child now, not the box that
+      // carries the margins.
+      className="group/body min-h-0 flex-1"
+      // The popup is not scrolled by what is left of a wheel at the body's end.
+      viewportClassName="overscroll-contain"
+      contentClassName={cn(
+        'px-5',
         // Room for a ring at the top and the bottom. The body scrolls, so it
         // clips, and a field's ring on its first or last control was cut
         // where it met the edge - kilna padded a wrapper of its own inside
@@ -223,14 +237,12 @@ export function DialogBody({ className, ...props }: ComponentProps<'div'>) {
         'py-1.5',
         // First or last in the popup, it takes the padding the missing part
         // would have given - a dialog with no header still has a top edge.
-        'first:pt-5 last:pb-5',
-        // A box that scrolls can be focused, and the popup clips what is
-        // outside it: the ring is drawn inside.
-        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
+        'group-first/body:pt-5 group-last/body:pb-5',
         className,
       )}
-      {...props}
-    />
+    >
+      {children}
+    </ScrollArea>
   )
 }
 

@@ -44,6 +44,17 @@ header, two columns that each scroll — and so must not grow; it scrolls
 nowhere itself, something inside it does. Chosen by mistake, `held` clips and
 `flow` never does, which is why `flow` is the default.
 
+**A flowing screen scrolls under the line's bar.** Its `<main>` is a
+[ScrollArea](/dowel/components/scroll-area/)'s viewport, so the bar is drawn
+over the content and takes no width, and the `<main>` becomes a tab stop
+exactly when the screen is longer than the window. It used to be the browser's
+bar with `scrollbar-gutter: stable`, which kept a strip down the edge of every
+screen whether anything scrolled or not — no sideways jump when a short
+skeleton gave way to a long screen, but the gutter the line's rule forbids.
+`className` goes on the box the content is laid out in, where the margins are,
+so `className="px-4"` replaces the default margins rather than adding to them;
+the other props are the `<main>`'s.
+
 **The bar runs across the rail.** It spans every column, as a system title bar
 would: the mark sits where the system prints the name, and the window's own
 buttons sit at the far end of the same strip. A bar that started after the

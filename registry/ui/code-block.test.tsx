@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { overflowing, scroller } from '../../tests/overflow'
 import { CodeBlock } from './code-block'
 
 const KINDS = [
@@ -232,18 +233,32 @@ describe('CodeBlock', () => {
     expect(screen.getByRole('button', { name: 'Copy' }).className).not.toContain('absolute')
   })
 
-  it('lets the scrolling region be reached by the keyboard', () => {
+  it('lets the scrolling region be reached by the keyboard', async () => {
     // A region that scrolls and cannot be focused hides its right-hand end
-    // from anyone not using a pointer.
-    const { container } = render(<CodeBlock code="a very long line" />)
-    expect(container.querySelector('pre')?.getAttribute('tabindex')).toBe('0')
+    // from anyone not using a pointer. Only while it scrolls: a command that
+    // fits is not a stop on the way through the page.
+    const restore = overflowing({ height: 100, width: 1000 })
+    try {
+      const { container } = render(<CodeBlock code="a very long line" />)
+      await waitFor(() => expect(scroller(container).tabIndex).toBe(0))
+      expect(container.querySelector('pre')?.hasAttribute('tabindex')).toBe(false)
+    } finally {
+      restore()
+    }
   })
 
   it('scrolls rather than wraps by default, because indentation is meaning', () => {
-    const { container } = render(<CodeBlock code="x" />)
+    // Sideways, under the overlay bar: a long line used to grow a strip of
+    // browser bar under the last one.
+    const { container, unmount } = render(<CodeBlock code="x" />)
     const pre = container.querySelector('pre') as HTMLElement
-    expect(pre.className).toContain('overflow-x-auto')
     expect(pre.className).not.toContain('whitespace-pre-wrap')
+    expect(scroller(container).style.overflowX).not.toBe('hidden')
+    expect(scroller(container).style.overflowY).toBe('hidden')
+    unmount()
+    // Wrapped, nothing runs past the edge: the content is held to the width.
+    const wrapped = render(<CodeBlock code="x" wrap />)
+    expect(scroller(wrapped.container).style.overflowX).toBe('hidden')
   })
 
   it('wraps when asked, for a value that is not really code', () => {

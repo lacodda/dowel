@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { cn } from 'dowel-ui'
+import { ScrollArea } from './scroll-area'
 import { isBranch, visibleRows, type TreeNode } from './tree-rows'
 import { scrollToShow, windowFor } from './virtual-list'
 
@@ -257,38 +258,52 @@ export function TreeView({
     )
   })
 
+  // One stop for the whole tree. A `tabIndex` per node is how a sidebar of
+  // four hundred files becomes four hundred stops before the editor. The
+  // cursor is published rather than only drawn: this is what a screen reader
+  // follows, and what makes the tree one control instead of a collection of
+  // rows.
+  const tree = {
+    role: 'tree',
+    'aria-label': label,
+    tabIndex: 0,
+    onKeyDown,
+    'aria-activedescendant': active ? rowId(active) : undefined,
+  } as const
+
+  if (!windowed) {
+    return (
+      <div
+        ref={box}
+        {...tree}
+        className={cn(
+          'text-sm',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+          className,
+        )}
+      >
+        {drawn}
+      </div>
+    )
+  }
+
+  // Windowed, the tree is the box that scrolls, under the line's overlay bar:
+  // a tree one row past its height took the width of a bar from every row.
   return (
-    <div
-      ref={box}
-      role="tree"
-      aria-label={label}
-      // One stop for the whole tree. A `tabIndex` per node is how a sidebar of
-      // four hundred files becomes four hundred stops before the editor.
-      tabIndex={0}
-      onKeyDown={onKeyDown}
-      onScroll={windowed ? (event) => setScrollTop(event.currentTarget.scrollTop) : undefined}
-      // The cursor is published rather than only drawn: this is what a screen
-      // reader follows, and what makes the tree one control instead of a
-      // collection of rows.
-      aria-activedescendant={active ? rowId(active) : undefined}
-      className={cn(
-        'text-sm',
-        windowed && 'relative overflow-y-auto',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-        className,
-      )}
+    <ScrollArea
+      render={<div {...tree} onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)} className="text-sm" />}
+      viewportRef={box}
+      orientation="vertical"
+      // On the box: the height the window is measured against.
+      className={className}
     >
-      {windowed ? (
-        // The spacer is what the scrollbar measures; the rows in view ride on
-        // it, translated rather than positioned, as VirtualList's do.
-        <div style={{ height: totalHeight }} className="relative">
-          <div style={{ transform: `translateY(${offsetTop}px)` }} className="absolute inset-x-0 top-0">
-            {drawn}
-          </div>
+      {/* The spacer is what the scrollbar measures; the rows in view ride on
+        * it, translated rather than positioned, as VirtualList's do. */}
+      <div style={{ height: totalHeight }} className="relative">
+        <div style={{ transform: `translateY(${offsetTop}px)` }} className="absolute inset-x-0 top-0">
+          {drawn}
         </div>
-      ) : (
-        drawn
-      )}
-    </div>
+      </div>
+    </ScrollArea>
   )
 }

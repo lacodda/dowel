@@ -283,9 +283,12 @@ describe('a tree of tens of thousands', () => {
     expect(drawn.length).toBeLessThan(50)
     expect(drawn[0]!.style.height).toBe('24px')
     // The spacer the scrollbar measures is every row tall.
-    const spacer = screen.getByRole('tree').firstElementChild as HTMLElement
+    const spacer = screen.getByRole('tree').firstElementChild!.firstElementChild as HTMLElement
     expect(spacer.style.height).toBe(`${20_001 * 24}px`)
-    expect(screen.getByRole('tree').className).toContain('overflow-y-auto')
+    // The tree is the box that scrolls, under the overlay bar, and the height
+    // it is given is the area's.
+    expect(screen.getByRole('tree').className).toMatch(/base-ui-disable-scrollbar/)
+    expect(screen.getByRole('tree').parentElement!.className).toContain('h-96')
   })
 
   it('scrolls the cursor into view, so the row a reader is told about exists', async () => {

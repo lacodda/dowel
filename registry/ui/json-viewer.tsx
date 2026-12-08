@@ -8,6 +8,7 @@ import {
   type JsonRow,
   type JsonValue,
 } from './json-rows'
+import { ScrollArea } from './scroll-area'
 
 /*
  * A JSON value, read rather than parsed by eye.
@@ -153,20 +154,19 @@ export function JsonViewer({
   }
 
   return (
-    <div
-      role="tree"
-      aria-label={label}
-      // The one tab stop. The arrows move a cursor inside it - the arrangement
-      // a radio group has, and for the same reason.
-      tabIndex={0}
-      onKeyDown={onKeyDown}
-      className={cn(
-        'overflow-auto rounded-md border border-line bg-soft py-1 font-mono text-xs leading-relaxed',
+    <ScrollArea
+      // The tree is the box that scrolls, under the line's overlay bar, and
+      // the one tab stop whether it overflows or not: the arrows move a cursor
+      // inside it - the arrangement a radio group has, and for the same reason.
+      render={<div role="tree" aria-label={label} tabIndex={0} onKeyDown={onKeyDown} />}
+      // On the box: its edge, its ground, and the height or ceiling a product
+      // gives it.
+      className={cn('rounded-md border border-line bg-soft', className)}
+      contentClassName={cn(
+        'py-1 font-mono text-xs leading-relaxed',
         // A desktop shell turns selection off; this is data someone came to
         // take away.
         'select-text',
-        'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent',
-        className,
       )}
     >
       {rows.map((row) => {
@@ -231,7 +231,7 @@ export function JsonViewer({
           </div>
         )
       })}
-    </div>
+    </ScrollArea>
   )
 }
 
