@@ -29,3 +29,61 @@
 	color: var(--sl-color-text-accent);
 	font-weight: 600;
 }
+
+/*
+ * The line's scrollbars, on the line's own site.
+ *
+ * Starlight's pages do not load the theme, so they drew the browser's stock
+ * bar - fifteen pixels with step arrows - and the design system's site was
+ * the one place a reader never saw the bar the set draws. These are the
+ * theme's rules (packages/dowel/src/theme.css, "Scrollbars"), with Starlight's
+ * greys for `line-2` and `dim`: a thin strip, drawn only where something
+ * scrolls, standing aside where the engine draws an overlay bar of its own -
+ * `overlayScrollbars()` measures that and sets `data-scrollbars` on the root
+ * (src/components/MarkdownContent.astro).
+ *
+ * Kept in step by tests/docs-scrollbars.test.ts. Code blocks keep Expressive
+ * Code's own bar, which is drawn for them and in their colours.
+ */
+@supports not selector(::-webkit-scrollbar) {
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--sl-color-gray-5) transparent;
+	}
+}
+
+:where(:root:not([data-scrollbars='overlay']) *) {
+	&::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		border: 3px solid transparent;
+		border-radius: 999px;
+		background: var(--sl-color-gray-5);
+		background-clip: content-box;
+		min-height: 2.5rem;
+	}
+
+	&::-webkit-scrollbar-thumb:hover {
+		background: var(--sl-color-gray-3);
+		background-clip: content-box;
+	}
+
+	&::-webkit-scrollbar-corner {
+		background: transparent;
+	}
+
+	&::-webkit-scrollbar-button {
+		display: none;
+	}
+}
+
+:root[data-scrollbars='overlay'] {
+	scrollbar-color: var(--sl-color-gray-3) transparent;
+}

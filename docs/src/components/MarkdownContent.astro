@@ -21,3 +21,11 @@ const item = itemOfPage(Astro.locals.starlightRoute.id)
   {item && <Accessibility name={item.name} dir={item.dir} />}
   {item && <History name={item.name} dir={item.dir} />}
 </Default>
+
+<script>
+  // The engine's own overlay bar where it draws one: the scrollbar rules in
+  // brand.css stand aside on what this measures, the way a product's do.
+  import { overlayScrollbars } from 'dowel-ui'
+
+  overlayScrollbars()
+</script>
