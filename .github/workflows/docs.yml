@@ -33,8 +33,10 @@ jobs:
       - name: Is this version on npm?
         id: version
         env:
-          # Asked for by the publish job: npm may take a moment to answer.
-          ATTEMPTS: ${{ github.event_name == 'workflow_dispatch' && '20' || '1' }}
+          # Asked for by the publish job: npm may take a while to answer. Five
+          # minutes was not enough for v1.4.0, whose deploy was skipped and had
+          # to be sent again by hand; ten is.
+          ATTEMPTS: ${{ github.event_name == 'workflow_dispatch' && '40' || '1' }}
         run: |
           version=$(node -p "require('./packages/dowel/package.json').version")
           for attempt in $(seq "$ATTEMPTS"); do
