@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { cn } from 'dowel-ui'
 import { Row } from '../row'
 import { Button } from '../../../registry/ui/button'
-import { NavGroup, NavRail, NavSpacer, type NavRailItem } from '../../../registry/ui/nav-rail'
+import { NavColumn, NavGroup, NavRail, NavSpacer, type NavRailItem } from '../../../registry/ui/nav-rail'
 import { shellScreens } from './shared'
 
 const shellRoadmap: NavRailItem[] = [
@@ -33,25 +33,17 @@ export function NavRailSection() {
           <NavRail label="Screens" items={shellScreens} activeId={column} onSelect={setColumn} />
         </div>
         {/* A group and a foot are things the product puts around the list:
-            NavRail takes the destinations, and where they sit is the rail the
-            product assembles. */}
-        <div className="flex h-64 w-56 flex-col overflow-hidden rounded-lg border-r border-line">
-          <NavRail
-            label="Screens"
-            items={shellScreens}
-            activeId={column}
-            onSelect={setColumn}
-            className="h-auto border-r-0 pb-0"
-          />
-          <NavGroup>Library</NavGroup>
-          <NavRail label="Library" items={shellRoadmap} className="h-auto border-r-0 pt-0 pb-0" />
-          <NavSpacer>
-            <NavRail
-              label="Settings"
-              items={[{ id: 'settings', label: 'Settings' }]}
-              className="h-auto border-r-0 pt-0"
-            />
-          </NavSpacer>
+            NavRail takes the destinations, and NavColumn is the rail the
+            product assembles them in - one frame around every run. */}
+        <div className="h-64 w-56 overflow-hidden rounded-lg">
+          <NavColumn label="Navigation">
+            <NavRail label="Screens" items={shellScreens} activeId={column} onSelect={setColumn} />
+            <NavGroup>Library</NavGroup>
+            <NavRail label="Library" items={shellRoadmap} />
+            <NavSpacer>
+              <NavRail label="Settings" items={[{ id: 'settings', label: 'Settings' }]} />
+            </NavSpacer>
+          </NavColumn>
         </div>
       </Row>
 
@@ -70,25 +62,15 @@ export function NavRailSection() {
       </Row>
 
       <Row label="collapsed - icons only, each name in a tooltip beside it">
-        <div className="h-64 w-rail-compact flex flex-col overflow-hidden rounded-lg border-r border-line">
-          <NavRail
-            label="Screens"
-            items={shellScreens}
-            activeId={column}
-            onSelect={setColumn}
-            collapsed
-            className="h-auto border-r-0 pb-0"
-          />
-          <NavGroup collapsed>Library</NavGroup>
-          <NavRail label="Library" items={shellRoadmap} collapsed className="h-auto border-r-0 pt-0 pb-0" />
-          <NavSpacer>
-            <NavRail
-              label="Settings"
-              items={[{ id: 'settings', label: 'Settings' }]}
-              collapsed
-              className="h-auto border-r-0 pt-0"
-            />
-          </NavSpacer>
+        <div className="h-64 w-rail-compact overflow-hidden rounded-lg">
+          <NavColumn label="Navigation" collapsed>
+            <NavRail label="Screens" items={shellScreens} activeId={column} onSelect={setColumn} collapsed />
+            <NavGroup collapsed>Library</NavGroup>
+            <NavRail label="Library" items={shellRoadmap} collapsed />
+            <NavSpacer>
+              <NavRail label="Settings" items={[{ id: 'settings', label: 'Settings' }]} collapsed />
+            </NavSpacer>
+          </NavColumn>
         </div>
       </Row>
 

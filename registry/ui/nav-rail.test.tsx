@@ -3,7 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
-import { NavGroup, NavRail, NavSpacer, navRailVariants, type NavRailItem } from './nav-rail'
+import { NavColumn, NavGroup, NavRail, NavSpacer, navRailVariants, type NavRailItem } from './nav-rail'
 
 const items: NavRailItem[] = [
   { id: 'dashboard', label: 'Dashboard' },
@@ -90,9 +90,31 @@ describe('NavRail', () => {
   })
 
   it('runs the column the height of the window', () => {
-    // Its foot sits at the bottom because the nav reaches it, not because the
-    // content does.
-    expect(navRailVariants({ layout: 'column' })).toContain('h-full')
+    // Its foot sits at the bottom because the column reaches it, not because
+    // the entries do: the frame is full height, and the box the entries are
+    // laid out in is at least as tall as the frame.
+    const { container } = render(<NavRail label="Screens" items={items} />)
+    const frame = container.firstElementChild as HTMLElement
+    expect(frame.className).toContain('h-full')
+    expect(screen.getByText('Dashboard').closest('button')!.parentElement!.className).toContain('min-h-full')
+  })
+
+  it('scrolls a column on its own through the overlay bar, as the landmark', () => {
+    // The nav is the box that scrolls, so no gutter takes the rail's width and
+    // no named group inside the landmark says the place twice.
+    render(<NavRail label="Screens" items={items} />)
+    const nav = screen.getByRole('navigation', { name: 'Screens' })
+    expect(nav.className).toMatch(/base-ui-disable-scrollbar/)
+    expect(nav.className).not.toContain('overflow-y-auto')
+    expect(screen.queryByRole('group')).toBeNull()
+  })
+
+  it('keeps a row and a bar as plain navs that do not scroll', () => {
+    for (const layout of ['row', 'bar'] as const) {
+      const { unmount } = render(<NavRail layout={layout} label="Screens" items={items} />)
+      expect(screen.getByRole('navigation').className).not.toMatch(/base-ui-disable-scrollbar/)
+      unmount()
+    }
   })
 
   it('clears the phone bar of the home indicator', () => {
@@ -279,5 +301,63 @@ describe('NavRail, collapsed, with an entry that has no icon', () => {
   it('draws no initial while the rail is wide', () => {
     render(<NavRail label="Settings" items={[{ id: 'settings', label: 'Settings' }]} />)
     expect(screen.getByRole('button', { name: 'Settings' }).querySelector('[aria-hidden]')).toBeNull()
+  })
+})
+
+describe('NavColumn', () => {
+  function Rail({ collapsed = false }: { collapsed?: boolean }) {
+    return (
+      <NavColumn label="Navigation" collapsed={collapsed}>
+        <NavRail label="Screens" items={items} collapsed={collapsed} />
+        <NavGroup collapsed={collapsed}>Library</NavGroup>
+        <NavRail label="Library" items={[{ id: 'notes', label: 'Notes' }]} collapsed={collapsed} />
+        <NavSpacer>
+          <NavRail label="Settings" items={[{ id: 'settings', label: 'Settings' }]} collapsed={collapsed} />
+        </NavSpacer>
+      </NavColumn>
+    )
+  }
+
+  it('draws the frame once, around every run', () => {
+    // Every product that assembled a rail took the frame back off each run
+    // with a string of overrides; inside a column a run is its entries only.
+    render(<Rail />)
+    const runs = screen.getAllByRole('navigation')
+    expect(runs).toHaveLength(3)
+    for (const run of runs) {
+      expect(run.className).not.toContain('border-r')
+      expect(run.className).not.toContain('h-full')
+      expect(run.className).not.toMatch(/base-ui-disable-scrollbar/)
+    }
+    const column = screen.getByRole('group', { name: 'Navigation' })
+    expect(column.className).toMatch(/base-ui-disable-scrollbar/)
+    expect(column.parentElement!.className).toContain('border-r')
+    expect(column.parentElement!.className).toContain('h-full')
+  })
+
+  it('lets the spacer reach the foot of a column taller than its runs', () => {
+    render(<Rail />)
+    const content = screen.getByRole('group', { name: 'Navigation' }).firstElementChild!
+    expect(content.className).toContain('min-h-full')
+    expect(content.className).toContain('flex-col')
+  })
+
+  it('narrows its margins and centres its entries when collapsed', () => {
+    const { unmount } = render(<Rail />)
+    const wide = screen.getByRole('group', { name: 'Navigation' }).firstElementChild!.className
+    unmount()
+    render(<Rail collapsed />)
+    const narrow = screen.getByRole('group', { name: 'Navigation' }).firstElementChild!.className
+    expect(wide).toContain('px-2.5')
+    expect(narrow).toContain('px-2')
+    expect(narrow).toContain('items-center')
+    expect(wide).not.toContain('items-center')
+  })
+
+  it('passes axe, wide and collapsed', async () => {
+    for (const collapsed of [false, true]) {
+      const { unmount } = await expectNoA11yViolations(<Rail collapsed={collapsed} />)
+      unmount()
+    }
   })
 })

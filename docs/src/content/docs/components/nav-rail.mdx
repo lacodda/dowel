@@ -36,7 +36,10 @@ product that had chosen another. Without `render` an entry is a button and
 `onSelect` says which was pressed.
 
 **The three shapes.** `column` is the desktop rail, running the full height of
-the window so its foot sits at the bottom because the nav reaches it. `row` is
+the window so its foot sits at the bottom because the column reaches it, and
+scrolling under the line's overlay bar when the entries are taller than the
+window — the nav is a [ScrollArea](/dowel/components/scroll-area/)'s viewport,
+so the bar takes none of the rail's width. `row` is
 a strip of tabs beside a product's name in a header. `bar` is the phone's,
 along the bottom where the thumb already is — it carries the safe-area inset
 for the home indicator, without which the last row of entries sits under it
@@ -72,8 +75,33 @@ on hover, and the name stays in the entry off the screen: a reader hears
 }>
 ```
 
-The product passes the same `collapsed` to every NavRail and NavGroup it builds
-its rail from — one boolean in the one place the rail is assembled. A collapsed
+**A rail of several runs is assembled in a `NavColumn`.** Captions between
+runs, and a foot of settings pushed to the bottom by `NavSpacer`, are things the
+product puts around its destinations, and the column they sit in is one frame:
+the height, the edge, the margins and the scrolling, drawn once. Inside a
+NavColumn each NavRail is only its entries; on its own a `column` NavRail draws
+that frame itself. Before NavColumn every product that assembled a rail wrote
+the column itself, took the frame back off each run with a string of
+overrides, and scrolled it with the browser's bar.
+
+```tsx
+<NavColumn label={t('nav.rail')} collapsed={collapsed}>
+  <NavRail label={t('nav.screens')} items={work} collapsed={collapsed} />
+  <NavGroup collapsed={collapsed}>{t('nav.library')}</NavGroup>
+  <NavRail label={t('nav.library')} items={library} collapsed={collapsed} />
+  <NavSpacer>
+    <NavRail label={t('nav.settings')} items={settings} collapsed={collapsed} />
+  </NavSpacer>
+</NavColumn>
+```
+
+The column's `label` names it as a scrolling box, which becomes a tab stop when
+the runs are taller than the window; each run is still a landmark named by its
+own `label`.
+
+The product passes the same `collapsed` to the NavColumn and every NavRail and
+NavGroup it builds its rail from — one boolean in the one place the rail is
+assembled. A collapsed
 NavGroup is a short hairline, with its word kept for a reader, and an entry with
 no icon shows its initial rather than an empty square. The row and bar
 shapes have no narrow form: they are made of their names.
