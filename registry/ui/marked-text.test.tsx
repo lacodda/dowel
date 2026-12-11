@@ -31,6 +31,74 @@ describe('MarkedLines', () => {
     expect(screen.getAllByRole('mark').map((mark) => mark.textContent)).toEqual(['hums', 'where'])
   })
 
+  /** A line as it is drawn: plain text as it is, marked text in brackets. The
+   * space that holds the last line up is dropped. */
+  const drawn = (text: string, marks: Parameters<typeof MarkedText>[0]['marks']) => {
+    const { container, unmount } = render(<MarkedText text={text} marks={marks} />)
+    const lines = [...container.querySelectorAll('[data-line]')].map((line) =>
+      [...line.childNodes]
+        .map((node) => (node instanceof HTMLElement ? `[${node.textContent}]` : node.textContent))
+        .join(''),
+    )
+    unmount()
+    return [...lines.slice(0, -1), lines.at(-1)!.slice(0, -1)]
+  }
+
+  it('draws every letter once and in its place, around the marks and between them', () => {
+    // The text the marks lie on is the same text: a letter lost or drawn
+    // twice moves every word after it off the one the caret is on.
+    expect(drawn('the wire hums', undefined)).toEqual(['the wire hums'])
+    expect(drawn('the wire hums', [{ start: 4, end: 8 }])).toEqual(['the [wire] hums'])
+    expect(
+      drawn('the wire hums', [
+        { start: 0, end: 3 },
+        { start: 4, end: 8 },
+        { start: 9, end: 13 },
+      ]),
+    ).toEqual(['[the] [wire] [hums]'])
+    // Side by side, with nothing between the two.
+    expect(
+      drawn('the wire', [
+        { start: 0, end: 4 },
+        { start: 4, end: 8 },
+      ]),
+    ).toEqual(['[the ][wire]'])
+  })
+
+  it('puts a mark on its own line and on no other', () => {
+    expect(drawn('one\ntwo\nthree', [{ start: 4, end: 7 }])).toEqual(['one', '[two]', 'three'])
+    // Up to a break, and from just after one: neither reaches over it.
+    expect(drawn('one\ntwo', [{ start: 0, end: 3 }])).toEqual(['[one]', 'two'])
+    expect(drawn('one\ntwo', [{ start: 3, end: 4 }])).toEqual(['one', 'two'])
+    expect(drawn('one\ntwo', [{ start: 2, end: 6 }])).toEqual(['on[e]', '[tw]o'])
+  })
+
+  it('gives letters two marks claim to the first, and draws them once', () => {
+    // They were drawn twice: once in each mark.
+    expect(
+      drawn('the wire hums', [
+        { start: 0, end: 8 },
+        { start: 4, end: 13 },
+      ]),
+    ).toEqual(['[the wire][ hums]'])
+    expect(
+      drawn('the wire', [
+        { start: 0, end: 8 },
+        { start: 4, end: 6 },
+      ]),
+    ).toEqual(['[the wire]'])
+  })
+
+  it('holds up the last line, which a trailing break leaves empty, and only that one', () => {
+    const { container } = render(<MarkedText text={'one\ntwo\n'} />)
+    expect([...container.querySelectorAll('[data-line]')].map((line) => line.textContent)).toEqual(['one', 'two', '  '])
+  })
+
+  it('shows its own letters unless it is told to be a ghost', () => {
+    const { container } = render(<MarkedText text="one" />)
+    expect(container.querySelector('[data-line]')!.className).not.toContain('text-transparent')
+  })
+
   it('paints a line mark on the whole line', () => {
     const { container } = render(
       <MarkedText text={text} lineMarks={[{ line: 2, className: 'bg-good-soft' }]} />,
@@ -102,6 +170,15 @@ describe('MarkedTextarea', () => {
     expect(screen.getByRole('textbox').className).toContain('bg-transparent')
     expect(screen.getByRole('textbox').className).not.toContain('bg-raise')
     expect(container.querySelector('[data-mirror]')!.className).toContain('bg-raise')
+  })
+
+  it('leaves the browser’s red underlines out of it, unless asked for', () => {
+    // They are marks too, of somebody else's, drawn over the ones that mean
+    // something here.
+    const { rerender } = render(<MarkedTextarea value="x" onChange={() => {}} aria-label="Verse" />)
+    expect(screen.getByRole('textbox').getAttribute('spellcheck')).toBe('false')
+    rerender(<MarkedTextarea value="x" onChange={() => {}} aria-label="Verse" spellCheck />)
+    expect(screen.getByRole('textbox').getAttribute('spellcheck')).toBe('true')
   })
 
   it('draws the marks under the letters', () => {
