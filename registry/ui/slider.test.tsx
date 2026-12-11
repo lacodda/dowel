@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { Field } from './field'
 import { Slider } from './slider'
 
 /*
@@ -52,6 +53,30 @@ describe('Slider', () => {
     )
     expect(screen.getByRole('slider', { name: 'Lowest price' })).toBeDefined()
     expect(screen.getByRole('slider', { name: 'Highest price' })).toBeDefined()
+  })
+
+  it('leaves the thumb to the label around it when it has none of its own', () => {
+    // A thumb named `undefined` by the group would drown out the label.
+    render(
+      <Field label="Volume">
+        <Slider defaultValue={30} />
+      </Field>,
+    )
+    const thumb = screen.getByRole('slider')
+    expect(thumb.hasAttribute('aria-label')).toBe(false)
+  })
+
+  it('runs across by default, and stands up when vertical', () => {
+    const root = (orientation?: 'vertical') =>
+      render(<Slider defaultValue={30} orientation={orientation} aria-label="Volume" />).container.firstElementChild!
+        .classList
+    const across = root()
+    expect(across.contains('w-full')).toBe(true)
+    expect(across.contains('flex-col')).toBe(false)
+    const upright = root('vertical')
+    expect(upright.contains('flex-col')).toBe(true)
+    expect(upright.contains('h-40')).toBe(true)
+    expect(upright.contains('w-full')).toBe(false)
   })
 
   it('moves with the arrow keys', async () => {

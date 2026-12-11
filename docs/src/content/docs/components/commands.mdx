@@ -243,10 +243,11 @@ line. Each has `id`, `label`, `group`, `icon`, `keys` (as it answers now,
 after a rebinding and without any lost to a conflict) and `run` (present when
 it can be run from a list: it has a `run`, is enabled and is offered).
 
-### `useCommandKeys(id): string[]`
+### `useCommandKeys(id?): string[]`
 
 The keys one command answers to now — for the hint beside a button that does
-the same, or its [`aria-keyshortcuts`](/dowel/components/shortcut/).
+the same, or its [`aria-keyshortcuts`](/dowel/components/shortcut/). None for
+`undefined`, so a control whose command is optional asks without a condition.
 
 ### `useCommandConflicts(): Conflict[]`
 

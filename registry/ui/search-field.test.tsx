@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
 import { compileClasses } from '../../tests/compile'
 import { setKeymap, useCommandList } from './commands'
@@ -38,6 +38,50 @@ describe('SearchField', () => {
   it('is a search box, which is what offers previous queries', () => {
     render(<Example />)
     expect(screen.getByRole('searchbox')).toBeDefined()
+  })
+
+  it('hands its input to either kind of ref, and lets it go', () => {
+    // The input, not the box around it: a product focuses it or measures the
+    // caret, and neither can be done to a `<div>`.
+    const object: { current: HTMLInputElement | null } = { current: null }
+    const called = vi.fn<(element: HTMLInputElement | null) => void>()
+    const { unmount } = render(
+      <>
+        <SearchField aria-label="Object" ref={object} value="" onValueChange={() => {}} />
+        <SearchField aria-label="Function" ref={called} value="" onValueChange={() => {}} />
+      </>,
+    )
+    expect(object.current).toBe(screen.getByRole('searchbox', { name: 'Object' }))
+    expect(called).toHaveBeenLastCalledWith(screen.getByRole('searchbox', { name: 'Function' }))
+    unmount()
+    expect(object.current).toBeNull()
+    expect(called).toHaveBeenLastCalledWith(null)
+  })
+
+  it('draws a magnifier, and a cross on the button that clears', () => {
+    const { container } = render(<Example value="plum" clearLabel="Clear" />)
+    expect(container.firstElementChild!.firstElementChild!.querySelector('circle')).not.toBeNull()
+    expect(screen.getByRole('button', { name: 'Clear' }).querySelector('path')).not.toBeNull()
+  })
+
+  it('declares nothing and hints at nothing without a shortcut', () => {
+    let listed: readonly unknown[] = []
+    function Sheet() {
+      const list = useCommandList()
+      useEffect(() => {
+        listed = list
+      })
+      return null
+    }
+    const { container } = render(
+      <>
+        <Example />
+        <Sheet />
+      </>,
+    )
+    expect(listed).toEqual([])
+    expect(container.querySelector('[aria-hidden]:not(svg)')).toBeNull()
+    expect(screen.getByRole('searchbox').style.getPropertyValue('--hint-width')).toBe('')
   })
 
   it('reports what is typed', async () => {
@@ -207,6 +251,42 @@ describe('SearchField', () => {
     } finally {
       Object.defineProperty(HTMLElement.prototype, 'offsetWidth', width)
     }
+  })
+
+  describe('where the hint can change size', () => {
+    afterEach(() => {
+      vi.unstubAllGlobals()
+    })
+
+    it('measures it again when it does, and stops watching when it goes', () => {
+      // The font the keys are set in can arrive after the first paint.
+      const watched = new Map<Element, () => void>()
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          changed: () => void
+          constructor(changed: () => void) {
+            this.changed = changed
+          }
+          observe(element: Element) {
+            watched.set(element, this.changed)
+          }
+          disconnect() {
+            watched.clear()
+          }
+        },
+      )
+      const { container, unmount } = render(<Example shortcut={SEARCH} />)
+      const hint = container.querySelector('kbd')!.closest<HTMLElement>('[aria-hidden]')!
+      expect([...watched.keys()]).toEqual([hint])
+
+      Object.defineProperty(hint, 'offsetWidth', { value: 77 })
+      act(() => watched.get(hint)!())
+      expect(screen.getByRole('searchbox').style.getPropertyValue('--hint-width')).toBe('77px')
+
+      unmount()
+      expect(watched.size).toBe(0)
+    })
   })
 
   it('keeps no room for a hint it does not show', async () => {

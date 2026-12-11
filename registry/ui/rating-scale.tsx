@@ -62,13 +62,10 @@ export function RatingScale({
 
   const clamp = (next: number) => Math.min(Math.max(next, 0), marks)
 
-  const step = (delta: number) => {
-    if (disabled) return
-    // From nothing, a step forward lands on the first mark and a step back on
-    // the last - so either arrow starts scoring rather than doing nothing.
-    const next = value === undefined ? (delta > 0 ? 1 : marks) : value + delta
-    onValueChange(clamp(next))
-  }
+  // From nothing, a step forward lands on the first mark and a step back on
+  // the last - so either arrow starts scoring rather than doing nothing.
+  const step = (delta: number, fromNothing: number) =>
+    onValueChange(value === undefined ? fromNothing : clamp(value + delta))
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (disabled) return
@@ -76,12 +73,12 @@ export function RatingScale({
       case 'ArrowRight':
       case 'ArrowUp':
         event.preventDefault()
-        step(1)
+        step(1, 1)
         break
       case 'ArrowLeft':
       case 'ArrowDown':
         event.preventDefault()
-        step(-1)
+        step(-1, marks)
         break
       case 'Home':
         event.preventDefault()
@@ -98,8 +95,6 @@ export function RatingScale({
         event.preventDefault()
         onValueChange(undefined)
         break
-      default:
-        break
     }
   }
 
@@ -113,18 +108,20 @@ export function RatingScale({
       aria-valuemax={marks}
       aria-valuenow={value}
       aria-valuetext={value === undefined ? emptyLabel : String(value)}
-      aria-disabled={disabled || undefined}
+      aria-disabled={disabled ? true : undefined}
+      data-disabled={disabled ? '' : undefined}
       onKeyDown={onKeyDown}
       className={cn(
-        'flex gap-hair rounded-md',
+        'group/scale flex gap-hair rounded-md',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-        disabled && 'cursor-not-allowed opacity-50',
+        'data-disabled:cursor-not-allowed data-disabled:opacity-50',
         className,
       )}
     >
       {Array.from({ length: marks }, (_, index) => {
         const mark = index + 1
-        const filled = value !== undefined && mark <= value
+        // Not judged fills nothing, and neither does a score of none.
+        const filled = mark <= (value ?? 0)
         return (
           <span
             key={mark}
@@ -132,6 +129,7 @@ export function RatingScale({
             // nested one would be a second interactive element inside a
             // `slider`, which assistive technology is not promised to handle.
             aria-hidden
+            data-filled={filled ? '' : undefined}
             // Clicking the mark already chosen clears the score. That is the
             // pointer's way back to not judged, and it is why a rating is not
             // a five-option radio group.
@@ -140,12 +138,13 @@ export function RatingScale({
               onValueChange(value === mark ? undefined : mark)
             }}
             className={cn(
-              'h-5 flex-1 rounded-sm transition-colors',
-              disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+              'h-5 flex-1 rounded-sm transition-colors not-group-data-disabled/scale:cursor-pointer',
               // An unscored mark is `edge`: a scale not judged yet is all unscored
               // marks, and they are the only thing there is of it (WCAG 1.4.11).
-              filled ? 'bg-accent forced-selected' : 'bg-edge forced-edge',
-              !disabled && (filled ? 'hover:bg-accent-2' : 'hover:bg-faint'),
+              'not-data-filled:bg-edge not-data-filled:forced-edge',
+              'not-group-data-disabled/scale:not-data-filled:hover:bg-faint',
+              'data-filled:bg-accent data-filled:forced-selected',
+              'not-group-data-disabled/scale:data-filled:hover:bg-accent-2',
             )}
           />
         )

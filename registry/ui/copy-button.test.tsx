@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
 import { compileClasses, utilityRules } from '../../tests/compile'
 import { CopyButton, copyText } from './copy-button'
@@ -115,6 +115,91 @@ describe('CopyButton', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Copy' }))
     expect(screen.getByRole('button', { name: 'Copied' })).toBeDefined()
+  })
+
+  it('draws a tick in place of the clipboard, in the colour of a thing done', async () => {
+    clipboard(() => Promise.resolve())
+    render(<CopyButton value="x" label="Copy" copiedLabel="Copied" />)
+    const button = screen.getByRole('button')
+    const drawn = () => button.querySelector('svg')!.innerHTML
+    const before = drawn()
+    expect(before).toContain('<rect')
+    expect(button.className).not.toContain('text-good')
+
+    await userEvent.click(button)
+    expect(drawn()).not.toBe(before)
+    expect(drawn()).toContain('<path')
+    expect(button.className).toContain('text-good')
+    // Seen without the pointer over it: the confirmation is for whoever has
+    // already looked away.
+    expect(button.className).toMatch(/(^|\s)opacity-100(\s|$)/)
+  })
+
+  it('needs nobody listening, whichever way it goes', async () => {
+    // `onCopy` is optional, and its absence is not a thrown error in a
+    // promise nobody awaits.
+    const unhandled = vi.fn()
+    process.on('unhandledRejection', unhandled)
+    try {
+      for (const write of [() => Promise.resolve(), () => Promise.reject(new Error('refused'))]) {
+        clipboard(write)
+        const { unmount } = render(<CopyButton value="x" label="Copy" copiedLabel="Copied" />)
+        await userEvent.click(screen.getByRole('button'))
+        await new Promise((resolve) => setTimeout(resolve, 0))
+        unmount()
+      }
+      expect(unhandled).not.toHaveBeenCalled()
+    } finally {
+      process.off('unhandledRejection', unhandled)
+    }
+  })
+
+  describe('in time', () => {
+    const press = async () => {
+      fireEvent.click(screen.getByRole('button'))
+      // The clipboard answers in a microtask, and the timer starts after it.
+      await act(async () => {})
+    }
+    const pass = (ms: number) => act(() => vi.advanceTimersByTime(ms))
+    const name = () => screen.getByRole('button').getAttribute('aria-label')
+
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it('goes back to its own name after a moment', async () => {
+      vi.useFakeTimers()
+      clipboard(() => Promise.resolve())
+      render(<CopyButton value="x" label="Copy" copiedLabel="Copied" />)
+      await press()
+      pass(1599)
+      expect(name()).toBe('Copied')
+      pass(1)
+      expect(name()).toBe('Copy')
+    })
+
+    it('counts the moment from the last press', async () => {
+      vi.useFakeTimers()
+      clipboard(() => Promise.resolve())
+      render(<CopyButton value="x" label="Copy" copiedLabel="Copied" />)
+      await press()
+      pass(1000)
+      await press()
+      pass(1000)
+      expect(name(), 'the first press took the second one’s tick away').toBe('Copied')
+      pass(600)
+      expect(name()).toBe('Copy')
+    })
+
+    it('leaves no timer behind when it goes', async () => {
+      vi.useFakeTimers()
+      clipboard(() => Promise.resolve())
+      const { unmount } = render(<CopyButton value="x" label="Copy" copiedLabel="Copied" />)
+      await press()
+      expect(vi.getTimerCount()).toBe(1)
+      unmount()
+      expect(vi.getTimerCount()).toBe(0)
+    })
   })
 
   it('announces the copy rather than only drawing a tick', async () => {
