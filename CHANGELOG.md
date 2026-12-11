@@ -34,9 +34,9 @@ All notable changes to this project are documented in this file.
 
 ### Measured
 
-The mutants that survived the weekly run were read one by one, and seven of
-them were standing on a defect rather than on a missing test. Nothing breaks:
-each is a fix a copied file takes as it is.
+The mutants that survived the weekly run were read one by one, and behind five
+of the files stood a defect rather than a missing test. The rest was asked for
+by the products. Nothing breaks: each is a fix a copied file takes as it is.
 
 | Item | What changed | Found by |
 | --- | --- | --- |
