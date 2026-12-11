@@ -64,8 +64,10 @@ export const timelineMarkerVariants = cva(
 )
 
 export interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
-  /** Draw the rail and the markers on the right of the text, for a right-to-left
-   * reading or a history beside a wider body of content. */
+  /** Which side of the text the rail and the markers stand on. `end` puts them
+   * after it and turns the text towards them, for a history down the far edge
+   * of a wider body of content. A right-to-left page needs neither: `start`
+   * is already its right. */
   side?: 'start' | 'end'
 }
 
@@ -84,7 +86,7 @@ export function Timeline({ side, className, children, ...props }: TimelineProps)
   const on = side ?? 'start'
   return (
     <ol
-      className={cn('flex flex-col', on === 'end' && 'items-end', className)}
+      className={cn('group/timeline flex flex-col', className)}
       data-side={on}
       {...props}
     >
@@ -133,7 +135,15 @@ export function TimelineItem({
   ...props
 }: TimelineItemProps) {
   return (
-    <li className={cn('flex gap-3', className)} {...props}>
+    // Turned by the list it is in, which is where the side is said: every entry
+    // of one history stands on one side.
+    <li
+      className={cn(
+        'flex gap-3 group-data-[side=end]/timeline:flex-row-reverse group-data-[side=end]/timeline:text-end',
+        className,
+      )}
+      {...props}
+    >
       {/* The column runs the full height of the entry, gap included. The
           spacing between entries is on the text beside it rather than on the
           `<li>`, and that is not a detail of taste: with the padding on the
@@ -165,7 +175,7 @@ export function TimelineItem({
       </div>
 
       <div className={cn('flex min-w-0 flex-1 flex-col gap-0.5', last ? 'pb-0.5' : 'pb-4')}>
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 group-data-[side=end]/timeline:justify-end">
           <span className="text-sm text-text">{title}</span>
           {time && <span className="text-2xs text-faint">{time}</span>}
         </div>

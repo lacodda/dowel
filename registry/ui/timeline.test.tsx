@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Timeline, TimelineItem } from './timeline'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { compileClasses, utilityRules } from '../../tests/compile'
 
 function history() {
   return (
@@ -122,6 +123,48 @@ describe('Timeline', () => {
       </Timeline>,
     )
     expect(bare.querySelector('li > div > span')?.className).toContain('size-2.5')
+  })
+
+  it('stands the rail at the start of the text unless told otherwise', () => {
+    render(history())
+    expect(screen.getByRole('list').getAttribute('data-side')).toBe('start')
+  })
+
+  it('moves the rail to the far side, and turns the text towards it', async () => {
+    // `side="end"` aligned the list's items to the end and left the marker
+    // where it was, before the text: the prop said one thing and drew
+    // another. Asked of the compiled rules, because a class that names the
+    // right thing and matches nothing is how it stayed that way.
+    const entry = (side?: 'start' | 'end') =>
+      render(
+        <Timeline side={side}>
+          <TimelineItem title="Built" time="2 days ago" last />
+        </Timeline>,
+      ).container.querySelector('li')!
+    const drawn = async (element: Element) => {
+      const rules = utilityRules(await compileClasses([...element.classList]))
+      return rules.filter(({ selector }) => element.matches(selector)).map(({ body }) => body)
+    }
+
+    const turned = entry('end')
+    expect(await drawn(turned)).toEqual(expect.arrayContaining(['flex-direction: row-reverse;', 'text-align: end;']))
+    expect(await drawn(turned.querySelector('.flex-wrap')!)).toContain('justify-content: flex-end;')
+
+    const plain = entry()
+    expect(await drawn(plain)).not.toContain('flex-direction: row-reverse;')
+    expect(await drawn(plain)).not.toContain('text-align: end;')
+    expect(await drawn(plain.querySelector('.flex-wrap')!)).not.toContain('justify-content: flex-end;')
+  })
+
+  it('draws nothing for the time and the detail it was not given', () => {
+    const { container } = render(
+      <Timeline>
+        <TimelineItem title="Built" last />
+      </Timeline>,
+    )
+    const text = container.querySelector('li > div:last-child')!
+    expect(text.querySelectorAll('span')).toHaveLength(1)
+    expect(text.children).toHaveLength(1)
   })
 
   it('carries no colour outside the vocabulary', () => {

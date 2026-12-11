@@ -9,7 +9,7 @@ import Stand from '../../../components/Stand.astro'
 $ npx shadcn@latest add https://lacodda.github.io/dowel/r/timeline.json
 ```
 
-<Stand component="timeline" caption="A four-entry history ending in a failure, and a set of steps with the ones not taken yet drawn as empty rings." />
+<Stand component="timeline" caption="A four-entry history ending in a failure, a set of steps with the ones not taken yet drawn as empty rings, and a history with its rail on the far side." />
 
 ## Notes
 
@@ -59,6 +59,10 @@ the title does not already say.
 
 **`pending` is a step not taken yet**: the ring of a dot with nothing in it,
 which is how every other tool draws it.
+
+**`side="end"` stands the rail after the text** and turns the text towards it,
+for a history down the far edge of a wider body. In a right-to-left page the
+default, `start`, is already the right-hand side.
 
 Takes the same vocabulary as [StatusDot](/dowel/components/status-dot/), and
 `time` takes a node so a product can pass its own

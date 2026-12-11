@@ -50,6 +50,21 @@ export function TimelineSection() {
           </Timeline>
         </div>
       </div>
+
+      <div className="mb-4">
+        <div className="mb-2 text-2xs uppercase tracking-caption text-dim">
+          side="end" - the rail down the far edge, and the text turned towards it
+        </div>
+        <div className="rounded-lg border border-line bg-raise p-4">
+          <Timeline side="end">
+            <TimelineItem title="Draft" time="Monday" status="good" statusLabel="Done" icon={tick} />
+            <TimelineItem title="Proofs" time="Wednesday" status="accent" statusLabel="In progress">
+              Two pages to go
+            </TimelineItem>
+            <TimelineItem title="Print" pending last />
+          </Timeline>
+        </div>
+      </div>
     </>
   )
 }
