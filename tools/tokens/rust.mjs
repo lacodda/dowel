@@ -36,12 +36,38 @@ export function field(name) {
   return KEYWORDS.has(snake) ? `r#${snake}` : snake
 }
 
-/** `2xl` -> `XXL`, `in-out` -> `IN_OUT`: a step of a scale as a constant. */
+/** `2xl` -> `XXL`, `in-out` -> `IN_OUT`: a step of a scale as a constant. The
+ * count is of the `X`es, the one already in `xl` among them. */
 export function constant(step) {
   const upper = step.replaceAll('-', '_').toUpperCase()
-  const named = upper.replace(/^(\d)([A-Z])/, (_, count, rest) => 'X'.repeat(Number(count)) + rest)
+  const named = upper.replace(/^(\d)X/, (_, count) => 'X'.repeat(Number(count)))
   if (!/^[A-Z][A-Z0-9_]*$/.test(named)) throw new Error(`the step \`${step}\` cannot be a Rust constant`)
   return named
+}
+
+/** What `constant` called a counted step until 1.5, when it counted the `X` of
+ * `xl` twice: `2xl` was `XXXL`. */
+const miscounted = (step) => (/^\dx/.test(step) ? `X${constant(step)}` : undefined)
+
+/** The steps of a scale as constants of one type, for a module's body.
+ *
+ * A counted step keeps its miscounted name beside the right one until 2.0,
+ * deprecated, so a product that wrote `radius::XXXL` is told by its compiler
+ * rather than broken by it. A step that comes to own that name - a `3xl` - takes
+ * it, which is the one case the old name cannot outlive. */
+export function scale(steps, type, write, version) {
+  const names = new Set(steps.map(([step]) => constant(step)))
+  const keepsOldNames = Number(version.split('.')[0]) < 2
+  return steps.flatMap(([step, { $value }]) => {
+    const name = constant(step)
+    const old = keepsOldNames ? miscounted(step) : undefined
+    return [
+      `pub const ${name}: ${type} = ${write($value, step)};`,
+      ...(old !== undefined && !names.has(old)
+        ? [`#[deprecated(note = "the step \`${step}\` is \`${name}\`; this name goes in 2.0")]`, `pub const ${old}: ${type} = ${name};`]
+        : []),
+    ]
+  })
 }
 
 /** `#rrggbb` or `#rrggbbaa`, the two forms a palette writes. */
@@ -132,25 +158,33 @@ export function rustModule({ product, palette, tokens, version }) {
     lines.push(`};`)
   }
 
+  const constants = (group, type, write) => scale(steps(group), type, write, version)
   const module = (doc, modName, entries) => ['', `/// ${doc}`, `pub mod ${modName} {`, ...entries.map((entry) => `    ${entry}`), `}`]
   lines.push(
     ...module(
       'Corner radius, in pixels. `MD` is the control radius: inputs, buttons, list rows.',
       'radius',
-      steps(tokens.radius).map(([step, { $value }]) => `pub const ${constant(step)}: f32 = ${float(pixels($value, `radius.${step}`))};`),
+      constants(tokens.radius, 'f32', ($value, step) => float(pixels($value, `radius.${step}`))),
     ),
     ...module(
       'Type steps, in pixels: the size, and the line height it is set on.',
       'text',
-      steps(tokens.typography).map(
-        ([step, { $value }]) =>
-          `pub const ${constant(step)}: (f32, f32) = (${float(pixels($value.fontSize, `typography.${step}`))}, ${float(pixels($value.lineHeight, `typography.${step}`))});`,
+      constants(
+        tokens.typography,
+        '(f32, f32)',
+        ($value, step) =>
+          `(${float(pixels($value.fontSize, `typography.${step}`))}, ${float(pixels($value.lineHeight, `typography.${step}`))})`,
       ),
+    ),
+    ...module(
+      "Font families: the faces to try, in order. The last names are a stylesheet's, for a system to resolve.",
+      'font_family',
+      constants(tokens.fontFamily, '&[&str]', ($value) => `&[${$value.map((face) => JSON.stringify(face)).join(', ')}]`),
     ),
     ...module(
       'Font weights.',
       'font_weight',
-      steps(tokens.fontWeight).map(([step, { $value }]) => `pub const ${constant(step)}: u16 = ${$value};`),
+      constants(tokens.fontWeight, 'u16', String),
     ),
     ...module(
       "The weight of an icon's line, in the icon's own units (a 24-unit grid).",
@@ -160,20 +194,21 @@ export function rustModule({ product, palette, tokens, version }) {
     ...module(
       'Motion. Cut to nothing when the system asks for reduced motion.',
       'duration',
-      steps(tokens.duration).map(
-        ([step, { $value }]) =>
-          `pub const ${constant(step)}: std::time::Duration = std::time::Duration::from_millis(${milliseconds($value, `duration.${step}`)});`,
+      constants(
+        tokens.duration,
+        'std::time::Duration',
+        ($value, step) => `std::time::Duration::from_millis(${milliseconds($value, `duration.${step}`)})`,
       ),
     ),
     ...module(
       'Easing curves, as the four control points of a cubic Bezier.',
       'easing',
-      steps(tokens.easing).map(([step, { $value }]) => `pub const ${constant(step)}: [f32; 4] = [${$value.map(float).join(', ')}];`),
+      constants(tokens.easing, '[f32; 4]', ($value) => `[${$value.map(float).join(', ')}]`),
     ),
     ...module(
       'Stacking order: what covers what. Only the order means anything.',
       'layer',
-      steps(tokens.layer).map(([step, { $value }]) => `pub const ${constant(step)}: i32 = ${$value};`),
+      constants(tokens.layer, 'i32', String),
     ),
   )
   return `${lines.join('\n')}\n`

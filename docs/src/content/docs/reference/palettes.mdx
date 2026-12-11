@@ -77,7 +77,7 @@ compile every Rust module with `rustc` and compare what it holds with the JSON.
 `rust/<product>.rs` is the palette and the scales as Rust: a `Palette` struct
 with a field per colour, the four modes as constants (`DARK`, `LIGHT`,
 `DARK_CONTRAST_MORE`, `LIGHT_CONTRAST_MORE`), and modules for `radius`, `text`,
-`font_weight`, `icon`, `duration`, `easing` and `layer`. It names no colour
+`font_family`, `font_weight`, `icon`, `duration`, `easing` and `layer`. It names no colour
 type, because the products of the line need not share a toolkit; include it
 where you say what a colour is:
 
@@ -96,6 +96,15 @@ let corner = dowel::radius::MD;
 
 `Color` has to be `Copy`, `Debug` and `PartialEq`; `[u8; 4]` will do. The
 colours are unmultiplied RGBA, as the JSON writes them.
+
+A step is a constant by its own name: `md` is `MD`, and `2xl` is `XXL`. Until 1.5
+the counted steps came out one `X` too long, so `radius::XXXL` was the step
+`2xl`; those names still compile until 2.0, with a warning that says the right one.
+
+`font_family::SANS` and `font_family::MONO` are the faces in the order the
+stylesheet tries them. A toolkit that loads files takes the first one the system
+has; the last names (`system-ui`, `sans-serif`, `monospace`) are for a browser to
+resolve, and mean "whatever is left" to anything else.
 
 1. Copy `rust/<product>.rs` from the `dowel-ui` release you are adopting. Its
    `VERSION` constant names the release.

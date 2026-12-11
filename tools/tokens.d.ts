@@ -31,4 +31,11 @@ declare module '*/tokens/rust.mjs' {
     tokens: Record<string, Record<string, unknown>>
     version: string
   }): string
+
+  export function scale<Value>(
+    steps: readonly (readonly [step: string, token: { $value: Value }])[],
+    type: string,
+    write: (value: Value, step: string) => string,
+    version: string,
+  ): string[]
 }
