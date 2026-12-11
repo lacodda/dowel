@@ -213,6 +213,28 @@ test.describe('Drawer', () => {
       await expect(drawer).toBeHidden()
     }
   })
+
+  test('lets a mouse select its text, rather than swipe it shut', async ({ page }) => {
+    // A press anywhere in the panel used to start a swipe and take the
+    // pointer with it: dragging along a line moved the drawer, and far enough
+    // closed it.
+    await page.setViewportSize({ width: 1200, height: 800 })
+    await page.goto('./drawer')
+    await page.getByRole('button', { name: 'The assistant', exact: true }).click()
+    const drawer = page.getByRole('dialog')
+    await expect.poll(async () => Math.round((await box(drawer)).x + (await box(drawer)).width)).toBe(1200)
+    const before = await box(drawer)
+    const line = await box(drawer.getByText('Here is a first pass, three short paragraphs.'))
+
+    await page.mouse.move(line.x + 2, line.y + 8)
+    await page.mouse.down()
+    await page.mouse.move(line.x + 60, line.y + 8, { steps: 5 })
+    await page.mouse.move(line.x + 220, line.y + 8, { steps: 10 })
+    expect((await box(drawer)).x, 'the panel went with the pointer').toBe(before.x)
+    await page.mouse.up()
+    expect(await page.evaluate(() => getSelection()?.toString())).toContain('Here is')
+    await expect(drawer).toBeVisible()
+  })
 })
 
 test.describe('CommandPalette', () => {

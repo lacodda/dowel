@@ -124,6 +124,25 @@ describe('Drawer', () => {
     await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Search' })))
   })
 
+  it('marks what it holds as content, so a mouse can select it', () => {
+    // A press on the content is a selection or a click; only a finger swipes
+    // it. Base UI reads that off this one attribute, and the panel keeps
+    // laying its parts out itself - the wrapper has no box.
+    render(
+      <Drawer open>
+        <DrawerPopup>
+          <DrawerHeader>
+            <DrawerTitle>Filters</DrawerTitle>
+          </DrawerHeader>
+          <DrawerBody>Selectable</DrawerBody>
+        </DrawerPopup>
+      </Drawer>,
+    )
+    const content = screen.getByText('Selectable').closest('[data-drawer-content]')!
+    expect(content.parentElement).toBe(screen.getByRole('dialog'))
+    expect(content.className).toBe('contents')
+  })
+
   it('moves focus into itself when it opens', async () => {
     render(
       <Drawer open>
