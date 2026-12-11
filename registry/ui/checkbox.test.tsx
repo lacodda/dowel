@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { inkOf } from '../../tests/compile'
 import { Checkbox, CheckboxGroup } from './checkbox'
 
 /*
@@ -40,6 +41,21 @@ describe('Checkbox', () => {
     await user.tab()
     await user.keyboard(' ')
     expect(onCheckedChange.mock.calls[0]?.[0]).toBe(true)
+  })
+
+  it('is dimmed once when disabled, alone or with words', async () => {
+    // Alone it looked enabled: the box is a `<span>`, and `disabled:` on a
+    // span applies to nothing. With words the label dims the two together, so
+    // the box must not dim itself again - a quarter of the ink, not a half.
+    const { rerender } = render(<Checkbox aria-label="Select row" disabled />)
+    expect(await inkOf(screen.getByRole('checkbox'))).toBe(0.5)
+    rerender(<Checkbox disabled>Remember me</Checkbox>)
+    expect(await inkOf(screen.getByRole('checkbox'))).toBe(0.5)
+    expect(await inkOf(screen.getByText('Remember me'))).toBe(0.5)
+    rerender(<Checkbox>Remember me</Checkbox>)
+    expect(await inkOf(screen.getByRole('checkbox'))).toBe(1)
+    rerender(<Checkbox aria-label="Select row" />)
+    expect(await inkOf(screen.getByRole('checkbox'))).toBe(1)
   })
 
   it('hears a press with Shift held, once, on the words or on the box', async () => {

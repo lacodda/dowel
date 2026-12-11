@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { inkOf } from '../../tests/compile'
 import { Switch } from './switch'
 
 /*
@@ -66,6 +67,21 @@ describe('Switch', () => {
     expect(container.firstElementChild?.tagName).toBe('LABEL')
     expect(container.firstElementChild?.className).toContain('w-64')
     expect(screen.getByRole('switch').className).not.toContain('w-64')
+  })
+
+  it('is dimmed once when disabled, alone or with words', async () => {
+    // Alone it looked enabled: the track is a `<span>`, and `disabled:` on a
+    // span applies to nothing. With words the label dims the two together, so
+    // the track must not dim itself again - a quarter of the ink, not a half.
+    const { rerender } = render(<Switch aria-label="Notify me" disabled />)
+    expect(await inkOf(screen.getByRole('switch'))).toBe(0.5)
+    rerender(<Switch disabled>Notify me</Switch>)
+    expect(await inkOf(screen.getByRole('switch'))).toBe(0.5)
+    expect(await inkOf(screen.getByText('Notify me'))).toBe(0.5)
+    rerender(<Switch>Notify me</Switch>)
+    expect(await inkOf(screen.getByRole('switch'))).toBe(1)
+    rerender(<Switch aria-label="Notify me" />)
+    expect(await inkOf(screen.getByRole('switch'))).toBe(1)
   })
 
   it('does not fire when disabled', async () => {

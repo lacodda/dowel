@@ -62,3 +62,19 @@ export function utilityRules(css: string): { selector: string; body: string }[] 
   }
   return rules
 }
+
+/** How much of its ink an element is drawn with: the opacity its classes give
+ * it as it stands, times that of everything it is inside.
+ *
+ * Asked of the element rather than of its class list, because the class can be
+ * there and never apply: `disabled:opacity-50` sat on a `<span>` for a year,
+ * which is never `:disabled`, and a test looking for the word was content. */
+export async function inkOf(element: Element): Promise<number> {
+  const chain: Element[] = []
+  for (let at: Element | null = element; at !== null; at = at.parentElement) chain.push(at)
+  const rules = utilityRules(await compileClasses(chain.flatMap((at) => [...at.classList])))
+  return chain
+    .flatMap((at) => rules.filter(({ selector }) => !selector.startsWith('@') && at.matches(selector)))
+    .flatMap(({ body }) => body.match(/^opacity: ([\d.]+)%;$/)?.[1] ?? [])
+    .reduce((ink, percent) => ink * (Number(percent) / 100), 1)
+}

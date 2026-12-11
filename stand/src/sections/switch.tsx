@@ -24,6 +24,8 @@ export function SwitchSection() {
       <Row label="without words">
         <Switch aria-label="Notify me" />
         <Switch aria-label="Notify me" defaultChecked />
+        <Switch aria-label="Notify me" disabled />
+        <Switch aria-label="Notify me" defaultChecked disabled />
       </Row>
     </>
   )

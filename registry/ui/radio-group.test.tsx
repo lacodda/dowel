@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { inkOf } from '../../tests/compile'
 import { Radio, RadioGroup } from './radio-group'
 
 /*
@@ -84,6 +85,46 @@ describe('RadioGroup', () => {
       </RadioGroup>,
     )
     expect(row.firstElementChild?.className).toContain('flex-row')
+  })
+
+  it('is a bare dot without words, and a label around both with them', () => {
+    // The caller's class goes to whichever of the two is the outer box.
+    render(
+      <RadioGroup aria-label="Swatch">
+        <Radio value="red" aria-label="Red" className="m-3" />
+        <Radio value="blue" className="w-64">
+          Blue
+        </Radio>
+      </RadioGroup>,
+    )
+    const bare = screen.getByRole('radio', { name: 'Red' })
+    expect(bare.closest('label')).toBeNull()
+    expect(bare.className).toContain('m-3')
+
+    const worded = screen.getByRole('radio', { name: 'Blue' })
+    expect(worded.className).not.toContain('w-64')
+    expect(worded.closest('label')?.className).toContain('w-64')
+  })
+
+  it('is dimmed once when disabled, alone or with words', async () => {
+    // Alone it looked enabled: the dot is a `<span>`, and `disabled:` on a
+    // span applies to nothing. With words the label dims the two together, so
+    // the dot must not dim itself again - a quarter of the ink, not a half.
+    render(
+      <RadioGroup aria-label="Swatch">
+        <Radio value="red" aria-label="Red" disabled />
+        <Radio value="blue" disabled>
+          Blue
+        </Radio>
+        <Radio value="green">Green</Radio>
+        <Radio value="grey" aria-label="Grey" />
+      </RadioGroup>,
+    )
+    expect(await inkOf(screen.getByRole('radio', { name: 'Red' }))).toBe(0.5)
+    expect(await inkOf(screen.getByRole('radio', { name: 'Blue' }))).toBe(0.5)
+    expect(await inkOf(screen.getByText('Blue'))).toBe(0.5)
+    expect(await inkOf(screen.getByRole('radio', { name: 'Green' }))).toBe(1)
+    expect(await inkOf(screen.getByRole('radio', { name: 'Grey' }))).toBe(1)
   })
 
   it('does not fire when disabled', async () => {

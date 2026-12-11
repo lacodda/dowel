@@ -36,6 +36,8 @@ export function CheckboxSection() {
       <Row label="without words, for a table cell">
         <Checkbox aria-label="Select row" />
         <Checkbox aria-label="Select row" defaultChecked />
+        <Checkbox aria-label="Select row" disabled />
+        <Checkbox aria-label="Select row" defaultChecked disabled />
       </Row>
     </>
   )

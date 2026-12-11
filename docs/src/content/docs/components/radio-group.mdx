@@ -39,6 +39,13 @@ does not.
 **`orientation="horizontal"` for two or three short options.** A column is the
 default because it stays readable as labels grow.
 
+**A radio without words still needs a name.** In a table the option is the row,
+so the dot stands alone; `aria-label` says which row it picks:
+
+```tsx
+<Radio value={plan.id} aria-label={plan.name} />
+```
+
 Name the group. It is the question the options answer, and without it a reader
 hears three values and no subject:
 

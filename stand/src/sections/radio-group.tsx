@@ -30,6 +30,14 @@ export function RadioGroupSection() {
         </Field>
       </Row>
 
+      <Row label="without words, for a table cell - the last one disabled">
+        <RadioGroup aria-label="Pick a row" defaultValue="first" orientation="horizontal">
+          <Radio value="first" aria-label="First row" />
+          <Radio value="second" aria-label="Second row" />
+          <Radio value="third" aria-label="Third row" disabled />
+        </RadioGroup>
+      </Row>
+
       <Row label="disabled">
         <RadioGroup aria-label="Disabled" defaultValue="a" disabled>
           <Radio value="a">One</Radio>

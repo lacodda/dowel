@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { inkOf } from '../../tests/compile'
 import { Field, FieldGroup } from './field'
 import { Input } from './input'
 import { NumberField } from './number-field'
@@ -102,6 +103,35 @@ describe('Field', () => {
     )
     expect(screen.getByLabelText('Search')).toBeDefined()
     expect(screen.getByText('Search').className).toContain('sr-only')
+  })
+
+  it('says only what it was told: a visible name, no mark, no small print, enabled', () => {
+    const { container } = render(
+      <Field label="Email">
+        <Input />
+      </Field>,
+    )
+    const control = screen.getByLabelText<HTMLInputElement>('Email')
+    expect(screen.getByText('Email').className).not.toContain('sr-only')
+    expect(screen.queryByText('*')).toBeNull()
+    expect(control.disabled).toBe(false)
+    expect(control.hasAttribute('aria-describedby')).toBe(false)
+    // The label and the control, and no empty line under them.
+    expect(container.firstElementChild!.children).toHaveLength(2)
+  })
+
+  it('takes null and false for no error, which is what a condition gives', () => {
+    // `error={touched && message}` is false until it is not.
+    for (const error of [null, false]) {
+      const { unmount } = render(
+        <Field label="Email" help="We only use it to sign you in." error={error}>
+          <Input />
+        </Field>,
+      )
+      expect(screen.getByLabelText('Email').getAttribute('aria-invalid')).not.toBe('true')
+      expect(screen.getByText('We only use it to sign you in.')).toBeDefined()
+      unmount()
+    }
   })
 
   it('does not announce the required mark as a word', () => {
@@ -244,6 +274,35 @@ describe('Field, around each kind of control', () => {
     expect(onChange).toHaveBeenCalledWith(true, expect.anything())
   })
 
+  it('shows a name beside its control, unless told to hide it', () => {
+    const name = (hidden?: boolean) =>
+      render(
+        <Field label={hidden ? 'Hidden' : 'Shown'} labelHidden={hidden} beside>
+          <Switch checked />
+        </Field>,
+      ) && screen.getByText(hidden ? 'Hidden' : 'Shown')
+    expect(name().className).not.toContain('sr-only')
+    expect(name(true).className).toContain('sr-only')
+    expect(screen.getByRole('switch', { name: 'Hidden' })).toBeDefined()
+  })
+
+  it('dims a disabled control and its name beside it alike, and once', async () => {
+    const { rerender } = render(
+      <Field label="Archived" beside disabled>
+        <Checkbox checked />
+      </Field>,
+    )
+    expect(await inkOf(screen.getByRole('checkbox'))).toBe(0.5)
+    expect(await inkOf(screen.getByText('Archived'))).toBe(0.5)
+    rerender(
+      <Field label="Archived" beside>
+        <Checkbox checked />
+      </Field>,
+    )
+    expect(await inkOf(screen.getByRole('checkbox'))).toBe(1)
+    expect(await inkOf(screen.getByText('Archived'))).toBe(1)
+  })
+
   it('draws a Checkbox beside its name', () => {
     render(
       <Field label="Archived" beside>
@@ -351,6 +410,43 @@ describe('FieldGroup', () => {
     )
     expect(screen.queryByText('What the style describes.')).toBeNull()
     expect(screen.getByRole('group', { description: 'Choose one.' })).toBeDefined()
+  })
+
+  it('says only what it was told: a visible name, no mark, no small print, enabled', () => {
+    const { container } = render(
+      <FieldGroup label="Type">
+        <button type="button">Pose</button>
+      </FieldGroup>,
+    )
+    const group = screen.getByRole('group', { name: 'Type' })
+    expect(screen.getByText('Type').className).not.toContain('sr-only')
+    expect(screen.queryByText('*')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Pose' }).matches(':disabled')).toBe(false)
+    expect(group.hasAttribute('aria-describedby')).toBe(false)
+    expect(container.querySelectorAll('span')).toHaveLength(0)
+  })
+
+  it('marks a group that must be filled in, off the name', () => {
+    render(
+      <FieldGroup label="Type" required>
+        <button type="button">Pose</button>
+      </FieldGroup>,
+    )
+    expect(screen.getByText('*').getAttribute('aria-hidden')).toBe('true')
+    expect(screen.getByRole('group', { name: 'Type' })).toBeDefined()
+  })
+
+  it('takes null and false for no error, which is what a condition gives', () => {
+    for (const error of [null, false]) {
+      const { unmount } = render(
+        <FieldGroup label="Type" help="What the style describes." error={error}>
+          <button type="button">Pose</button>
+        </FieldGroup>,
+      )
+      const group = screen.getByRole('group', { description: 'What the style describes.' })
+      expect(group.hasAttribute('data-invalid')).toBe(false)
+      unmount()
+    }
   })
 
   it('disables every control inside when disabled', () => {
