@@ -206,11 +206,18 @@ describe('Select', () => {
   it('opens under its trigger, never over it', async () => {
     // Base UI's own default lays the chosen option on top of the trigger, as
     // macOS does; `none` is the side it reports for that.
+    // jsdom has no room to lay it there and falls back at once, so what is
+    // watched is every side it went through.
+    const sides = new Set<string | null>()
+    const watch = new MutationObserver((changes) => changes.forEach((change) => sides.add(change.oldValue)))
+    watch.observe(document.body, { subtree: true, attributeFilter: ['data-side'], attributeOldValue: true })
     const user = userEvent.setup()
     render(<Example />)
     await user.click(screen.getByRole('combobox'))
     const list = await screen.findByRole('listbox')
     await waitFor(() => expect(list.closest('[data-side]')?.getAttribute('data-side')).toBe('bottom'))
+    watch.disconnect()
+    expect([...sides]).not.toContain('none')
   })
 
   it('takes more than one when it is `multiple`', async () => {

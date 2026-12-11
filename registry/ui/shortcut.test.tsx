@@ -222,6 +222,7 @@ describe('reading a keystroke', () => {
     expect(read({ key: 'Escape', code: 'Escape' })).toBe('Escape')
     expect(read({ key: 'Tab', code: 'Tab', shiftKey: true })).toBe('Shift+Tab')
     expect(read({ key: ' ', code: 'Space' })).toBe('Space')
+    expect(read({ key: ' ', code: 'Space', shiftKey: true })).toBe('Shift+Space')
     expect(read({ key: 'F5', code: 'F5' })).toBe('F5')
   })
 

@@ -149,13 +149,26 @@ export function holdsCommand(stroke: Stroke): boolean {
  * Without one it is the character typed, Shift and all. */
 const digitByPlace = (stroke: Stroke) => DIGITS.includes(stroke.key) && holdsCommand(stroke)
 
+/** The one spelling of the key a step ends in. */
+function keyWritten(written: string, whole: string): string {
+  const lower = written.toLowerCase()
+  const named = NAMED_BY_LOWER.get(lower) ?? ALIASES[lower]
+  if (named !== undefined) return named
+  if (PRINTABLE.test(written)) return written.toUpperCase()
+  throw new Error(
+    `\`${written}\` in the shortcut \`${whole}\` is not a key the line can read. Write a Latin letter, ` +
+      'a digit, a character such as `?`, or a name such as `Escape` - a letter of another alphabet is ' +
+      'found by its place on the keyboard, so it is written as the Latin letter it shares a key with.',
+  )
+}
+
 function parseStep(step: string, whole: string, apple: boolean): Stroke {
   // `+` is both the separator and a key, so `Mod++` and a lone `+` are the
   // plus key, and so is `Mod+Plus`.
   const tokens =
     step === '+' ? ['+'] : step.endsWith('++') ? [...step.slice(0, -2).split('+'), '+'] : step.split('+')
   const written = tokens.pop()!
-  const stroke: Stroke = { key: '', mod: false, ctrl: false, alt: false, shift: false }
+  const stroke: Stroke = { key: keyWritten(written, whole), mod: false, ctrl: false, alt: false, shift: false }
 
   for (const token of tokens) {
     const modifier = MODIFIERS[token.toLowerCase()]
@@ -167,18 +180,6 @@ function parseStep(step: string, whole: string, apple: boolean): Stroke {
     }
     if (stroke[modifier]) throw new Error(`The shortcut \`${whole}\` names \`${token}\` twice.`)
     stroke[modifier] = true
-  }
-
-  const lower = written.toLowerCase()
-  const named = NAMED_BY_LOWER.get(lower) ?? ALIASES[lower]
-  if (named !== undefined) stroke.key = named
-  else if (PRINTABLE.test(written)) stroke.key = written.toUpperCase()
-  else {
-    throw new Error(
-      `\`${written}\` in the shortcut \`${whole}\` is not a key the line can read. Write a Latin letter, ` +
-        'a digit, a character such as `?`, or a name such as `Escape` - a letter of another alphabet is ' +
-        'found by its place on the keyboard, so it is written as the Latin letter it shares a key with.',
-    )
   }
 
   if (stroke.shift && isCharacter(stroke.key) && !digitByPlace(stroke)) {
