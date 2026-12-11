@@ -86,6 +86,22 @@ the single class on the icon, so `<Plus className="size-2.5" />` in an icon
 button drew at 14px and nothing said why. The same guard is on every primitive
 of the set that sizes its icons, and a gate holds it.
 
+## A button that is a switch
+
+A star, a pin, a filter that is on: say so with `aria-pressed`, and pick the
+variant for the state, so it is seen as well as announced.
+
+```tsx
+<Button variant={starred ? 'soft' : 'icon'} size="icon-md" aria-label="Star" aria-pressed={starred}>
+  <Star />
+</Button>
+```
+
+A Windows contrast theme drops the fill that tells the two apart, and there a
+pressed button takes the system's own selection colours. For a row of choices
+where one is always on, reach for
+[SegmentedControl](/dowel/components/segmented-control/).
+
 ## States
 
 Disabled keeps the button's own colour and fades, so it reads the same

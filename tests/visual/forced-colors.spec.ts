@@ -150,6 +150,9 @@ function install() {
     ['aria-selected', (v: string | null) => v === 'true'],
     ['aria-pressed', (v: string | null) => v === 'true'],
     ['aria-current', (v: string | null) => v !== null && v !== 'false'],
+    // Not a reader's attribute, and a state all the same: the day something
+    // being carried would land on.
+    ['data-drop-target', (v: string | null) => v !== null],
   ] as const
   const disabled = (element: Element) =>
     element.matches(':disabled, [aria-disabled="true"], [data-disabled]') ? 'disabled' : 'enabled'
@@ -205,8 +208,19 @@ function install() {
         .map(name)
     },
 
+    /** What an element is built of, its words left out: two of one shape
+     * differ only in how they are painted. */
+    shape(element: Element): string {
+      return `${element.tagName}(${[...element.children].filter(shown).map((child) => forced.shape(child)).join()})`
+    },
+
     /** Under forced colours: each state set beside a neighbour of its kind
-     * without it, painted the same as that neighbour. */
+     * without it, painted the same as that neighbour.
+     *
+     * A neighbour of the same shape is looked for first. The nearest one used
+     * to do, and in a month that is a day with other lines on it: the lines
+     * differed, so the two were painted differently, and a today nobody could
+     * tell from the day beside it passed for one that could be seen. */
     lostStates() {
       settle()
       const ground = system('Canvas')
@@ -223,11 +237,15 @@ function install() {
             !on(candidate.getAttribute(attribute)) &&
             disabled(candidate) === disabled(element) &&
             shown(candidate)
-          let neighbour: Element | undefined
-          for (let scope = element.parentElement, up = 0; scope && up < 4 && !neighbour; scope = scope.parentElement, up++) {
-            neighbour = [...scope.querySelectorAll(element.tagName)].find(kind)
+          let nearest: Element | undefined
+          let alike: Element | undefined
+          for (let scope = element.parentElement, up = 0; scope && up < 4 && !alike; scope = scope.parentElement, up++) {
+            const kin = [...scope.querySelectorAll(element.tagName)].filter(kind)
+            nearest ??= kin[0]
+            alike = kin.find((candidate) => forced.shape(candidate) === forced.shape(element))
             if (scope === root) break
           }
+          const neighbour = alike ?? nearest
           if (!neighbour) continue
           compared += 1
           if (painting(element, ground) === painting(neighbour, ground)) lost.push(`${attribute}: ${name(element)}`)
@@ -329,3 +347,31 @@ for (const id of SECTIONS) {
     expect(tally(problems), `${id} under forced colours`).toEqual([])
   })
 }
+
+test('the day a release would land on is seen under forced colours', async ({ page }) => {
+  // A state no section rests in: something has to be picked up and carried.
+  await page.clock.setFixedTime(MOMENT)
+  await page.addInitScript(() => window.localStorage.setItem('dowel.stand.theme', 'light'))
+  await page.goto('./big-calendar')
+  await page.waitForLoadState('networkidle')
+  await page.evaluate(install)
+  await page.emulateMedia({ forcedColors: 'active' })
+
+  await page.getByRole('button', { name: 'Salt road', exact: true }).first().click()
+  const day = page.locator('[data-day="2026-09-24"]').first()
+  await day.hover()
+  await expect(day).toHaveAttribute('data-drop-target', '')
+
+  const { lost } = await call(page, 'lostStates')
+  expect(lost).toEqual([])
+  // And what is said on it can be read: the hint is in the selection's own
+  // pair, not the theme's ink on the system's ground.
+  const pair = await day.locator('p').evaluate((hint) => {
+    const { color, backgroundColor } = getComputedStyle(hint)
+    const probe = document.body.appendChild(document.createElement('i'))
+    probe.style.cssText = 'color: HighlightText; background-color: Highlight'
+    const system = getComputedStyle(probe)
+    return { drawn: [color, backgroundColor], system: [system.color, system.backgroundColor] }
+  })
+  expect(pair.drawn).toEqual(pair.system)
+})

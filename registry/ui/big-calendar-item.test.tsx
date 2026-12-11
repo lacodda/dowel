@@ -91,6 +91,15 @@ describe('BigCalendarItem', () => {
     expect(line.style.background).toBe('')
   })
 
+  it('keeps an edge in a contrast theme, which takes the fill', () => {
+    // The fill is all the edge a booking has. A plan has its dashes there
+    // already, and a second line would make the two look alike.
+    const { rerender } = render(<BigCalendarItem>Clip</BigCalendarItem>)
+    expect(screen.getByText('Clip').parentElement!.className).toContain('forced-edge')
+    rerender(<BigCalendarItem tentative>Clip</BigCalendarItem>)
+    expect(screen.getByText('Clip').parentElement!.className).not.toContain('forced-edge')
+  })
+
   it('draws what has happened quieter, and still readable', () => {
     /* A weaker fill and the theme's dim ink - never opacity. Faded to 60%, as
      * kilna drew it, the words measured 2.7:1 in the light theme, and 1.7:1

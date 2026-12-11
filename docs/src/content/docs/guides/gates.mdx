@@ -56,8 +56,10 @@ contrast mode in place (`forced-colors: active`, which Chromium paints the
 way Windows does). There, every mark found as drawn - an element with a fill
 and nothing of its own inside - has to keep an edge or a colour; every
 checked, selected, pressed or current element has to be painted differently
-from a neighbour of its kind without it; and every stop of the keyboard has to
-be painted differently once it is reached. The walk found forty-six sections
+from a neighbour of its kind without it - one built of the same parts where
+there is one, since a neighbour holding something else is painted differently
+for that alone; and every stop of the keyboard has to be painted differently
+once it is reached. The walk found forty-six sections
 broken on its first run, and four focus rings that were never drawn in any
 theme: `outline-none` in Tailwind 4 sets the outline's style to none, and a
 `focus-visible:outline-2` beside it only sets a width.

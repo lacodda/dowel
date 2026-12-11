@@ -1,7 +1,7 @@
 import { Button } from '../../../registry/ui/button'
 import { Input } from '../../../registry/ui/input'
 import { Row } from '../row'
-import { MoreIcon, PlusIcon, TrashIcon } from './icons'
+import { MoreIcon, PlusIcon, StarIcon, TrashIcon } from './icons'
 
 export function ButtonSection() {
   return (
@@ -25,6 +25,15 @@ export function ButtonSection() {
         </Button>
         <Button variant="danger-ghost" disabled>
           Empty the trash
+        </Button>
+      </Row>
+
+      <Row label="a switch - the product names the state with aria-pressed and picks the variant for it">
+        <Button variant="soft" size="icon-md" aria-label="Star Harbour lights" aria-pressed>
+          <StarIcon />
+        </Button>
+        <Button variant="icon" size="icon-md" aria-label="Star Nine of cups" aria-pressed={false}>
+          <StarIcon />
         </Button>
       </Row>
 
