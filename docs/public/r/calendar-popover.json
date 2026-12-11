@@ -5,7 +5,7 @@
   "title": "CalendarPopover",
   "description": "A field that opens a month: the trigger dressed as a field, with a calendar mark and the chosen value written out, and a popup holding the Calendar and, for a value that can be taken back, a button under the month. DatePicker and DateRangePicker are this shell around their own arithmetic - one day, or a day and then another - and a product's own picker of a month, a week or a date and a time is the same shell around its own.",
   "dependencies": [
-    "dowel-ui@^1.4.0"
+    "dowel-ui@^1.5.0"
   ],
   "registryDependencies": [
     "https://lacodda.github.io/dowel/r/button.json",

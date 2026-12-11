@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "extends": "none",
+  "name": "app",
+  "type": "registry:style",
+  "title": "dowel app",
+  "description": "The set a product of the line actually starts from: the everyday controls, the overlays it needs on day one, and the ways of choosing something. What kilna has installed.",
+  "registryDependencies": [
+    "https://lacodda.github.io/dowel/r/v1.5/badge.json",
+    "https://lacodda.github.io/dowel/r/v1.5/button.json",
+    "https://lacodda.github.io/dowel/r/v1.5/combobox.json",
+    "https://lacodda.github.io/dowel/r/v1.5/confirm-dialog.json",
+    "https://lacodda.github.io/dowel/r/v1.5/dialog.json",
+    "https://lacodda.github.io/dowel/r/v1.5/drawer.json",
+    "https://lacodda.github.io/dowel/r/v1.5/input.json",
+    "https://lacodda.github.io/dowel/r/v1.5/kbd.json",
+    "https://lacodda.github.io/dowel/r/v1.5/layer.json",
+    "https://lacodda.github.io/dowel/r/v1.5/menu.json",
+    "https://lacodda.github.io/dowel/r/v1.5/panel.json",
+    "https://lacodda.github.io/dowel/r/v1.5/scroll-area.json",
+    "https://lacodda.github.io/dowel/r/v1.5/select.json",
+    "https://lacodda.github.io/dowel/r/v1.5/shortcut.json",
+    "https://lacodda.github.io/dowel/r/v1.5/textarea.json",
+    "https://lacodda.github.io/dowel/r/v1.5/toast.json"
+  ],
+  "docs": "Import the theme and your product accent first; these are the components on top of it."
+}

@@ -41,6 +41,10 @@ one that is new since the other version. A span that crosses a line break is
 cut at the break, one `<mark>` per line; a line is a block, so a line mark
 paints the full width and wraps exactly as the textarea's line does.
 
+**Where two spans overlap, the first keeps the letters they share.** Give them in
+order of `start`. Each letter is drawn once whatever the marks say, because a
+letter drawn twice moves every word after it off the one the caret is on.
+
 **A blank line keeps its height.** An empty block collapses, and every mark
 below it lands one line early. The trailing space on the last line is the
 same rule for a text that ends in a newline.
@@ -64,8 +68,8 @@ The marked-up text, line by line. The layer both the readable and the typeable f
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
 | `text` (required) | `string` |  | The whole text. Lines are split on `\n`, and every mark's offsets count into this string. |
-| `marks` | `readonly Mark[]` | `[]` | Spans of characters to mark, as offsets into `text`. Give them in order of `start` and do not overlap them. |
-| `lineMarks` | `readonly LineMark[]` | `[]` | Whole lines to mark, by zero-based index. A line mark paints the full width of the line. |
+| `marks` | `readonly Mark[]` | `[]` | Spans of characters to mark, as offsets into `text`, in order of `start`. Where two overlap, the first keeps the letters they share. |
+| `lineMarks` | `readonly LineMark[]` |  | Whole lines to mark, by zero-based index. A line mark paints the full width of the line. |
 | `ghost` | `boolean` | `false` | Transparent text: the textarea above shows the letters. |
 
 ### `MarkedText`
@@ -75,7 +79,7 @@ Marked text to read.
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
 | `text` (required) | `string` |  | The whole text. Lines are split on `\n`, and every mark's offsets count into this string. |
-| `marks` | `readonly Mark[]` |  | Spans of characters to mark, as offsets into `text`. Give them in order of `start` and do not overlap them. |
+| `marks` | `readonly Mark[]` |  | Spans of characters to mark, as offsets into `text`, in order of `start`. Where two overlap, the first keeps the letters they share. |
 | `lineMarks` | `readonly LineMark[]` |  | Whole lines to mark, by zero-based index. A line mark paints the full width of the line. |
 | `ghost` | `boolean` |  | Transparent text: the textarea above shows the letters. |
 | `className` | `string` |  |  |
@@ -89,7 +93,7 @@ Marked text to type into.
 | `ref` | `Ref<HTMLTextAreaElement>` |  | The ref of the textarea itself, for focus and selection. |
 | `value` (required) | `string` |  | The text, controlled. The field has no state of its own. |
 | `onChange` (required) | `(value: string) => void` |  | The new value, not the event: the event is the textarea's business. |
-| `marks` | `readonly Mark[]` |  | Spans of characters to mark, as offsets into `value`. Give them in order of `start` and do not overlap them. |
+| `marks` | `readonly Mark[]` |  | Spans of characters to mark, as offsets into `value`, in order of `start`. Where two overlap, the first keeps the letters they share. |
 | `lineMarks` | `readonly LineMark[]` |  | Whole lines to mark, by zero-based index. |
 | `className` | `string` |  | The metrics both layers share: font, size, line height, padding. |
 

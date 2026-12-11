@@ -1,4 +1,4 @@
-# dowel 1.4.0
+# dowel 1.5.0
 
 The complete documentation of the lacodda line design system, generated from the same sources the site is built from.
 
@@ -27,7 +27,7 @@ the steps it has, what a component will and will not do for you.
 
 ## Status
 
-**v1.4.0.** The theme and its scales, an accent for each of the nineteen
+**v1.5.0.** The theme and its scales, an accent for each of the nineteen
 products of the line, [every colour of each resolved](/dowel/reference/palettes/)
 for a product that does not draw with a browser - as JSON and as a Rust
 module, from one generator - the line's
@@ -2530,6 +2530,22 @@ the single class on the icon, so `<Plus className="size-2.5" />` in an icon
 button drew at 14px and nothing said why. The same guard is on every primitive
 of the set that sizes its icons, and a gate holds it.
 
+## A button that is a switch
+
+A star, a pin, a filter that is on: say so with `aria-pressed`, and pick the
+variant for the state, so it is seen as well as announced.
+
+```tsx
+<Button variant={starred ? 'soft' : 'icon'} size="icon-md" aria-label="Star" aria-pressed={starred}>
+  <Star />
+</Button>
+```
+
+A Windows contrast theme drops the fill that tells the two apart, and there a
+pressed button takes the system's own selection colours. For a row of choices
+where one is always on, reach for
+[SegmentedControl](/dowel/components/segmented-control/).
+
 ## States
 
 Disabled keeps the button's own colour and fades, so it reads the same
@@ -4242,10 +4258,11 @@ line. Each has `id`, `label`, `group`, `icon`, `keys` (as it answers now,
 after a rebinding and without any lost to a conflict) and `run` (present when
 it can be run from a list: it has a `run`, is enabled and is offered).
 
-### `useCommandKeys(id): string[]`
+### `useCommandKeys(id?): string[]`
 
 The keys one command answers to now — for the hint beside a button that does
-the same, or its [`aria-keyshortcuts`](/dowel/components/shortcut/).
+the same, or its [`aria-keyshortcuts`](/dowel/components/shortcut/). None for
+`undefined`, so a control whose command is optional asks without a condition.
 
 ### `useCommandConflicts(): Conflict[]`
 
@@ -5454,12 +5471,17 @@ forgotten, because a drawer covers only one edge and the rest of the page looks
 usable. It is not — Base UI marks it inert, so Tab cannot walk off into a page
 the user cannot see they are editing.
 
-**A scrolling body still scrolls by its thumb.** A drawer swiped shut takes a
-press anywhere inside it as the start of a swipe and captures the pointer, so a
-scrollbar's thumb in it could not be dragged with a mouse. The bars of a
-[ScrollArea](/dowel/components/scroll-area/) carry `data-base-ui-swipe-ignore`,
-so a drawer with one in it scrolls by its thumb. Anything of your own that drags
-inside a drawer - a slider, a strip that pans - needs the same attribute.
+**A finger swipes it, a mouse does not.** What is put in `DrawerPopup` is the
+drawer's content, and a mouse pressed on content selects a line, drags a
+scrollbar or moves a slider. Until 1.5 the same press was the start of a swipe:
+it took the pointer, and dragging along a sentence dragged the drawer shut. With
+a mouse a drawer closes by its button, by the page behind it, or by Escape.
+
+**Under a finger, what drags says so.** A swipe starts anywhere in the panel, so
+something of your own that pans inside a drawer - a strip, a canvas - needs
+`data-base-ui-swipe-ignore`. The bars of a
+[ScrollArea](/dowel/components/scroll-area/) carry it, and a native range input
+needs nothing.
 
 **`DrawerActions` sits at the bottom.** `mt-auto` and `shrink-0`, so the
 buttons stay at the foot of a tall panel whether there is little in it or more
@@ -7268,6 +7290,10 @@ one that is new since the other version. A span that crosses a line break is
 cut at the break, one `<mark>` per line; a line is a block, so a line mark
 paints the full width and wraps exactly as the textarea's line does.
 
+**Where two spans overlap, the first keeps the letters they share.** Give them in
+order of `start`. Each letter is drawn once whatever the marks say, because a
+letter drawn twice moves every word after it off the one the caret is on.
+
 **A blank line keeps its height.** An empty block collapses, and every mark
 below it lands one line early. The trailing space on the last line is the
 same rule for a text that ends in a newline.
@@ -7291,8 +7317,8 @@ The marked-up text, line by line. The layer both the readable and the typeable f
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
 | `text` (required) | `string` |  | The whole text. Lines are split on `\n`, and every mark's offsets count into this string. |
-| `marks` | `readonly Mark[]` | `[]` | Spans of characters to mark, as offsets into `text`. Give them in order of `start` and do not overlap them. |
-| `lineMarks` | `readonly LineMark[]` | `[]` | Whole lines to mark, by zero-based index. A line mark paints the full width of the line. |
+| `marks` | `readonly Mark[]` | `[]` | Spans of characters to mark, as offsets into `text`, in order of `start`. Where two overlap, the first keeps the letters they share. |
+| `lineMarks` | `readonly LineMark[]` |  | Whole lines to mark, by zero-based index. A line mark paints the full width of the line. |
 | `ghost` | `boolean` | `false` | Transparent text: the textarea above shows the letters. |
 
 ### `MarkedText`
@@ -7302,7 +7328,7 @@ Marked text to read.
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
 | `text` (required) | `string` |  | The whole text. Lines are split on `\n`, and every mark's offsets count into this string. |
-| `marks` | `readonly Mark[]` |  | Spans of characters to mark, as offsets into `text`. Give them in order of `start` and do not overlap them. |
+| `marks` | `readonly Mark[]` |  | Spans of characters to mark, as offsets into `text`, in order of `start`. Where two overlap, the first keeps the letters they share. |
 | `lineMarks` | `readonly LineMark[]` |  | Whole lines to mark, by zero-based index. A line mark paints the full width of the line. |
 | `ghost` | `boolean` |  | Transparent text: the textarea above shows the letters. |
 | `className` | `string` |  |  |
@@ -7316,7 +7342,7 @@ Marked text to type into.
 | `ref` | `Ref<HTMLTextAreaElement>` |  | The ref of the textarea itself, for focus and selection. |
 | `value` (required) | `string` |  | The text, controlled. The field has no state of its own. |
 | `onChange` (required) | `(value: string) => void` |  | The new value, not the event: the event is the textarea's business. |
-| `marks` | `readonly Mark[]` |  | Spans of characters to mark, as offsets into `value`. Give them in order of `start` and do not overlap them. |
+| `marks` | `readonly Mark[]` |  | Spans of characters to mark, as offsets into `value`, in order of `start`. Where two overlap, the first keeps the letters they share. |
 | `lineMarks` | `readonly LineMark[]` |  | Whole lines to mark, by zero-based index. |
 | `className` | `string` |  | The metrics both layers share: font, size, line height, padding. |
 
@@ -8885,10 +8911,17 @@ does not.
 **`orientation="horizontal"` for two or three short options.** A column is the
 default because it stays readable as labels grow.
 
+**A radio without words still needs a name.** In a table the option is the row,
+so the dot stands alone; `aria-label` says which row it picks:
+
+```tsx
+<Radio value={plan.id} aria-label={plan.name} />
+```
+
 Name the group. It is the question the options answer, and without it a reader
 hears three values and no subject:
 
- FENCE2
+ FENCE3
 
 ## Props
 
@@ -8913,8 +8946,9 @@ hears three values and no subject:
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
 | `value` (required) | `string` |  | What the group's `value` becomes when this radio is chosen. |
-| `children` | `ReactNode` |  | The words next to the dot. |
+| `children` | `ReactNode` |  | The words next to the dot. Omit only where the option is already on screen beside it - a row of a table - and give `aria-label` instead. |
 | `disabled` | `boolean` |  | Disables this radio alone; the label dims with it. |
+| `aria-label` | `string` |  | The accessible name, for a radio with no `children`. |
 | `className` | `string` |  |  |
 
 ---
@@ -11678,6 +11712,10 @@ guessed would be wrong in both directions. Refuse a value by not putting it in
 set and `"  docs  "` is the same tag as `"docs"`. Enter on a blank box does
 nothing rather than adding a tag nobody can see.
 
+**Disabled, it keeps its tags.** The box takes no typing, and the tags are drawn
+without their crosses, so there is nothing for the pointer or for Tab to remove
+one with.
+
 **`removeLabel` is yours, and required** — the same rule as [Chip](/dowel/components/chip/),
 for the same reason: a primitive with a string of its own ships in English to
 every reader who does not read English.
@@ -11693,8 +11731,8 @@ every reader who does not read English.
 | `aria-label` | `string` |  | Names the field. Required - a box of chips with no label names nothing. |
 | `aria-labelledby` | `string` |  | Or points at a label element, when there is a visible one. |
 | `removeLabel` (required) | `(tag: string) => string` |  | How a tag's remove button is named, for a screen reader. Takes the tag, so the product can say "Remove documentation" in its own language. |
-| `max` | `number` |  | Cap on how many tags may be added. |
-| `disabled` | `boolean` |  | Dims the field and stops it taking input or removing tags. |
+| `max` | `number` | `Infinity` | Cap on how many tags may be added. |
+| `disabled` | `boolean` | `false` | Dims the field and stops it taking input or removing tags: the tags are drawn without their crosses. |
 | `children` | `ReactNode` |  | Drawn after the input, inside the box - a counter, a hint. |
 | `className` | `string` |  |  |
 | `id` | `string` |  | Put on the text box, so a `Field` label can point at it. |
@@ -12106,7 +12144,7 @@ FENCE0
 
 See it live on the stand: https://lacodda.github.io/dowel/stand/#timeline
 
-A four-entry history ending in a failure, and a set of steps with the ones not taken yet drawn as empty rings.
+A four-entry history ending in a failure, a set of steps with the ones not taken yet drawn as empty rings, and a history with its rail on the far side.
 
 ## Notes
 
@@ -12157,6 +12195,10 @@ the title does not already say.
 **`pending` is a step not taken yet**: the ring of a dot with nothing in it,
 which is how every other tool draws it.
 
+**`side="end"` stands the rail after the text** and turns the text towards it,
+for a history down the far edge of a wider body. In a right-to-left page the
+default, `start`, is already the right-hand side.
+
 Takes the same vocabulary as [StatusDot](/dowel/components/status-dot/), and
 `time` takes a node so a product can pass its own
 [RelativeTime](/dowel/components/relative-time/) rather than a string it
@@ -12170,7 +12212,7 @@ The list itself.
 
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
-| `side` | `start \| end` |  | Draw the rail and the markers on the right of the text, for a right-to-left reading or a history beside a wider body of content. |
+| `side` | `start \| end` |  | Which side of the text the rail and the markers stand on. `end` puts them after it and turns the text towards them, for a history down the far edge of a wider body of content. A right-to-left page needs neither: `start` is already its right. |
 
 And every prop of `HTMLAttributes<HTMLOListElement>`, passed on.
 
@@ -15084,8 +15126,10 @@ contrast mode in place (`forced-colors: active`, which Chromium paints the
 way Windows does). There, every mark found as drawn - an element with a fill
 and nothing of its own inside - has to keep an edge or a colour; every
 checked, selected, pressed or current element has to be painted differently
-from a neighbour of its kind without it; and every stop of the keyboard has to
-be painted differently once it is reached. The walk found forty-six sections
+from a neighbour of its kind without it - one built of the same parts where
+there is one, since a neighbour holding something else is painted differently
+for that alone; and every stop of the keyboard has to be painted differently
+once it is reached. The walk found forty-six sections
 broken on its first run, and four focus rings that were never drawn in any
 theme: `outline-none` in Tailwind 4 sets the outline's style to none, and a
 `focus-visible:outline-2` beside it only sets a width.
@@ -16910,7 +16954,7 @@ compile every Rust module with `rustc` and compare what it holds with the JSON.
 `rust/<product>.rs` is the palette and the scales as Rust: a `Palette` struct
 with a field per colour, the four modes as constants (`DARK`, `LIGHT`,
 `DARK_CONTRAST_MORE`, `LIGHT_CONTRAST_MORE`), and modules for `radius`, `text`,
-`font_weight`, `icon`, `duration`, `easing` and `layer`. It names no colour
+`font_family`, `font_weight`, `icon`, `duration`, `easing` and `layer`. It names no colour
 type, because the products of the line need not share a toolkit; include it
 where you say what a colour is:
 
@@ -16929,6 +16973,15 @@ let corner = dowel::radius::MD;
 
 `Color` has to be `Copy`, `Debug` and `PartialEq`; `[u8; 4]` will do. The
 colours are unmultiplied RGBA, as the JSON writes them.
+
+A step is a constant by its own name: `md` is `MD`, and `2xl` is `XXL`. Until 1.5
+the counted steps came out one `X` too long, so `radius::XXXL` was the step
+`2xl`; those names still compile until 2.0, with a warning that says the right one.
+
+`font_family::SANS` and `font_family::MONO` are the faces in the order the
+stylesheet tries them. A toolkit that loads files takes the first one the system
+has; the last names (`system-ui`, `sans-serif`, `monospace`) are for a browser to
+resolve, and mean "whatever is left" to anything else.
 
 1. Copy `rust/<product>.rs` from the `dowel-ui` release you are adopting. Its
    `VERSION` constant names the release.

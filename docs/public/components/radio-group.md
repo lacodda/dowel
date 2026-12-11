@@ -36,10 +36,17 @@ does not.
 **`orientation="horizontal"` for two or three short options.** A column is the
 default because it stays readable as labels grow.
 
+**A radio without words still needs a name.** In a table the option is the row,
+so the dot stands alone; `aria-label` says which row it picks:
+
+```tsx
+<Radio value={plan.id} aria-label={plan.name} />
+```
+
 Name the group. It is the question the options answer, and without it a reader
 hears three values and no subject:
 
- FENCE2
+ FENCE3
 
 ## Props
 
@@ -64,6 +71,7 @@ hears three values and no subject:
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
 | `value` (required) | `string` |  | What the group's `value` becomes when this radio is chosen. |
-| `children` | `ReactNode` |  | The words next to the dot. |
+| `children` | `ReactNode` |  | The words next to the dot. Omit only where the option is already on screen beside it - a row of a table - and give `aria-label` instead. |
 | `disabled` | `boolean` |  | Disables this radio alone; the label dims with it. |
+| `aria-label` | `string` |  | The accessible name, for a radio with no `children`. |
 | `className` | `string` |  |  |

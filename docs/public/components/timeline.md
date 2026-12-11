@@ -6,7 +6,7 @@ FENCE0
 
 See it live on the stand: https://lacodda.github.io/dowel/stand/#timeline
 
-A four-entry history ending in a failure, and a set of steps with the ones not taken yet drawn as empty rings.
+A four-entry history ending in a failure, a set of steps with the ones not taken yet drawn as empty rings, and a history with its rail on the far side.
 
 ## Notes
 
@@ -57,6 +57,10 @@ the title does not already say.
 **`pending` is a step not taken yet**: the ring of a dot with nothing in it,
 which is how every other tool draws it.
 
+**`side="end"` stands the rail after the text** and turns the text towards it,
+for a history down the far edge of a wider body. In a right-to-left page the
+default, `start`, is already the right-hand side.
+
 Takes the same vocabulary as [StatusDot](/dowel/components/status-dot/), and
 `time` takes a node so a product can pass its own
 [RelativeTime](/dowel/components/relative-time/) rather than a string it
@@ -70,7 +74,7 @@ The list itself.
 
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
-| `side` | `start \| end` |  | Draw the rail and the markers on the right of the text, for a right-to-left reading or a history beside a wider body of content. |
+| `side` | `start \| end` |  | Which side of the text the rail and the markers stand on. `end` puts them after it and turns the text towards them, for a history down the far edge of a wider body of content. A right-to-left page needs neither: `start` is already its right. |
 
 And every prop of `HTMLAttributes<HTMLOListElement>`, passed on.
 

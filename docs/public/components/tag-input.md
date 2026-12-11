@@ -46,6 +46,10 @@ guessed would be wrong in both directions. Refuse a value by not putting it in
 set and `"  docs  "` is the same tag as `"docs"`. Enter on a blank box does
 nothing rather than adding a tag nobody can see.
 
+**Disabled, it keeps its tags.** The box takes no typing, and the tags are drawn
+without their crosses, so there is nothing for the pointer or for Tab to remove
+one with.
+
 **`removeLabel` is yours, and required** — the same rule as [Chip](/dowel/components/chip/),
 for the same reason: a primitive with a string of its own ships in English to
 every reader who does not read English.
@@ -61,8 +65,8 @@ every reader who does not read English.
 | `aria-label` | `string` |  | Names the field. Required - a box of chips with no label names nothing. |
 | `aria-labelledby` | `string` |  | Or points at a label element, when there is a visible one. |
 | `removeLabel` (required) | `(tag: string) => string` |  | How a tag's remove button is named, for a screen reader. Takes the tag, so the product can say "Remove documentation" in its own language. |
-| `max` | `number` |  | Cap on how many tags may be added. |
-| `disabled` | `boolean` |  | Dims the field and stops it taking input or removing tags. |
+| `max` | `number` | `Infinity` | Cap on how many tags may be added. |
+| `disabled` | `boolean` | `false` | Dims the field and stops it taking input or removing tags: the tags are drawn without their crosses. |
 | `children` | `ReactNode` |  | Drawn after the input, inside the box - a counter, a hint. |
 | `className` | `string` |  |  |
 | `id` | `string` |  | Put on the text box, so a `Field` label can point at it. |
