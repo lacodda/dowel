@@ -4055,12 +4055,11 @@
             "name": "marks",
             "type": "readonly Mark[]",
             "default": "[]",
-            "description": "Spans of characters to mark, as offsets into `text`. Give them in order of `start` and do not overlap them."
+            "description": "Spans of characters to mark, as offsets into `text`, in order of `start`. Where two overlap, the first keeps the letters they share."
           },
           {
             "name": "lineMarks",
             "type": "readonly LineMark[]",
-            "default": "[]",
             "description": "Whole lines to mark, by zero-based index. A line mark paints the full width of the line."
           },
           {
@@ -4085,7 +4084,7 @@
           {
             "name": "marks",
             "type": "readonly Mark[]",
-            "description": "Spans of characters to mark, as offsets into `text`. Give them in order of `start` and do not overlap them."
+            "description": "Spans of characters to mark, as offsets into `text`, in order of `start`. Where two overlap, the first keeps the letters they share."
           },
           {
             "name": "lineMarks",
@@ -4128,7 +4127,7 @@
           {
             "name": "marks",
             "type": "readonly Mark[]",
-            "description": "Spans of characters to mark, as offsets into `value`. Give them in order of `start` and do not overlap them."
+            "description": "Spans of characters to mark, as offsets into `value`, in order of `start`. Where two overlap, the first keeps the letters they share."
           },
           {
             "name": "lineMarks",
@@ -5457,12 +5456,17 @@
           {
             "name": "children",
             "type": "ReactNode",
-            "description": "The words next to the dot."
+            "description": "The words next to the dot. Omit only where the option is already on screen beside it - a row of a table - and give `aria-label` instead."
           },
           {
             "name": "disabled",
             "type": "boolean",
             "description": "Disables this radio alone; the label dims with it."
+          },
+          {
+            "name": "aria-label",
+            "type": "string",
+            "description": "The accessible name, for a radio with no `children`."
           },
           {
             "name": "className",
@@ -7353,12 +7357,14 @@
           {
             "name": "max",
             "type": "number",
+            "default": "Infinity",
             "description": "Cap on how many tags may be added."
           },
           {
             "name": "disabled",
             "type": "boolean",
-            "description": "Dims the field and stops it taking input or removing tags."
+            "default": "false",
+            "description": "Dims the field and stops it taking input or removing tags: the tags are drawn without their crosses."
           },
           {
             "name": "children",
@@ -7726,7 +7732,7 @@
           {
             "name": "side",
             "type": "start | end",
-            "description": "Draw the rail and the markers on the right of the text, for a right-to-left reading or a history beside a wider body of content."
+            "description": "Which side of the text the rail and the markers stand on. `end` puts them after it and turns the text towards them, for a history down the far edge of a wider body of content. A right-to-left page needs neither: `start` is already its right."
           }
         ],
         "inherits": [
