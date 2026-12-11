@@ -58,6 +58,20 @@ describe('AboutPlate', () => {
     )
   })
 
+  it('says the promise under the version', () => {
+    render(plate())
+    expect(screen.getByText('A fast image viewer with honest colour.').tagName).toBe('P')
+  })
+
+  it('leaves no gap for what it was not given', () => {
+    // The plate is a column with a gap in it, so an empty paragraph is not
+    // nothing: it is a second gap under the version.
+    const { container } = render(plate({ tagline: undefined }))
+    const parts = [...container.firstElementChild!.children]
+    expect(parts).toHaveLength(3)
+    expect(parts.filter((part) => part.tagName !== 'svg' && part.textContent === '')).toEqual([])
+  })
+
   it('keeps what the product adds', () => {
     render(plate({ children: <span>MIT licence</span> }))
     expect(screen.getByText('MIT licence')).toBeDefined()

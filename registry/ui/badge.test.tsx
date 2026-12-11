@@ -10,6 +10,11 @@ describe('Badge', () => {
     expect(screen.getByText('3 new')).toBeDefined()
   })
 
+  it('wears the variant it was given', () => {
+    render(<Badge variant="good">Paid</Badge>)
+    expect(screen.getByText('Paid').className).toBe(badgeVariants({ variant: 'good' }))
+  })
+
   it('draws every variant, and draws each one differently', () => {
     const base = badgeVariants({ variant: 'nonexistent' as never })
     const variants = ['outline', 'soft', 'accent', 'good', 'warn', 'bad', 'info'] as const

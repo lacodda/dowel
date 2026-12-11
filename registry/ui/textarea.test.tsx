@@ -17,12 +17,15 @@ import { Textarea } from './textarea'
  * reset becomes unnecessary and deleting it goes unnoticed. It did: this stub
  * was a constant, and the mutation survived.
  */
-function pretendContentHeight(px: number) {
+function pretendContentHeight(px: number, byClass = 0) {
   Object.defineProperty(HTMLTextAreaElement.prototype, 'scrollHeight', {
     configurable: true,
     get(this: HTMLTextAreaElement) {
-      const own = Number.parseFloat(this.style.height)
-      return Number.isNaN(own) ? px : Math.max(px, own)
+      // `auto` written on the element overrides a height its class gives it;
+      // nothing written leaves the class in charge.
+      const { height } = this.style
+      const own = height === '' ? byClass : height === 'auto' ? 0 : Number.parseFloat(height)
+      return Math.max(px, own)
     },
   })
 }
@@ -71,6 +74,46 @@ describe('Textarea', () => {
     pretendContentHeight(40)
     render(<Textarea autoResize maxRows={10} placeholder="x" />)
     expect(screen.getByPlaceholderText('x').style.overflowY).toBe('hidden')
+  })
+
+  it('does not scroll at exactly its ceiling, where everything is in view', () => {
+    pretendContentHeight(74)
+    render(<Textarea autoResize maxRows={3} placeholder="x" />)
+    const field = screen.getByPlaceholderText('x')
+    expect(field.style.height).toBe('74px')
+    expect(field.style.overflowY).toBe('hidden')
+  })
+
+  it('measures the content, not the height a class gives it', () => {
+    pretendContentHeight(40, 300)
+    render(<Textarea autoResize className="h-75" placeholder="x" />)
+    expect(screen.getByPlaceholderText('x').style.height).toBe('40px')
+  })
+
+  it('grows as it is typed in, with nobody holding its value', async () => {
+    // Uncontrolled, no prop changes with the text: the keystroke itself is
+    // the only thing there is to resize on.
+    pretendContentHeight(40)
+    render(<Textarea autoResize placeholder="x" />)
+    pretendContentHeight(60)
+    await userEvent.type(screen.getByPlaceholderText('x'), 'a')
+    expect(screen.getByPlaceholderText('x').style.height).toBe('60px')
+  })
+
+  it('hands the element to either kind of ref, and lets it go', () => {
+    const object: { current: HTMLTextAreaElement | null } = { current: null }
+    const called = vi.fn<(element: HTMLTextAreaElement | null) => void>()
+    const { unmount } = render(
+      <>
+        <Textarea ref={object} placeholder="object" />
+        <Textarea ref={called} placeholder="function" />
+      </>,
+    )
+    expect(object.current).toBe(screen.getByPlaceholderText('object'))
+    expect(called).toHaveBeenLastCalledWith(screen.getByPlaceholderText('function'))
+    unmount()
+    expect(object.current).toBeNull()
+    expect(called).toHaveBeenLastCalledWith(null)
   })
 
   it('shrinks again when the content shrinks', async () => {

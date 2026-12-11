@@ -176,6 +176,43 @@ describe('Select', () => {
     await waitFor(() => expect(chosen.getAttribute('aria-selected')).toBe('true'))
   })
 
+  it('ticks the chosen option and no other, unless told to draw no tick', async () => {
+    // A list that does not show what is chosen makes the reader remember it.
+    const list = async (indicator?: boolean) => {
+      const { unmount } = render(
+        <Select defaultValue="pear" defaultOpen>
+          <SelectTrigger aria-label="Fruit">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectPopup>
+            <SelectItem value="apple" indicator={indicator}>
+              Apple
+            </SelectItem>
+            <SelectItem value="pear" indicator={indicator}>
+              Pear
+            </SelectItem>
+          </SelectPopup>
+        </Select>,
+      )
+      const options = await screen.findAllByRole('option')
+      const ticked = options.filter((option) => option.querySelector('svg')).map((option) => option.textContent)
+      unmount()
+      return ticked
+    }
+    expect(await list()).toEqual(['Pear'])
+    expect(await list(false)).toEqual([])
+  })
+
+  it('opens under its trigger, never over it', async () => {
+    // Base UI's own default lays the chosen option on top of the trigger, as
+    // macOS does; `none` is the side it reports for that.
+    const user = userEvent.setup()
+    render(<Example />)
+    await user.click(screen.getByRole('combobox'))
+    const list = await screen.findByRole('listbox')
+    await waitFor(() => expect(list.closest('[data-side]')?.getAttribute('data-side')).toBe('bottom'))
+  })
+
   it('takes more than one when it is `multiple`', async () => {
     // `multiple` changes what the value *is* - an array rather than a single
     // value - which is why it lives on the root beside the value and not on
