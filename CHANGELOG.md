@@ -2,6 +2,61 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.5.0] - 2026-12-11
+
+### Bug Fixes
+- Dim a bare disabled checkbox, switch and radio
+- Stand Timeline's rail after the text with side="end"
+- Keep the tags of a disabled TagInput from the keyboard
+- Draw the letters two marks of MarkedText share once
+- Read nothing from a keydown with no key
+- Let a mouse select a drawer's text instead of swiping it shut
+- Show a chosen row and a drop zone in forced colours
+
+### Build
+- Regenerate the registry, v1.5 snapshot, props, llms and history
+
+### CI
+- Wait up to ten minutes for npm to serve a release
+
+### Features
+- Show today, a drop day and a pressed button in forced colours
+- Font families in Rust, and XXL for the step 2xl
+
+### Refactoring
+- Drop the guards nothing can reach, and test the rest
+
+### Testing
+- Hold select, textarea, badge and about-plate to their words
+- Hold the select under its trigger, and Shift with Space
+- Record the bare disabled controls, the switch and the far rail
+- Raise the mutation floors, sixteen files of them to the top
+
+### Measured
+
+The mutants that survived the weekly run were read one by one, and seven of
+them were standing on a defect rather than on a missing test. Nothing breaks:
+each is a fix a copied file takes as it is.
+
+| Item | What changed | Found by |
+| --- | --- | --- |
+| `Checkbox`, `Switch`, `Radio` | Without words, a disabled one looked enabled: the look hung on `:disabled`, and the control is a `<span>` | the mutation run |
+| `Radio` | Takes `aria-label`, for a radio with no words of its own | a test written for the line above |
+| `Timeline` | `side="end"` moves the rail; it only aligned the list | the mutation run |
+| `TagInput` | Disabled, its tags have no crosses; Tab used to reach them and Enter removed the tag | the mutation run |
+| `MarkedText` | Letters under two overlapping marks are drawn once, so the words after them stay under the caret | the mutation run |
+| `strokeOf`, `keysOf` | A `keydown` with no key, which a browser sends when it fills a form in, no longer throws | the mutation run |
+| `DrawerPopup` | A mouse selects text in it. Only a finger swipes it shut, so a `data-base-ui-swipe-ignore` put on for the mouse can go | kilna |
+| `BigCalendar`, `BigCalendarItem`, `Button` | Today, the day something is dropped on, a booking and a pressed button are seen in a Windows contrast theme | kilna |
+| `TreeView`, `FileDrop`, two blocks | The chosen row, the zone under a file, the current step and the marked paragraph, the same | the walk, taught by kilna's case |
+| `rust/<product>.rs` | `font_family::SANS` and `MONO`; `XXL` and `XXS` for the steps `2xl` and `2xs`, with `XXXL` and `XXXS` deprecated until 2.0 | nitid |
+
+Mutation floors, raised to CI's run on the new code: about-plate 42.8,
+radio-group 45.4, copy-button 47.6, badge 50, marked-text 54.7, rating-scale
+57.8, timeline 58.3, select 64.2, slider 69.2, field 69.3, tag-input 71.8,
+search-field 75.3, shortcut 79.6, textarea 82, layer 84.2 and checkbox 90.9,
+each to 100.
+
 ## [1.4.0] - 2026-12-08
 
 ### Build
