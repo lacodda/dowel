@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { inkOf } from '../../tests/compile'
 import { TagInput } from './tag-input'
 
 /** The field is controlled, and half of what it does is only visible across a
@@ -59,6 +60,55 @@ describe('TagInput', () => {
     expect(screen.getByText('one')).toBeDefined()
   })
 
+  it('takes one tag off the end at a time, and then nothing', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    const field = (value: string[]) => (
+      <TagInput value={value} onValueChange={onValueChange} aria-label="Tags" removeLabel={(tag) => `Remove ${tag}`} />
+    )
+    const { rerender } = render(field(['one', 'two', 'three']))
+    await user.click(screen.getByLabelText('Tags'))
+    await user.keyboard('{Backspace}')
+    expect(onValueChange.mock.calls).toEqual([[['one', 'two']]])
+
+    // Nothing left to remove is no change, and a form that listens for one
+    // would call itself edited.
+    rerender(field([]))
+    await user.keyboard('{Backspace}')
+    expect(onValueChange).toHaveBeenCalledTimes(1)
+  })
+
+  it('removes the tag whose cross was pressed', async () => {
+    const user = userEvent.setup()
+    render(<Harness initial={['one', 'two', 'three']} />)
+    await user.click(screen.getByRole('button', { name: 'Remove two' }))
+    expect(screen.getAllByRole('button').map((button) => button.getAttribute('aria-label'))).toEqual([
+      'Remove one',
+      'Remove three',
+    ])
+  })
+
+  it('keeps its tags while disabled, from the keyboard as well', async () => {
+    // The crosses were kept from the pointer alone: Tab reached them, and
+    // Enter took a tag out of a field that said it could not be changed.
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    const { container, rerender } = render(
+      <TagInput value={['one', 'two']} onValueChange={onValueChange} aria-label="Tags" removeLabel={(tag) => tag} disabled />,
+    )
+    expect(screen.getByText('one')).toBeDefined()
+    expect(screen.queryByRole('button')).toBeNull()
+    await user.tab()
+    expect(document.activeElement).toBe(document.body)
+    await user.keyboard('{Enter}{Backspace}')
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(await inkOf(container.firstElementChild!)).toBe(0.5)
+
+    rerender(<TagInput value={['one', 'two']} onValueChange={onValueChange} aria-label="Tags" removeLabel={(tag) => tag} />)
+    expect(await inkOf(container.firstElementChild!)).toBe(1)
+    expect(screen.getAllByRole('button')).toHaveLength(2)
+  })
+
   it('leaves the tags alone when Backspace is deleting typed text', async () => {
     const user = userEvent.setup()
     render(<Harness initial={['one']} />)
@@ -110,6 +160,27 @@ describe('TagInput', () => {
     expect(screen.queryByText('two')).toBeNull()
   })
 
+  it('fills up to the cap, and has no cap of its own', async () => {
+    const user = userEvent.setup()
+    const { unmount } = render(<Harness initial={['one']} max={2} />)
+    await user.type(screen.getByLabelText('Tags'), 'two{Enter}three{Enter}')
+    expect(screen.getAllByRole('button')).toHaveLength(2)
+    expect(screen.queryByText('three')).toBeNull()
+    unmount()
+
+    render(<Harness initial={['one']} />)
+    await user.type(screen.getByLabelText('Tags'), 'two{Enter}three{Enter}')
+    expect(screen.getAllByRole('button')).toHaveLength(3)
+  })
+
+  it('invites another tag while there is room for one', () => {
+    const { unmount } = render(<Harness initial={['one']} max={2} />)
+    expect(screen.getByPlaceholderText('Add a tag')).toBeDefined()
+    unmount()
+    render(<Harness initial={['one']} max={1} />)
+    expect(screen.queryByPlaceholderText('Add a tag')).toBeNull()
+  })
+
   it('lets Enter reach the form when there is nothing to commit', async () => {
     const user = userEvent.setup()
     const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault())
@@ -125,6 +196,22 @@ describe('TagInput', () => {
     // Swallowing Enter unconditionally would break submitting by keyboard,
     // which is how a form is finished without a mouse.
     expect(onSubmit).toHaveBeenCalled()
+  })
+
+  it('takes spaces alone for nothing to commit, and a word for a tag rather than a submit', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault())
+    render(
+      <form onSubmit={onSubmit}>
+        <Harness />
+      </form>,
+    )
+    await user.type(screen.getByLabelText('Tags'), 'docs{Enter}')
+    expect(screen.getByText('docs')).toBeDefined()
+    expect(onSubmit, 'the Enter that made a tag also sent the form').not.toHaveBeenCalled()
+
+    await user.type(screen.getByLabelText('Tags'), '  {Enter}')
+    expect(onSubmit).toHaveBeenCalledTimes(1)
   })
 
   it('names each remove button with the word the product gave', async () => {
@@ -149,6 +236,12 @@ describe('TagInput', () => {
       view.unmount()
       return found
     }
+
+    // The box around them moves too, or the field keeps its floor.
+    const { container } = render(
+      <TagInput size="lg" value={[]} onValueChange={() => {}} aria-label="Tags" removeLabel={(t) => t} />,
+    )
+    expect(container.firstElementChild!.classList.contains('min-h-10')).toBe(true)
 
     const small = heightOf('sm')
     const medium = heightOf('md')
