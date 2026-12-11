@@ -45,22 +45,22 @@ export function constant(step) {
   return named
 }
 
-/** What `constant` called a counted step until 1.5, when it counted the `X` of
- * `xl` twice: `2xl` was `XXXL`. */
-const miscounted = (step) => (/^\dx/.test(step) ? `X${constant(step)}` : undefined)
+/** What the two counted steps were called until 1.5, when the `X` of `xl` was
+ * counted twice. Only these two: a step added since never had a wrong name. */
+const MISCOUNTED = { '2xl': 'XXXL', '2xs': 'XXXS' }
 
 /** The steps of a scale as constants of one type, for a module's body.
  *
- * A counted step keeps its miscounted name beside the right one until 2.0,
+ * A step that was miscounted keeps that name beside the right one until 2.0,
  * deprecated, so a product that wrote `radius::XXXL` is told by its compiler
- * rather than broken by it. A step that comes to own that name - a `3xl` - takes
+ * rather than broken by it. A step that comes to own the name - a `3xl` - takes
  * it, which is the one case the old name cannot outlive. */
 export function scale(steps, type, write, version) {
   const names = new Set(steps.map(([step]) => constant(step)))
   const keepsOldNames = Number(version.split('.')[0]) < 2
   return steps.flatMap(([step, { $value }]) => {
     const name = constant(step)
-    const old = keepsOldNames ? miscounted(step) : undefined
+    const old = keepsOldNames ? MISCOUNTED[step] : undefined
     return [
       `pub const ${name}: ${type} = ${write($value, step)};`,
       ...(old !== undefined && !names.has(old)

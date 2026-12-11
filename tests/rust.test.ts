@@ -157,7 +157,8 @@ describe('a step of a scale as a constant', () => {
   })
 
   it('gives the name to the step that comes to own it', () => {
-    expect(scale([step('2xl', 20), step('3xl', 28)], 'f32', px, '1.9.0').filter((line) => /\bXXXL\b/.test(line))).toEqual([
+    expect(scale([step('2xl', 20), step('3xl', 28)], 'f32', px, '1.9.0')).toEqual([
+      'pub const XXL: f32 = 20.0;',
       'pub const XXXL: f32 = 28.0;',
     ])
   })
