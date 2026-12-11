@@ -62,6 +62,10 @@ export interface ClassList {
    * class until it is run. */
   classes: string[]
   sure: boolean
+  /** For a string `cn()` takes only when something holds - `open && 'x'`,
+   * `a ? 'x' : 'y'` - the words the same call always adds. Left out for a
+   * string that is always there. */
+  beside?: string[]
 }
 
 /** Functions whose every argument is a list of classes. */
@@ -79,7 +83,7 @@ export function classLists(source: Pick<Source, 'file' | 'text'>): ClassList[] {
       const place = loose ? 'none' : placeOf(node)
       if (place !== 'none' && words.length > 0) {
         const { line } = tree.getLineAndCharacterOfPosition(node.getStart(tree))
-        lists.push({ line: line + 1, classes: words, sure: place === 'sure' })
+        lists.push({ line: line + 1, classes: words, sure: place === 'sure', beside: besideOf(node) })
       }
       return
     }
@@ -166,6 +170,21 @@ function placeOf(node: ts.Node): 'sure' | 'loose' | 'none' {
     }
     return 'none'
   }
+}
+
+/* What a conditional string of a `cn()` call always has beside it;
+ * `undefined` for one that is not conditional, or not in such a call. */
+function besideOf(node: ts.Node): string[] | undefined {
+  let conditional = false
+  let at = node.parent
+  for (;;) {
+    if (ts.isConditionalExpression(at)) conditional = true
+    else if (ts.isBinaryExpression(at)) conditional ||= at.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken
+    else if (!ts.isParenthesizedExpression(at)) break
+    at = at.parent
+  }
+  if (!conditional || !ts.isCallExpression(at) || !JOINERS.has(at.expression.getText())) return undefined
+  return at.arguments.flatMap((argument) => wordsOf(argument) ?? [])
 }
 
 /* Inside `cva(base, config)`, where the config holds classes: an option of a

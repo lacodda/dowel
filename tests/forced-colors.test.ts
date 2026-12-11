@@ -15,8 +15,10 @@ import { classLists, registrySources, utilityOf } from './classes'
  * `aria-selected:bg-accent-soft` - the same file has to say what that state
  * is under forced colours, through the same variant.
  *
- * A state set by a condition (`current ? 'bg-accent-soft' : ''`) is not a
- * variant and is the walk's to catch.
+ * A state set by a condition (`current && 'bg-accent-soft'`) is read too, where
+ * the fill is the accent - which is what the line fills a chosen, current or
+ * dropped-on thing with. A neutral fill under a condition is as often a
+ * striped row, and those are the walk's.
  */
 
 /** The states a fill can be the only sign of. */
@@ -68,6 +70,33 @@ describe('states under forced colours', () => {
       return found.filter((use) => !kept.has(use.state)).map((use) => use.at)
     })
     expect(bare, 'add the matching `forced-*` utility under the same variant').toEqual([])
+  })
+})
+
+describe('a thing filled with the accent on a condition', () => {
+  const filled = registrySources().flatMap((source) =>
+    classLists(source)
+      .filter((list) => list.beside !== undefined && list.classes.some((name) => /^bg-accent(-soft)?$/.test(name)))
+      .map((list) => ({ at: `${source.file}:${list.line}`, own: list.classes, beside: list.beside! })),
+  )
+
+  it('is found where the set has one', () => {
+    expect(filled.some(({ at }) => at.startsWith('ui/big-calendar.tsx'))).toBe(true)
+    expect(filled.length).toBeGreaterThan(5)
+  })
+
+  it('says what it is under forced colours, in the same words or beside them', () => {
+    // BigCalendar's today and the tree's selected row were both filled this
+    // way and both vanished in a contrast theme: the gate above reads
+    // variants, and the walk compared them with a neighbour that differed
+    // for another reason. A line the same condition draws - a marked line's
+    // rule - is kept by the system in its own ink, and says it too.
+    const forced = /^forced-(selected|edge|fill|datum)$/
+    const line = /^border(-[trblxyse])?(-\d+)?$/
+    const bare = filled.filter(
+      ({ own, beside }) => ![...own, ...beside].some((name) => forced.test(name)) && !own.some((name) => line.test(name)),
+    )
+    expect(bare.map(({ at }) => at)).toEqual([])
   })
 })
 

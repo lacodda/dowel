@@ -64,10 +64,11 @@ broken on its first run, and four focus rings that were never drawn in any
 theme: `outline-none` in Tailwind 4 sets the outline's style to none, and a
 `focus-visible:outline-2` beside it only sets a width.
 
-A class gate reads the source for the same two things: a state filled through
+A class gate reads the source for the same things: a state filled through
 a variant (`data-[checked]:bg-raise`) needs a `forced-*` utility under the same
-variant in the same file, and `outline-none` cannot share a class list with a
-focus ring.
+variant in the same file, a fill of the accent put on by a condition
+(`current && 'bg-accent-soft'`) needs one beside it or a line of its own, and
+`outline-none` cannot share a class list with a focus ring.
 
 ## Every class compiles
 

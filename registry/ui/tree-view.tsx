@@ -239,8 +239,10 @@ export function TreeView({
         className={cn(
           'flex cursor-pointer items-center gap-1 rounded-sm pr-2 transition-colors',
           !windowed && 'py-1',
-          node.id === selected ? 'bg-accent-soft text-text' : 'hover:bg-soft',
-          node.id === active && node.id !== selected && 'bg-softer',
+          node.id === selected ? 'bg-accent-soft text-text forced-selected' : 'hover:bg-soft',
+          // A line rather than the selection where the theme takes the fill:
+          // the arrows have been here, and nothing is chosen by that.
+          node.id === active && node.id !== selected && 'bg-softer forced-edge',
         )}
         // Indent by depth. A padding rather than a nested box, because the
         // rows are one flat list - which is what lets the keyboard treat
