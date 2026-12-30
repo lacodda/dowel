@@ -18,6 +18,7 @@ import {
   DrawerTitle,
   drawerPopupVariants,
 } from './drawer'
+import { layerFloor } from './layer'
 
 /*
  * Drawer.
@@ -335,6 +336,14 @@ describe('Drawer', () => {
     it('opens on itself, not on a ring round its close button', async () => {
       render(sheet())
       await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('dialog')))
+    })
+
+    it('raises what is opened inside it above its own layer, not above a dialog', () => {
+      render(sheet())
+      const floors = [...document.querySelectorAll<HTMLElement>('[style*="--z-layer-next"]')]
+        .map((node) => node.style.getPropertyValue('--z-layer-next'))
+        .filter(Boolean)
+      expect(floors).toEqual([layerFloor('floating')])
     })
 
     it('takes a scrim when it is asked for one', () => {

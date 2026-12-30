@@ -47,7 +47,7 @@ describe('every primitive that portals', () => {
     const { source } = portalling.find((entry) => entry.file === file)!
     const takesHost =
       source.includes('const host = usePopupContainer()') && /<Base\.Portal[^>]*container=\{container \?\? host\}/.test(source)
-    const opensLayer = /<Base\.Portal ref=\{portal\}/.test(source) && /<LayerProvider above="[a-z]+" mount=\{portal\}>/.test(source)
+    const opensLayer = /<Base\.Portal ref=\{portal\}/.test(source) && /<LayerProvider above=(?:"[a-z]+"|\{[^}]+\}) mount=\{portal\}>/.test(source)
     expect(takesHost || opensLayer, `${file} portals without taking or opening a layer`).toBe(true)
   })
 
