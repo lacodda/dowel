@@ -132,6 +132,19 @@ describe('ScrollArea', () => {
     expect(viewport().className).toContain('--scroll-area-overflow-x-end')
   })
 
+  it('puts the mask on only while something overflows, and closes the glass with it', () => {
+    // What a mask does to a `glass` panel inside it is measured in a browser
+    // (tests/visual/measured.spec.ts); here, that neither stands at rest.
+    render(<Area fade />)
+    const past = '[&:is([data-has-overflow-y],[data-has-overflow-x])]:'
+    const classes = viewport().className.split(' ')
+    const mask = classes.filter((name) => name.includes('[mask-image:'))
+    expect(mask).toHaveLength(1)
+    expect(mask[0]).toMatch(/^not-print:/)
+    expect(mask[0]).toContain(past)
+    expect(classes).toContain(`${past}[--glass:var(--raise)]`)
+  })
+
   it('carries no colour outside the vocabulary', () => {
     const { container } = render(<Area fade />)
     expect(container.innerHTML).not.toMatch(/\bdark:/)

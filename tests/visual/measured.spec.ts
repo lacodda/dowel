@@ -211,6 +211,46 @@ test.describe('Table', () => {
   })
 })
 
+test.describe('ScrollArea', () => {
+  test('masks only what overflows, and closes the glass under its mask', async ({ page }) => {
+    // A mask starts a view of its own for everything inside it, and the blur of
+    // a glass panel there has nothing to work on: the content behind stood
+    // sharp under the panel's words. lyrid's column of panels over its map was
+    // where it was seen, faded for the day it would overflow and masked always.
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.goto('./scroll-area')
+    const viewport = page.getByRole('group', { name: 'Recent activity, faded' })
+    const state = () =>
+      viewport.evaluate((element) => {
+        const panel = element.querySelector('.glass') ?? element.querySelector('li')!.appendChild(document.createElement('div'))
+        panel.className = 'glass'
+        const raise = panel.appendChild(document.createElement('i'))
+        raise.style.backgroundColor = 'var(--raise)'
+        const found = {
+          mask: getComputedStyle(element).maskImage.includes('linear-gradient'),
+          closed: getComputedStyle(panel).backgroundColor === getComputedStyle(raise).backgroundColor,
+        }
+        raise.remove()
+        return found
+      })
+    await expect.poll(state).toEqual({ mask: true, closed: true })
+
+    // On paper everything is laid out, so the last lines are not faded away. A
+    // printer lays the page out without running its script, so the mark of an
+    // overflow is still there: put back here, where the script does run.
+    await page.emulateMedia({ media: 'print' })
+    const printed = await viewport.evaluate((element) => {
+      element.setAttribute('data-has-overflow-y', '')
+      return getComputedStyle(element).maskImage
+    })
+    expect(printed).toBe('none')
+    await page.emulateMedia({ media: 'screen' })
+
+    await viewport.evaluate((element) => element.querySelectorAll('li:not(:first-child)').forEach((row) => row.remove()))
+    await expect.poll(state).toEqual({ mask: false, closed: false })
+  })
+})
+
 test.describe('Baseline', () => {
   test('stands on the plot at its value, among the bars and not above them', async ({ page }) => {
     // kasl-server measured a median twenty-two pixels high at 390px (the frame's
