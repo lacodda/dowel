@@ -19,8 +19,9 @@ import { expect } from 'vitest'
  * elsewhere - contrast against the real tokens is computed in
  * `contrast.test.ts`, and the stand shows the components in both themes.
  *
- * `axe.run` on jsdom needs a node attached to a real document, which is what
- * testing-library's container already is.
+ * It is run over the whole body and not over testing-library's container: a
+ * dialog, a menu and a toast are portalled past it, and until v1.6 axe was
+ * given an empty element for every one of them and found nothing wrong in it.
  */
 
 /** Rules that cannot mean anything here, with the reason each is off.
@@ -65,7 +66,7 @@ export async function expectNoA11yViolations(
 ) {
   const rendered = render(ui)
   await ready?.()
-  const results = await axe.run(rendered.container, {
+  const results = await axe.run(rendered.baseElement, {
     ...options,
     rules: { ...NOT_APPLICABLE_IN_JSDOM, ...options?.rules },
   })

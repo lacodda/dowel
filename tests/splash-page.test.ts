@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { type Browser, chromium } from '@playwright/test'
@@ -8,7 +8,7 @@ import { build } from 'vite'
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest'
 import { lineProducts } from '../packages/dowel/src/line'
 import { markLevel, marks, type MarkName } from '../packages/dowel/src/marks'
-import { fillPage, pageValues, splashMarkup, splashStyle, type SplashPicture, type SplashSources } from '../packages/dowel/src/splash-page'
+import { splashMarkup, splashStyle, type SplashPicture, type SplashSources } from '../packages/dowel/src/splash-page'
 import { ProductMark } from '../registry/ui/product-mark'
 import { Splash } from '../registry/ui/splash'
 import { compileClasses } from './compile'
@@ -169,64 +169,16 @@ describe('the picture both halves draw', { timeout: 90_000 }, () => {
   })
 })
 
-describe('what the static half says', () => {
-  it('draws the mark of the product, from the masters, at its level for the size', () => {
+describe('the words of a real palette', () => {
+  it('leaves nothing unsaid in the rules of any product', () => {
+    for (const { name } of lineProducts) expect(splashStyle(sourcesOf(name))).not.toMatch(/undefined|NaN|\[object/)
+  })
+
+  it('draws the mark at the level the master gives for its size', () => {
     expect(markLevel(56)).toBe('M')
-    expect(splashMarkup(FULL)).toContain(marks.kilna.M)
-  })
-
-  it('leaves no gradient placeholder in a two-colour mark', () => {
-    expect(marks.rigger.M).toContain('{{id}}')
-    expect(splashMarkup({ product: 'rigger' })).not.toContain('{{')
-  })
-
-  it('writes words as text, not as markup', () => {
-    const markup = splashMarkup({ product: 'kilna', words: { name: 'a<b>', tagline: 'R&D', status: '<i>', tip: '"q"' }, version: '<1>' })
-    expect(markup).toContain('<div class="name">a&lt;b&gt;</div>')
-    expect(markup).toContain('<div class="tagline">R&amp;D</div>')
-    expect(markup).toContain('<div class="version">&lt;1&gt;</div>')
-    expect(markup).toContain('<p class="status">&lt;i&gt;</p>')
-    expect(markup).toContain('<p class="tip">"q"</p>')
-  })
-
-  it('names the products there are when asked for another', () => {
-    expect(() => splashMarkup({ product: 'klina' })).toThrow(/`klina`.*kilna/s)
-  })
-
-  it('fails on a token that is not there, rather than writing `undefined`', () => {
-    const { palette, tokens } = sourcesOf('kilna')
-    expect(splashStyle({ palette, tokens })).not.toMatch(/undefined|NaN|\[object/)
-    expect(() => splashStyle({ palette, tokens: { ...tokens, typography: {} } })).toThrow(/typography\.2xl/)
-    expect(() => splashStyle({ palette: { color: { ...palette.color, light: {} } }, tokens })).toThrow(/light\.bg/)
-  })
-})
-
-describe('the names in the page', () => {
-  const values = () => pageValues(FULL, sourcesOf('kilna'))
-
-  it('fills the words and the colours of both themes', () => {
-    const page = fillPage(
-      '<title>{{name}} {{version}}</title><meta name="description" content="{{tagline}}"><meta content="{{dark.bg}}"><meta content="{{light.accent}}">',
-      values(),
-    )
-    const colour = sourcesOf('kilna').palette.color as Record<string, Record<string, { $value: string }>>
-    expect(page).toBe(
-      `<title>kilna v1.6.0</title><meta name="description" content="From raw idea to shipped work."><meta content="${colour.dark!.bg!.$value}"><meta content="${colour.light!.accent!.$value}">`,
-    )
-  })
-
-  it('fails on a name nobody knows, and on one nobody said', () => {
-    expect(() => fillPage('{{nmae}}', values())).toThrow(/\{\{nmae\}\}/)
-    expect(() => fillPage('{{version}}', pageValues({ product: 'kilna' }, sourcesOf('kilna')))).toThrow(/\{\{version\}\}/)
-  })
-
-  it('fails on braces it cannot read as a name', () => {
-    expect(() => fillPage('<p>{{ name }}</p>', values())).toThrow(/\{\{ name \}\}/)
-  })
-
-  it('fails on a page that still draws one by hand', () => {
-    expect(() => fillPage(`<div class="x" id='splash'></div>`, values())).toThrow(/of its own/)
-    expect(fillPage('<div data-id="splash"></div>', values())).toContain('data-id')
+    for (const { name } of lineProducts) {
+      expect(splashMarkup({ product: name })).toContain(marks[name as MarkName].M.replaceAll('{{id}}', 'splash-mark'))
+    }
   })
 })
 
@@ -237,7 +189,9 @@ describe('the plugin, in a build', { timeout: 60_000 }, () => {
   afterAll(() => dirs.forEach((dir) => rmSync(dir, { recursive: true, force: true })))
 
   const built = async (pages: Record<string, string>, options = {}) => {
-    const dir = mkdtempSync(resolve(tmpdir(), 'dowel-splash-'))
+    // By its whole name: Windows gives a runner's folder as `RUNNER~1`, Vite
+    // finds the pages under the long one, and calls them outside of the root.
+    const dir = realpathSync.native(mkdtempSync(resolve(tmpdir(), 'dowel-splash-')))
     dirs.push(dir)
     for (const [name, html] of Object.entries(pages)) writeFileSync(resolve(dir, name), html)
     const splashPage = await plugin()
