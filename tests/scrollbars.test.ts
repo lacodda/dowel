@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { type Browser, type Page, chromium } from '@playwright/test'
 import ts from 'typescript'
@@ -235,20 +236,37 @@ describe('a scrolling element on the theme', () => {
 })
 
 describe('what a window with a strict policy would refuse', () => {
-  it('holds Base UI’s rule to what the installed Base UI writes', () => {
-    const source = readFileSync(resolve(root, 'node_modules/@base-ui/react/utils/styles.js'), 'utf8')
-    const className = source.match(/DISABLE_SCROLLBAR_CLASS_NAME = '([^']+)'/)?.[1]
-    const template = source.match(/children: `([^`]+)`/)?.[1]
-    expect(className, 'Base UI no longer names its class where this reads it').toBeTruthy()
-    expect(template, 'Base UI no longer writes its rule where this reads it').toBeTruthy()
+  /** CSS with nothing in it that a browser does not read. */
+  const bare = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, '').replaceAll(';}', '}')
 
-    const rules = template!.replaceAll('${DISABLE_SCROLLBAR_CLASS_NAME}', className!).split('}').filter(Boolean)
-    expect(rules.length).toBeGreaterThan(0)
-    const theme = readFileSync(resolve(root, 'packages/dowel/src/theme.css'), 'utf8').replace(/\s+/g, '')
-    for (const rule of rules) {
-      const [selector, declaration] = rule.split('{')
-      expect(theme, `the theme has no \`${rule}}\``).toContain(`${selector}{${declaration};}`)
+  /** The rules of a sheet, each whole: an at-rule with everything inside it. */
+  const rulesOf = (css: string): string[] => {
+    const rules: string[] = []
+    let depth = 0
+    let from = 0
+    for (let at = 0; at < css.length; at += 1) {
+      if (css[at] === '{') depth += 1
+      if (css[at] === '}' && (depth -= 1) === 0) {
+        rules.push(css.slice(from, at + 1))
+        from = at + 1
+      }
     }
+    return rules
+  }
+
+  it('holds Base UI’s rules to what the installed Base UI writes', () => {
+    // Asked of the module rather than read out of its text: the text named its
+    // class one way in one release and another way in the next, and a rule the
+    // reading missed is a rule nobody notices missing.
+    const styles = createRequire(import.meta.url)(resolve(root, 'node_modules/@base-ui/react/utils/styles.js')) as Record<
+      string,
+      { getElement?(): { props: { children: string } } }
+    >
+    const written = Object.values(styles).flatMap((style) => (style.getElement ? rulesOf(bare(style.getElement().props.children)) : []))
+    expect(written.length, 'Base UI no longer writes its rules where this reads them').toBeGreaterThan(0)
+
+    const theme = bare(readFileSync(resolve(root, 'packages/dowel/src/theme.css'), 'utf8'))
+    for (const rule of written) expect(theme, `the theme has no \`${rule}\``).toContain(rule)
   })
 
   it('runs Splash’s sweep on the keyframes the theme carries', () => {

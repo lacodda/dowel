@@ -1418,20 +1418,40 @@ body {
   }
 
   /*
-   * What Base UI's ScrollArea and Select hide the native bar with.
+   * The rules Base UI writes for itself, as a `<style>` at run time.
    *
-   * Base UI writes this rule itself, as a `<style>` at run time. A desktop
-   * window's Content-Security-Policy carries hashes, which switch
+   * A desktop window's Content-Security-Policy carries hashes, which switch
    * `'unsafe-inline'` off, so the browser refuses that element without a word:
    * it stays in the document with no sheet, and every ScrollArea draws the
-   * native bar beside its own. Here it arrives with the bundle. A test holds it
-   * to what the installed Base UI writes.
+   * native bar beside its own. Here they arrive with the bundle. A test holds
+   * them to what the installed Base UI writes, all of them.
+   *
+   * Three: the native bar ScrollArea and Select hide; the scrolled distances
+   * that ScrollArea keeps from restyling everything inside it, in WebKit; and
+   * the reveal button Edge adds to a password, beside the field's own.
    */
   .base-ui-disable-scrollbar {
     scrollbar-width: none;
   }
 
-  .base-ui-disable-scrollbar::-webkit-scrollbar {
+  @supports not (scrollbar-width: none) {
+    .base-ui-disable-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  @supports (-webkit-backdrop-filter: none) {
+    @layer {
+      .base-ui-scroll-area-content {
+        --scroll-area-overflow-x-start: initial;
+        --scroll-area-overflow-x-end: initial;
+        --scroll-area-overflow-y-start: initial;
+        --scroll-area-overflow-y-end: initial;
+      }
+    }
+  }
+
+  .base-ui-hide-native-reveal::-ms-reveal {
     display: none;
   }
 }

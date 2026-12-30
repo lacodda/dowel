@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import axe from 'axe-core'
 import { expectNoA11yViolations } from '../../tests/a11y'
+import { compileClasses } from '../../tests/compile'
 import { PasswordField } from './password-field'
 
 /*
@@ -121,6 +122,14 @@ describe('PasswordField', () => {
     const html = container.innerHTML
     expect(html).not.toMatch(/\bdark:/)
     expect(html).not.toMatch(/#[0-9a-f]{3,8}\b/i)
+  })
+
+  it('hides the eye Edge draws beside its own', async () => {
+    // jsdom has no such pseudo-element, and neither has Chromium: what can be
+    // held is that the class the input carries compiles to the rule.
+    render(<PasswordField aria-label="Password" showLabel="Show password" hideLabel="Hide password" />)
+    const css = await compileClasses(screen.getByLabelText('Password').className.split(/\s+/))
+    expect(css).toMatch(/&::-ms-reveal \{\s*display: none|::-ms-reveal \{\s*display: none/)
   })
 
   it('passes axe, masked and revealed', async () => {

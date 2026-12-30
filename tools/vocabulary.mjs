@@ -52,7 +52,8 @@ export function surface() {
   const registry = JSON.parse(read('docs/public/r/registry.json'))
   const eslint = read('packages/dowel/src/eslint/index.ts')
   return {
-    tokens: sorted([...theme.matchAll(/(?<![\w-])--([a-z0-9-]+)\s*:/g)].map((match) => match[1])),
+    // Without Base UI's own names, reset in a rule the theme carries for it.
+    tokens: sorted([...theme.matchAll(/(?<![\w-])--(?!scroll-area-)([a-z0-9-]+)\s*:/g)].map((match) => match[1])),
     utilities: sorted([...theme.matchAll(/@utility\s+([\w-]+)/g)].map((match) => match[1])),
     items: sorted(registry.items.map((item) => item.name)),
     entryPoints: sorted(Object.keys(manifest.exports)),
