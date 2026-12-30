@@ -222,19 +222,20 @@ describe('TagInput', () => {
   it('stands on the row of its size, by the space round a line of one height', () => {
     /* What the height comes to is measured in a browser (measured.spec.ts).
      * Here: the size moves the space and never the line, since a line that
-     * grew by itself is how `sm` and `md` both once came out 38px tall. */
+     * grew by itself is how `sm` and `md` both once came out 38px tall. What
+     * is typed is of the size of the chips. */
     const parts = (size?: 'sm' | 'md' | 'lg') => {
       const view = render(
         <TagInput size={size} value={[]} onValueChange={() => {}} aria-label="Tags" removeLabel={(t) => t} />,
       )
-      const of = (element: Element) => [...element.classList].filter((name) => /^(?:min-h|h|py)-/.test(name))
+      const of = (element: Element) => [...element.classList].filter((name) => /^(?:min-h|h|py)-|^text-(?:xs|sm|base)$/.test(name))
       const found = [of(view.container.firstElementChild!), of(view.container.querySelector('input')!)]
       view.unmount()
       return found
     }
-    expect(parts('sm')).toEqual([['py-control-sm'], ['h-6']])
-    expect(parts('md')).toEqual([['py-control'], ['h-6']])
-    expect(parts('lg')).toEqual([['py-control-lg'], ['h-6']])
+    expect(parts('sm')).toEqual([['py-control-sm', 'text-xs'], ['h-6', 'text-xs']])
+    expect(parts('md')).toEqual([['text-sm', 'py-control'], ['h-6', 'text-sm']])
+    expect(parts('lg')).toEqual([['py-control-lg', 'text-base'], ['h-6', 'text-base']])
     expect(parts()).toEqual(parts('md'))
   })
 
