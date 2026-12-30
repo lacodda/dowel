@@ -89,6 +89,11 @@ const stepperButton = cn(
   'disabled:pointer-events-none disabled:opacity-50',
 )
 
+/** Out of the tree, and with no name in it: Base UI calls the two "Increase"
+ * and "Decrease" whatever the page's language is, and a word nobody is meant
+ * to hear is still found by a search of the page, a translator, an audit. */
+const unannounced = { 'aria-hidden': true, 'aria-label': undefined } as const
+
 export function NumberField({
   unit,
   hideStepper = false,
@@ -131,7 +136,7 @@ export function NumberField({
         )}
       >
         {!hideStepper && (
-          <Base.Decrement className={cn(stepperButton, 'border-r border-line')} aria-hidden>
+          <Base.Decrement className={cn(stepperButton, 'border-r border-line')} {...unannounced}>
             <svg viewBox="0 0 16 16" className="size-3.5">
               <path d="M4 8h8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
             </svg>
@@ -153,7 +158,7 @@ export function NumberField({
         />
 
         {!hideStepper && (
-          <Base.Increment className={cn(stepperButton, 'border-l border-line')} aria-hidden>
+          <Base.Increment className={cn(stepperButton, 'border-l border-line')} {...unannounced}>
             <svg viewBox="0 0 16 16" className="size-3.5">
               <path d="M8 4v8M4 8h8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
             </svg>

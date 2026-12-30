@@ -109,6 +109,8 @@ describe('NumberField', () => {
     expect(buttons.length).toBeGreaterThan(0)
     for (const button of buttons) {
       expect(button.getAttribute('aria-hidden')).toBe('true')
+      // Nor does it leave Base UI's English "Increase" in a page of any language.
+      expect(button.getAttribute('aria-label')).toBeNull()
     }
   })
 
