@@ -25,8 +25,8 @@ const merge = extendTailwindMerge({
       'bg-color': ['glass'],
       // Written by the theme by hand, outside the namespaces of the compiler.
       h: [{ h: ['control', 'control-sm', 'control-lg'] }],
-      py: [{ py: ['row'] }],
-      size: [{ size: ['target'] }],
+      py: [{ py: ['row', 'control', 'control-sm', 'control-lg'] }],
+      size: [{ size: ['target', 'icon', 'icon-sm'] }],
       duration: [{ duration: ['quick', 'base', 'slow'] }],
     },
   },

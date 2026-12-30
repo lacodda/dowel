@@ -213,7 +213,7 @@ export const motionTokens = [
  * How big things are: the floor for a pointer target, the step below the
  * spacing scale, and how tall a control and a table row stand.
  *
- * The last three are deliberately not `@theme` tokens. Tailwind inlines what
+ * The rows are deliberately not `@theme` tokens. Tailwind inlines what
  * it finds there - `h-control` would compile to `height: 36px` - and an
  * override on a container would have nothing to bind to, which is exactly
  * what density needs. Declared as plain properties, they stay a reference.
@@ -224,6 +224,8 @@ export const sizeTokens = [
   'row-control',
   'row-control-sm',
   'row-control-lg',
+  'row-icon',
+  'row-icon-sm',
   'row-cell',
 ] as const
 

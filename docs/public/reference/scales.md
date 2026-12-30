@@ -183,6 +183,8 @@ visible over whatever caused it.
 --row-control: 36px;   /* h-control    — a field, a select, a date picker */
 --row-control-sm: 32px;/* h-control-sm */
 --row-control-lg: 40px;/* h-control-lg */
+--row-icon: 32px;      /* size-icon    — a button that is an icon */
+--row-icon-sm: 28px;   /* size-icon-sm */
 --row-cell: 10px;      /* py-row       — the space above and below a table row */
 ```
 
@@ -199,10 +201,28 @@ spelling it out, which is why `Input` could not be made compact without editing
 | `h-control-lg` | `Select` and `Combobox` at `lg` | — |
 
 So a button beside a field of the same size is the same height at every
-density. `Button` at `xs` and the three icon sizes are deliberately off the
-rows: they sit inside something — a chat line, a chip, a table cell, a title
-bar — and are sized by it, with `target-min` keeping the hit area at the
-pointer floor.
+density. A button that is an icon is a square a step lower, `icon-md` on
+`size-icon` and `icon-sm` on `size-icon-sm`, and moves with the rest. `Button`
+at `xs` and at `icon-xs` are deliberately off the rows: they sit inside
+something — a chat line, a chip, a table cell — and are sized by it, with
+`target-min` keeping the hit area at the pointer floor.
+
+A field that grows with what is in it — `TagInput`, the chips of `Combobox` —
+cannot state a height. It states the space around its lines instead,
+`py-control`, `py-control-sm` or `py-control-lg`, worked out so that one line of
+24px comes to the row.
+
+**One height for a whole bar** is four lines in a product's stylesheet, and no
+class on any button:
+
+```css
+:root {
+  --row-control: 28px;
+  --row-control-sm: 28px;
+  --row-icon: 28px;
+  --row-icon-sm: 28px;
+}
+```
 
 **Density is an attribute on a container, not a prop on a component:**
 

@@ -369,7 +369,7 @@ describe('the input among the chips', () => {
     // asks for less, and while `cn` did not know `h-control` both classes stayed
     // and the row came out 8px taller than the field beside it.
     const classes = cn(comboboxInputVariants({ bare: true })).split(' ')
-    expect(classes).toContain('h-7')
+    expect(classes).toContain('h-6')
     expect(classes).not.toContain('h-control')
   })
 

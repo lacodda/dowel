@@ -47,15 +47,16 @@ construction rather than by a padding that happens to match.
 | `md` | `h-control` — 36px, 32 compact, 40 comfortable | 16px | the default: a toolbar, a form, a dialog's actions |
 | `sm` | `h-control-sm` — 32px, 28 compact, 36 comfortable | 14px | beside a field at `sm`, a dense toolbar |
 | `xs` | 24px | 12px | inside something — a chat line, a chip, a table cell |
-| `icon-md` | 32px square | 16px | |
-| `icon-sm` | 28px square | 14px | a title bar, a panel header |
+| `icon-md` | `size-icon` — 32px square, 28 compact, 36 comfortable | 16px | a toolbar |
+| `icon-sm` | `size-icon-sm` — 28px square, 24 compact, 32 comfortable | 14px | a title bar, a panel header |
 | `icon-xs` | 20px square | 12px | inside a row; the hit area stays 24px |
 
 **`md` and `sm` stand on the control rows**, the same rows every field of the
 set stands on, so a button beside a field of the same size is the same height
 — and `data-density` on a container reaches the button along with the field.
 They used to be `h-9` and `h-7` literally, and a compact form came out with
-32px fields beside 36px buttons. See
+32px fields beside 36px buttons. `icon-md` and `icon-sm` have rows of their own,
+a step lower, and move with them. See
 [control height and density](/dowel/reference/scales/#control-height-and-density).
 
 **`xs` and `icon-xs` are below the pointer floor on purpose** and grow their

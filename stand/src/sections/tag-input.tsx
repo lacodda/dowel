@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Row } from '../row'
+import { Input } from '../../../registry/ui/input'
 import { TagInput } from '../../../registry/ui/tag-input'
 
 export function TagInputSection() {
@@ -50,6 +51,33 @@ export function TagInputSection() {
           removeLabel={(tag) => `Remove ${tag}`}
           className="w-56"
         />
+      </Row>
+
+      <Row label="on the rows of its container, beside a field that cannot grow">
+        {(['compact', undefined, 'comfortable'] as const).map((density) => (
+          <div
+            key={density ?? 'default'}
+            data-density={density}
+            data-probe={`density-${density ?? 'default'}`}
+            className="flex w-full items-start gap-2"
+          >
+            <Input aria-label={`Title, ${density ?? 'default'}`} placeholder={density ?? 'default'} className="w-32" />
+            <TagInput
+              value={['one line']}
+              onValueChange={() => {}}
+              aria-label={`Tags, ${density ?? 'default'}`}
+              removeLabel={(tag) => `Remove ${tag}`}
+              className="w-56"
+            />
+            <TagInput
+              value={['a line', 'and the line after it', 'when they do not fit']}
+              onValueChange={() => {}}
+              aria-label={`More tags, ${density ?? 'default'}`}
+              removeLabel={(tag) => `Remove ${tag}`}
+              className="w-56"
+            />
+          </div>
+        ))}
       </Row>
     </>
   )

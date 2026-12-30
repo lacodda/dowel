@@ -69,13 +69,20 @@ test.describe('Button', () => {
   })
 
   test('stands on the control rows, so density moves it with the field', async ({ page }) => {
-    for (const [density, field, sm] of [
-      ['compact', 32, 28],
-      ['default', 36, 32],
-      ['comfortable', 40, 36],
+    for (const [density, field, sm, icon, iconSm] of [
+      ['compact', 32, 28, 28, 24],
+      ['default', 36, 32, 32, 28],
+      ['comfortable', 40, 36, 36, 32],
     ] as const) {
       const region = probe(page, `density-${density}`)
       const input = await box(region.locator('input'))
+      for (const [name, side] of [
+        ['Star', icon],
+        ['Delete', iconSm],
+      ] as const) {
+        const { width, height } = await box(region.getByRole('button', { name }))
+        expect([width, height], `${density}: ${name}`).toEqual([side, side])
+      }
       const [md, small] = await Promise.all([box(region.getByRole('button').nth(0)), box(region.getByRole('button').nth(1))])
       expect(input.height, density).toBe(field)
       expect(md.height, `${density}: md beside a field of its size`).toBe(field)
@@ -96,6 +103,40 @@ test.describe('Button', () => {
       getComputedStyle(document.body).lineHeight,
     ])
     expect([size, line]).toEqual(['14px', '20px'])
+  })
+})
+
+test.describe('a field of tags', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('./tag-input')
+    await page.waitForLoadState('networkidle')
+  })
+
+  test('is one row while its chips fit in a line, at every density', async ({ page }) => {
+    for (const [density, row] of [
+      ['compact', 32],
+      ['default', 36],
+      ['comfortable', 40],
+    ] as const) {
+      const region = probe(page, `density-${density}`)
+      const field = (name: string) => region.getByRole('textbox', { name: `${name}, ${density}`, exact: true })
+      const outer = (name: string) => box(field(name).locator('..'))
+      expect((await box(field('Title'))).height, density).toBe(row)
+      expect((await outer('Tags')).height, `${density}: one line`).toBe(row)
+      // And a taller one keeps the space it had, rather than the height.
+      expect((await outer('More tags')).height, `${density}: more lines`).toBeGreaterThan(row + 20)
+    }
+  })
+
+  test('is the row of its size', async ({ page }) => {
+    for (const [name, row] of [
+      ['Small', 32],
+      ['Tags', 36],
+      ['Large', 40],
+    ] as const) {
+      const input = page.getByRole('textbox', { name, exact: true })
+      expect((await box(input.locator('..'))).height, name).toBe(row)
+    }
   })
 })
 

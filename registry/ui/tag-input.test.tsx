@@ -219,36 +219,23 @@ describe('TagInput', () => {
     expect(screen.getByRole('button', { name: 'Remove docs' })).toBeDefined()
   })
 
-  it('changes the height of the box a reader sees, not just its floor', () => {
-    /* The container has `min-h-*` and the input inside it has a height of its
-     * own; the second is what a reader actually sees. A size that moved only
-     * the container moved nothing - measured on the stand, `sm` and `md` both
-     * came out 38px because the input was `h-7` in all three, and
-     * `tailwind-merge` does not help: `h-7` and `min-h-8` are different
-     * properties, so both survive and the fixed one wins. */
-    const heightOf = (size: 'sm' | 'md' | 'lg') => {
-      // Unmounted between renders: testing-library mounts into one document,
-      // and a second `render` leaves the first still in it.
+  it('stands on the row of its size, by the space round a line of one height', () => {
+    /* What the height comes to is measured in a browser (measured.spec.ts).
+     * Here: the size moves the space and never the line, since a line that
+     * grew by itself is how `sm` and `md` both once came out 38px tall. */
+    const parts = (size?: 'sm' | 'md' | 'lg') => {
       const view = render(
-        <TagInput size={size} value={[]} onValueChange={() => {}} aria-label={size} removeLabel={(t) => t} />,
+        <TagInput size={size} value={[]} onValueChange={() => {}} aria-label="Tags" removeLabel={(t) => t} />,
       )
-      const found = view.container.querySelector('input')?.className.match(/h-\d+/)?.[0]
+      const of = (element: Element) => [...element.classList].filter((name) => /^(?:min-h|h|py)-/.test(name))
+      const found = [of(view.container.firstElementChild!), of(view.container.querySelector('input')!)]
       view.unmount()
       return found
     }
-
-    // The box around them moves too, or the field keeps its floor.
-    const { container } = render(
-      <TagInput size="lg" value={[]} onValueChange={() => {}} aria-label="Tags" removeLabel={(t) => t} />,
-    )
-    expect(container.firstElementChild!.classList.contains('min-h-10')).toBe(true)
-
-    const small = heightOf('sm')
-    const medium = heightOf('md')
-    const large = heightOf('lg')
-
-    expect(small, 'the input should carry a height').toBeDefined()
-    expect(new Set([small, medium, large]).size, 'each size should give its own height').toBe(3)
+    expect(parts('sm')).toEqual([['py-control-sm'], ['h-6']])
+    expect(parts('md')).toEqual([['py-control'], ['h-6']])
+    expect(parts('lg')).toEqual([['py-control-lg'], ['h-6']])
+    expect(parts()).toEqual(parts('md'))
   })
 
   it('has no accessibility violations', async () => {

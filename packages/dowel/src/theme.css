@@ -1210,6 +1210,14 @@
   --row-control-sm: 32px;
   --row-control-lg: 40px;
 
+  /* A button that is an icon: a square a step quieter than the row it stands
+   * in. `size-8` and `size-7` were written on `Button` until v1.6, so density
+   * reached the field and the button with a word on it and stopped at the
+   * three icons between them - and a product that wanted one height for a
+   * whole bar had to overrule them by class. */
+  --row-icon: 32px;
+  --row-icon-sm: 28px;
+
   /* The same question for a table, whose rows are sized by what is above and
    * below the text rather than by a height. `Table` had its own `density`
    * prop for this, with its own words - `base` and `dense` - which meant the
@@ -1231,6 +1239,36 @@
 
 @utility h-control-lg {
   height: var(--row-control-lg);
+}
+
+@utility size-icon {
+  width: var(--row-icon);
+  height: var(--row-icon);
+}
+
+@utility size-icon-sm {
+  width: var(--row-icon-sm);
+  height: var(--row-icon-sm);
+}
+
+/*
+ * A field that grows: a box of chips is one row while they fit in a line and
+ * as many as they need after that, so it cannot say `h-control`. What it says
+ * is the space above and below its lines, worked out so that one line of 24px
+ * between two borders comes to the row exactly. `min-h-9` did not: the line
+ * inside was 28px and its padding decided the rest, and the box stood 38px
+ * beside a field of 36, at every density.
+ */
+@utility py-control {
+  padding-block: calc((var(--row-control) - 26px) / 2);
+}
+
+@utility py-control-sm {
+  padding-block: calc((var(--row-control-sm) - 26px) / 2);
+}
+
+@utility py-control-lg {
+  padding-block: calc((var(--row-control-lg) - 26px) / 2);
 }
 
 /*
@@ -1260,6 +1298,8 @@
   --row-control: 32px;
   --row-control-sm: 28px;
   --row-control-lg: 36px;
+  --row-icon: 28px;
+  --row-icon-sm: 24px;
   --row-cell: 6px;
 }
 
@@ -1267,6 +1307,8 @@
   --row-control: 40px;
   --row-control-sm: 36px;
   --row-control-lg: 44px;
+  --row-icon: 36px;
+  --row-icon-sm: 32px;
   --row-cell: 14px;
 }
 

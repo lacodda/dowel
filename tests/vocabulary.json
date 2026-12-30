@@ -120,6 +120,8 @@
     "row-control",
     "row-control-lg",
     "row-control-sm",
+    "row-icon",
+    "row-icon-sm",
     "scale-100",
     "scale-200",
     "scale-300",
@@ -198,7 +200,12 @@
     "h-control",
     "h-control-lg",
     "h-control-sm",
+    "py-control",
+    "py-control-lg",
+    "py-control-sm",
     "py-row",
+    "size-icon",
+    "size-icon-sm",
     "target-min"
   ],
   "items": [

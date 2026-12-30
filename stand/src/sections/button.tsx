@@ -97,6 +97,12 @@ export function ButtonSection() {
             <Input aria-label={`Title, ${density ?? 'default'}`} placeholder={density ?? 'default'} className="w-32" />
             <Button variant="primary">Save</Button>
             <Button size="sm">Small</Button>
+            <Button variant="icon" size="icon-md" aria-label="Star">
+              <StarIcon />
+            </Button>
+            <Button variant="icon" size="icon-sm" aria-label="Delete">
+              <TrashIcon />
+            </Button>
           </div>
         ))}
       </Row>

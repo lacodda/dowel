@@ -40,15 +40,15 @@ import { Chip } from './chip'
 export const tagInputVariants = cva(
   cn(
     fieldClasses,
-    'flex flex-wrap items-center gap-1 py-1',
+    'flex flex-wrap items-center gap-1',
     'focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-accent',
   ),
   {
     variants: {
       size: {
-        sm: 'min-h-8 text-xs',
-        md: 'min-h-9',
-        lg: 'min-h-10 text-base',
+        sm: 'py-control-sm text-xs',
+        md: 'py-control',
+        lg: 'py-control-lg text-base',
       },
     },
     defaultVariants: { size: 'md' },
@@ -57,24 +57,20 @@ export const tagInputVariants = cva(
 
 /* The box inside the box.
  *
- * `min-h-*` on the container sets a floor; the input inside it has a height of
- * its own, and that is what a reader actually sees. A size that moved only the
- * container moved nothing - measured, `sm` and `md` both came out 38px tall,
- * because the input was `h-7` in all three and its padding decided the rest.
- *
- * `tailwind-merge` does not rescue this either: `h-7` and `min-h-8` are not
- * the same property, so both survive and the fixed height wins. The two have
- * to be declared together.
+ * It is 24px in every size, which is the line `py-control` counts on: the size
+ * is the row the field stands on, and the space around the line makes it. A
+ * chip is lower than that, so it is the box that says how tall a line is, and
+ * a field with chips in it is no taller than one without.
  */
 const tagInputBoxVariants = cva(
   // 16px under a finger, for the reason `fieldClasses` gives.
-  'w-auto min-w-24 flex-1 bg-transparent px-1 pointer-coarse:text-lg text-text outline-none placeholder:text-faint',
+  'h-6 w-auto min-w-24 flex-1 bg-transparent px-1 pointer-coarse:text-lg text-text outline-none placeholder:text-faint',
   {
     variants: {
       size: {
-        sm: 'h-6 text-xs',
-        md: 'h-7 text-sm',
-        lg: 'h-8 text-base',
+        sm: 'text-xs',
+        md: 'text-sm',
+        lg: 'text-base',
       },
     },
     defaultVariants: { size: 'md' },
