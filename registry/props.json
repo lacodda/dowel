@@ -2949,12 +2949,30 @@
     "components": [
       {
         "name": "Drawer",
-        "description": "The root. Controlled with `open` and `onOpenChange`, or left to manage itself around a `DrawerTrigger`.",
-        "is": {
-          "kind": "base-ui",
-          "part": "Drawer.Root",
-          "module": "@base-ui/react/drawer"
-        }
+        "description": "The root. Controlled with `open` and `onOpenChange`, or left to manage itself around a `DrawerTrigger`. `modal={false}` leaves the page in reach: the panel closes by its own button, by Escape and by a swipe, and a press beside it is the page's - unless `disablePointerDismissal` says otherwise.",
+        "props": [
+          {
+            "name": "disablePointerDismissal",
+            "type": "boolean",
+            "default": "modal === false",
+            "inherited": true,
+            "description": "Whether to prevent the drawer from closing on outside presses. For non-modal drawers, this also prevents the drawer from closing when focus moves outside of it."
+          },
+          {
+            "name": "modal",
+            "type": "trap-focus | boolean",
+            "default": "true",
+            "inherited": true,
+            "description": "Determines if the drawer enters a modal state when open. - `true`: user interaction is limited to just the drawer: focus is trapped, document page scroll is locked, and pointer interactions on outside elements are disabled. - `false`: user interaction with the rest of the document is allowed. - `'trap-focus'`: focus is trapped inside the drawer, but document page scroll is not locked and pointer interactions outside of it remain enabled."
+          }
+        ],
+        "inherits": [
+          {
+            "kind": "base-ui",
+            "part": "Drawer.Root",
+            "module": "@base-ui/react/drawer"
+          }
+        ]
       },
       {
         "name": "DrawerTrigger",
@@ -3010,8 +3028,12 @@
           {
             "name": "backdrop",
             "type": "boolean",
-            "default": "true",
             "description": "Whether to draw the scrim. On by default, and it should stay on for anything a person actually uses: the dim is what says the page behind is out of reach. Turn it off where the popup is shown alongside other things on purpose - a component gallery, a screenshot - because a scrim is `position: fixed` and covers everything, not only its own container."
+          },
+          {
+            "name": "headroom",
+            "type": "string | number",
+            "description": "How much of the top of the window the panel leaves alone, in pixels or as a CSS length: the search box or the player a person still needs. A sheet may then grow up to it, in place of the ceiling its `size` gives."
           }
         ],
         "inherits": [
@@ -3019,6 +3041,17 @@
             "kind": "base-ui",
             "part": "Drawer.Popup",
             "module": "@base-ui/react/drawer"
+          }
+        ]
+      },
+      {
+        "name": "DrawerGrip",
+        "description": "The grip a bottom sheet is known by, first in its panel. It is a sign and not a control: a swipe starts anywhere on the panel, and what closes it for a reader is a button with a name. A side panel has none.",
+        "props": [],
+        "inherits": [
+          {
+            "kind": "react",
+            "type": "ComponentProps<'span'>"
           }
         ]
       },
@@ -5779,6 +5812,11 @@
               "onRetry"
             ],
             "description": "The button's words - \"Try again\". Required with `onRetry`."
+          },
+          {
+            "name": "retryName",
+            "type": "string",
+            "description": "The button's name for a screen reader, where several of these can stand on one screen - \"Try again: Display name\". It begins with `retryLabel`, so that saying what is seen still presses it."
           },
           {
             "name": "status",

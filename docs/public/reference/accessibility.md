@@ -39,7 +39,7 @@ a known gap rather than a fault of the product, and the way out is upstream: a
 label prop or a locale in Base UI. The command palette's input stands inside
 its popup, so it draws the button only while focus is trapped.
 
-Run by axe 4.14.1 against `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice`: 128 items of the stand, in two themes each; 47 rules applied, 13 WCAG criteria checked, 128 items with nothing owed.
+Run by axe 4.14.1 against `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice`: 133 items of the stand, in two themes each; 47 rules applied, 13 WCAG criteria checked, 133 items with nothing owed.
 
 ## Not yet passed
 
@@ -75,6 +75,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | calendar-math | 4 |  |  |
 | calendar-popover | 15 |  |  |
 | calendar | 21 |  |  |
+| channel-dialog | 17 | `aria-toggle-field-name` |  |
 | checkbox | 18 | `aria-toggle-field-name` |  |
 | chip | 17 |  |  |
 | code-block | 18 | `color-contrast` |  |
@@ -139,6 +140,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | rating-scale | 17 |  |  |
 | reader-screen | 22 | `color-contrast` |  |
 | relative-time | 4 |  |  |
+| release-notes | 11 |  |  |
 | reorderable-list | 6 |  |  |
 | save-state | 15 |  |  |
 | schema-check | 4 |  |  |
@@ -179,6 +181,9 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | tree-rows | 5 |  |  |
 | tree-view | 21 | `color-contrast` |  |
 | truncate | 5 |  |  |
+| update-channel | 17 | `aria-toggle-field-name` |  |
+| update-dialog | 6 |  |  |
+| update-status | 16 |  |  |
 | virtual-grid | 23 | `color-contrast` |  |
 | virtual-list | 19 | `aria-required-children` |  |
 | window-drop | 16 |  |  |

@@ -52,6 +52,7 @@ describe('UpdateStatus', () => {
     const { container } = render(<UpdateStatus {...props} state="latest" said="-" level={3} className="gap-4" />)
     expect(container.querySelectorAll('p')).toHaveLength(2)
     expect(container.querySelectorAll('section > div')).toHaveLength(0)
+    expect(screen.getByText('kilna 1.37.0').parentElement!.children).toHaveLength(1)
     expect(screen.getByRole('heading', { level: 3 })).toBeDefined()
     expect(container.firstElementChild!.className).toContain('gap-4')
     expect(container.firstElementChild!.className).not.toContain('gap-1.5')

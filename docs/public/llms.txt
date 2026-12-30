@@ -59,7 +59,7 @@ Components are copied into a project with `npx shadcn add <url>` rather than imp
 - [diff-lines](https://lacodda.github.io/dowel/components/diff-lines.md): The comparison behind DiffView - an exact line diff, and the pairing that makes two columns line up.
 - [DiffView](https://lacodda.github.io/dowel/components/diff-view.md): Two drafts side by side, with what moved between them shown - and the two columns kept in step, which is the whole point.
 - [Divider](https://lacodda.github.io/dowel/components/divider.md): The line between one part of a screen and the next - announced as a boundary, or taken out of the reading when it is only drawing - and the heading over a section.
-- [Drawer](https://lacodda.github.io/dowel/components/drawer.md): A modal panel that slides in from an edge - a filter sheet, a detail pane, a form too long to centre.
+- [Drawer](https://lacodda.github.io/dowel/components/drawer.md): A panel that slides in from an edge - a filter sheet, a detail pane, a form too long to centre - and, when told, a sheet over a page that goes on.
 - [DurationField](https://lacodda.github.io/dowel/components/duration-field.md): A length of time, typed the way people say it - loose going in, one spelling coming out.
 - [EmptyState](https://lacodda.github.io/dowel/components/empty-state.md): What a screen says when there is nothing on it - and the three kinds of nothing that need different answers.
 - [ErrorBoundary](https://lacodda.github.io/dowel/components/error-boundary.md): The screen that appears instead of a crash - and the narrow thing it actually catches.

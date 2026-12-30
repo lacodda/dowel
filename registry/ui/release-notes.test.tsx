@@ -43,6 +43,32 @@ describe('compareVersions', () => {
     expect(compareVersions('v1.2.0', '1.2.0')).toBe(0)
     expect(compareVersions('1.2.0+windows.5', '1.2.0')).toBe(0)
     expect(compareVersions('2.0.0-alpha.1+7', '2.0.0-alpha.2')).toBeLessThan(0)
+    // Only at its start, and only up to the end.
+    expect(compareVersions('2.0.0-dev.1', '2.0.0-dev.2')).toBeLessThan(0)
+    expect(compareVersions('2.0.0-dev', '2.0.0-de')).toBeGreaterThan(0)
+  })
+
+  it('reads a missing number as nothing, whichever side it is missing on', () => {
+    expect(compareVersions('1.2', '1.2.1')).toBeLessThan(0)
+    expect(compareVersions('1.2.1', '1.2')).toBeGreaterThan(0)
+  })
+
+  it('orders the words after the dash one way and back', () => {
+    const newer: [string, string][] = [
+      ['1.0.0-beta', '1.0.0-alpha'],
+      // A number before a word, and a word that only holds a digit is a word.
+      ['1.0.0-alpha', '1.0.0-7'],
+      ['1.0.0-7a', '1.0.0-10'],
+      ['1.0.0-rc1', '1.0.0-10'],
+      ['1.0.0-rc2', '1.0.0-rc10'],
+      ['1.0.0-alpha.1', '1.0.0-alpha'],
+      ['1.0.0-one-two', '1.0.0-one-one'],
+      ['1.0.0', '1.0.0-rc.1'],
+    ]
+    for (const [a, b] of newer) {
+      expect(compareVersions(a, b), `${a} over ${b}`).toBeGreaterThan(0)
+      expect(compareVersions(b, a), `${b} under ${a}`).toBeLessThan(0)
+    }
   })
 
   it('does not lose the order over a version that is not one', () => {
@@ -98,6 +124,16 @@ describe('missedReleases', () => {
     expect(from('2.0.0', '2.0.0')).toEqual([])
   })
 
+  it('does not call an older version of the same day news', () => {
+    const sameDay = ['1.0.0', '1.0.1', '1.0.2'].map((version) => ({ version, released: '2027-01-01' }))
+    expect(from('1.0.1', '1.0.2', sameDay)).toEqual(['1.0.2'])
+  })
+
+  it('does not name the installed version again when it is listed twice', () => {
+    const twice = [{ version: 'v1.36.0', released: '2027-01-12' }, ...RELEASES]
+    expect(from('1.36.0', '1.37.0', twice)).toEqual(['1.37.0'])
+  })
+
   it('orders by the day, and by the number within one', () => {
     const sameDay = ['1.0.0', '1.0.2', '1.0.1'].map((version) => ({ version, released: '2027-01-01' }))
     expect(from('0.9.0', '1.0.2', sameDay)).toEqual(['1.0.2', '1.0.1', '1.0.0'])
@@ -121,8 +157,11 @@ describe('ReleaseNotes', () => {
     const newest = screen.getByRole('region', { name: '1.38.0' })
     expect(within(newest).getAllByRole('listitem').map((line) => line.textContent)).toEqual(notes[0]!.lines)
     expect(within(screen.getByRole('region', { name: '1.37.0' })).getByText('Written as Markdown.')).toBeDefined()
-    // No empty list for a release with nothing to say.
+    // Nothing is drawn for what a release does not say: no empty list, no
+    // empty words beside its number, no empty body.
     expect(screen.getAllByRole('list')).toHaveLength(1)
+    expect(screen.getByRole('region', { name: '1.36.0' }).children).toHaveLength(1)
+    expect(screen.getByRole('heading', { name: '1.36.0' }).children).toHaveLength(1)
   })
 
   it('stands where the page puts it', () => {

@@ -44,48 +44,50 @@ const rule = (style: string, selector: string) => {
 }
 
 describe('the rules of the static half', () => {
-  const style = splashStyle(SOURCES)
+  // Made inside each test and not beside them: a mutation run credits a line
+  // to the tests that were running when it ran.
+  const style = () => splashStyle(SOURCES)
   const painted = (group: string) => COLOURS.map((name) => `--splash-${name}:${colourOf(group, name)}`).join(';')
 
   it('paints the page in the palette until there is a theme, and in the theme from then on', () => {
-    expect(rule(style, 'html')).toBe(
+    expect(rule(style(), 'html')).toBe(
       `color-scheme:dark;${painted('dark')};background:var(--bg,var(--splash-bg));color:var(--text,var(--splash-text))`,
     )
-    expect(rule(style, '@media (prefers-color-scheme:light)')).toBe(`html:not(.dark){color-scheme:light;${painted('light')}}`)
-    expect(rule(style, 'html.light')).toBe(`color-scheme:light;${painted('light')}`)
+    expect(rule(style(), '@media (prefers-color-scheme:light)')).toBe(`html:not(.dark){color-scheme:light;${painted('light')}}`)
+    expect(rule(style(), 'html.light')).toBe(`color-scheme:light;${painted('light')}`)
   })
 
   it('takes the palette of more contrast for both themes, whichever way each was chosen', () => {
-    expect(rule(style, '@media (prefers-contrast:more)')).toBe(
+    expect(rule(style(), '@media (prefers-contrast:more)')).toBe(
       `html{${painted('dark-contrast-more')}}html.light{${painted('light-contrast-more')}}`,
     )
-    expect(rule(style, '@media (prefers-contrast:more) and (prefers-color-scheme:light)')).toBe(
+    expect(rule(style(), '@media (prefers-contrast:more) and (prefers-color-scheme:light)')).toBe(
       `html:not(.dark){${painted('light-contrast-more')}}`,
     )
   })
 
   it('sets each line at its own step, in its own ink and face', () => {
-    expect(rule(style, '#splash')).toContain("font-family:'Sans One',sans-serif")
-    expect(rule(style, '#splash')).toContain('background:var(--bg,var(--splash-bg))')
-    expect(rule(style, '#splash .name')).toContain('font-size:21px;line-height:28px;font-weight:600')
-    expect(rule(style, '#splash .tagline')).toBe('font-size:14px;line-height:20px;color:var(--dim,var(--splash-dim))')
-    expect(rule(style, '#splash .version')).toContain("font-family:'Mono One',ui-monospace,monospace;font-size:11px;line-height:15px")
-    expect(rule(style, '#splash .version')).toContain('color:var(--faint,var(--splash-faint))')
-    expect(rule(style, '#splash .status')).toContain('font-size:12px;line-height:16px;color:var(--dim,var(--splash-dim))')
-    expect(rule(style, '#splash .tip')).toContain('font-size:11px;line-height:15px;color:var(--faint,var(--splash-faint))')
-    expect(rule(style, '#splash .bar')).toContain('background:var(--line,var(--splash-line))')
-    expect(rule(style, '#splash .bar::after')).toContain('background:var(--accent,var(--splash-accent))')
+    expect(rule(style(), '#splash')).toContain("font-family:'Sans One',sans-serif")
+    expect(rule(style(), '#splash')).toContain('background:var(--bg,var(--splash-bg))')
+    expect(rule(style(), '#splash .name')).toContain('font-size:21px;line-height:28px;font-weight:600')
+    expect(rule(style(), '#splash .tagline')).toBe('font-size:14px;line-height:20px;color:var(--dim,var(--splash-dim))')
+    expect(rule(style(), '#splash .version')).toContain("font-family:'Mono One',ui-monospace,monospace;font-size:11px;line-height:15px")
+    expect(rule(style(), '#splash .version')).toContain('color:var(--faint,var(--splash-faint))')
+    expect(rule(style(), '#splash .status')).toContain('font-size:12px;line-height:16px;color:var(--dim,var(--splash-dim))')
+    expect(rule(style(), '#splash .tip')).toContain('font-size:11px;line-height:15px;color:var(--faint,var(--splash-faint))')
+    expect(rule(style(), '#splash .bar')).toContain('background:var(--line,var(--splash-line))')
+    expect(rule(style(), '#splash .bar::after')).toContain('background:var(--accent,var(--splash-accent))')
   })
 
   it('holds still for whoever asked for less motion, and is seen where the system picks the fills', () => {
-    expect(rule(style, '@media (prefers-reduced-motion:reduce)')).toContain('animation:none')
-    expect(rule(style, '@media (forced-colors:active)')).toContain('CanvasText')
-    expect(rule(style, '@keyframes splash-sweep')).toBe('to{left:100%}')
+    expect(rule(style(), '@media (prefers-reduced-motion:reduce)')).toContain('animation:none')
+    expect(rule(style(), '@media (forced-colors:active)')).toContain('CanvasText')
+    expect(rule(style(), '@keyframes splash-sweep')).toBe('to{left:100%}')
   })
 
   it('fails on a token that is not there, rather than writing `undefined`', () => {
     const { palette, tokens } = SOURCES
-    expect(style).not.toMatch(/undefined|NaN|\[object/)
+    expect(style()).not.toMatch(/undefined|NaN|\[object/)
     expect(() => splashStyle({ palette, tokens: { ...tokens, typography: {} } })).toThrow(/`typography\.2xl`/)
     expect(() => splashStyle({ palette, tokens: {} })).toThrow(/no token `fontFamily\.sans`/)
     expect(() => splashStyle({ palette: { color: { ...palette.color, light: {} } }, tokens })).toThrow(/light\.bg/)

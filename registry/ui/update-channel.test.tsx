@@ -29,6 +29,8 @@ describe('UpdateChannel', () => {
     rerender(<UpdateChannel value="alpha" onValueChange={() => undefined} labels={labels} level={3} />)
     expect(chosen()).toEqual(['false', 'true'])
     expect(screen.getByRole('heading', { level: 3 })).toBeDefined()
+    // And no empty line where there was one.
+    expect(screen.getByRole('heading').parentElement!.querySelector('p')).toBeNull()
   })
 
   it('hands the choice to the product and moves nothing by itself', async () => {

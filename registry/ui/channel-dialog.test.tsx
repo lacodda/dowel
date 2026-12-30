@@ -86,6 +86,16 @@ describe('ChannelDialog', () => {
     expect(way!.className).toContain('border')
     expect(line!.className).not.toContain('border')
     expect(within(way!).getByText('Open the copy').className).toContain('font-semibold')
+    // A plain line is one line, with no empty name above it.
+    expect([way!.querySelectorAll('span').length, line!.querySelectorAll('span').length]).toEqual([3, 1])
     expect(screen.getByRole('alert').textContent).toBe('The copy could not be read.')
+  })
+
+  it('draws nothing it was not given', () => {
+    render(question())
+    const popup = screen.getByRole('dialog')
+    expect(popup.hasAttribute('aria-describedby')).toBe(false)
+    expect(popup.querySelectorAll('p')).toHaveLength(0)
+    expect(screen.queryByRole('alert')).toBeNull()
   })
 })

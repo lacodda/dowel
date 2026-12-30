@@ -132,4 +132,17 @@ describe('UpdateDialog', () => {
     expect(screen.queryByRole('group', { name: 'What is new' })).toBeNull()
     expect(screen.getByRole('dialog').hasAttribute('aria-describedby')).toBe(false)
   })
+
+  it('leaves no empty line for what it was not told, before the press or after', () => {
+    const { rerender } = render(dialog({ description: undefined }))
+    const popup = screen.getByRole('dialog')
+    // The region waits in the page, and takes no room while it does.
+    expect(screen.getByRole('status').className).toBe('')
+    expect(popup.querySelectorAll('p')).toHaveLength(0)
+    expect(screen.queryByRole('alert')).toBeNull()
+    rerender(dialog({ description: undefined, progress: { said: 'Restarting' } }))
+    expect(screen.getByRole('status').className).toBe('pt-4')
+    expect(screen.getByRole('status').querySelectorAll('span > span')).toHaveLength(1)
+    expect(popup.querySelectorAll('p')).toHaveLength(0)
+  })
 })

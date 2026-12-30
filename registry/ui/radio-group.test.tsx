@@ -170,6 +170,7 @@ describe('RadioCard', () => {
     expect(screen.getByRole('radio', { name: 'Only me', description: 'It is listed nowhere.' })).toBeDefined()
     const bare = screen.getByRole('radio', { name: 'Whoever has the link' })
     expect(bare.hasAttribute('aria-describedby')).toBe(false)
+    expect(screen.getByText('Whoever has the link').parentElement!.children).toHaveLength(1)
     expect(bare.closest('label')!.className).toContain('rounded-none')
     expect(bare.closest('label')!.className).not.toContain('rounded-md')
   })
