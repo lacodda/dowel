@@ -2,6 +2,83 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.6.0] - 2026-12-30
+
+### Bug Fixes
+- Carry every rule Base UI writes for itself
+- Fill a mark with the system's ink under forced colours
+- Keep a filled button a box under forced colours
+- Send the old value typed back while a save is out
+- Say a failure in the region that was there before it
+- Tell the current page apart under forced colours
+- Name the zone by the words on it as well
+- Keep what a month holds out of its button's own text
+- Leave no English name on the step buttons
+- Tell the chosen day over a ground of the accent
+- Name a month in the order it is seen
+
+### Build
+- Write a minor's snapshot anew until it is tagged
+- Regenerate the registry, its v1.6 snapshot and history
+
+### CI
+- Try the npm publish again when the public log answers 5xx
+
+### Documentation
+- Save a setting through the draft and the save line
+
+### Features
+- Write the page's half of the splash when it is built
+- RadioCard, a choice with a line under it
+- The update screen - status, notes, dialog, channel
+- A sheet over a page that goes on
+- A drop from the desktop on any part of the screen
+- One surface for what floats over content
+- Months and years behind the title, and what a day holds
+- Rows for icon buttons and for fields that grow
+
+### Refactoring
+- Name the drawer's shapes where the gates read them
+- Tell the panel's shapes apart by yes and no
+
+### Testing
+- Run axe over what is portalled, and unit-test the splash builder
+- Record the update screen and the floors under it
+- Record the glass, the live drawer and the drop on a list
+- Weigh the months with their count hidden
+- Hold what is typed to the size of the chips
+- Record the months, the days that hold something and the rows
+
+### For a desktop product
+
+The first second of a window and the way to its next version, drawn once for
+every product rather than by hand in each. Nothing breaks.
+
+| Item | What is new |
+| --- | --- |
+| `splashPage()` from `dowel-ui/vite` | Writes the page's half of the splash when the product is built: its palette, its mark and the words `Splash` is given. The two halves are compared pixel by pixel in both themes |
+| `UpdateStatus`, `UpdateDialog`, `ReleaseNotes` | What is installed, what is out and what is new in every version in between (`missedReleases`), and one window from the offer to the restart |
+| `UpdateChannel`, `ChannelDialog` | Stable or alpha, and the question before moving either way |
+| `RadioCard` | A choice with a line under it, for the few that need explaining |
+| `useDesktopDrop` | A file let go on a card, a row or a page rather than on a zone. `FileDrop` is built on it, and `desktop.pick` opens the product's own dialog |
+
+### For every product
+
+| Item | What is new |
+| --- | --- |
+| `Drawer` | `modal={false}` is a sheet over a page that goes on, `headroom` the part of the window it leaves alone, `DrawerGrip` the bar it is known by |
+| `glass`, `Panel variant="glass"` | One surface for what floats over content that is not the theme's. Its cover is worked out over black and over white for every product; one that knows what lies under it sets `--glass-cover` |
+| `Calendar` and the pickers | The title opens the months of any year. `renderDay`, `dayName` and `renderFoot` show what a day holds, and say it |
+| `CalendarMonths` | The same months by themselves, where a month is the answer |
+| `--row-icon`, `py-control` | Density reaches icon buttons and fields that grow |
+
+### What looks different
+
+Three things move without a line changed in a product that takes the new copies.
+`TagInput` and the chips of `Combobox` stand 36px, level with the field beside
+them; they stood 38. An icon button follows `data-density`. A stuck `ActionBar`
+is a shade nearer to the surface it floats over.
+
 ## [1.5.0] - 2026-12-11
 
 ### Bug Fixes
