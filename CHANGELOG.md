@@ -48,6 +48,7 @@ All notable changes to this project are documented in this file.
 - Weigh the months with their count hidden
 - Hold what is typed to the size of the chips
 - Record the months, the days that hold something and the rows
+- Hold the ends of a year and which way a chevron points
 
 ### For a desktop product
 
