@@ -45,16 +45,27 @@ jobs:
       # of a package is always published by hand - a trusted publisher cannot
       # be attached to a package that does not exist yet - and re-running a tag
       # should not fail either.
+      #
+      # Tried three times. The provenance is written to Sigstore's public log
+      # before the package is, and one 500 from it (TLOG_CREATE_ENTRY_ERROR)
+      # stopped v1.5.0 between a release that was out and docs that were not.
+      # Asked again before each try, since an answer can be lost after the
+      # package was taken.
       - name: Publish
         working-directory: packages/dowel
         run: |
           name=$(node -p "require('./package.json').name")
           version=$(node -p "require('./package.json').version")
-          if npm view "$name@$version" version >/dev/null 2>&1; then
-            echo "$name@$version is already published; nothing to do."
-          else
-            npm publish
-          fi
+          for try in 1 2 3; do
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is in the registry."
+              exit 0
+            fi
+            if npm publish; then exit 0; fi
+            echo "::warning::npm publish failed (try $try of 3)"
+            if [ "$try" -lt 3 ]; then sleep $((try * 30)); fi
+          done
+          exit 1
 
   # The docs wait for npm (docs.yml): a push that raised the version deployed
   # nothing, so the site goes out from here, once the version is published.
