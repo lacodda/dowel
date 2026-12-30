@@ -33,6 +33,10 @@ import { useRef, useState, type KeyboardEvent } from 'react'
  *   failed is the one thing they cannot undo. A promise of `false` is the
  *   same refusal as a plain `false`: the server said no to the value, so
  *   the box goes back to what is stored.
+ * - **While a save is out, what counts as a change is what differs from it.**
+ *   Coming back to the field and leaving it as it is does not send the same
+ *   words twice, and typing the old value back does send it: the store is
+ *   about to hold the new one.
  *
  * `stepDraft` is the whole of it, pure, so it is tested without a DOM; the
  * hook only wires it to an input. The donor is kilna's `lib/fieldDraft.ts`.
@@ -51,6 +55,8 @@ export interface DraftState {
   invalid: boolean
   /** Whether a commit answered with a promise that has not settled. */
   saving: boolean
+  /** The text that commit carries, while it is out. */
+  sent: string | null
   /** Whether the last commit failed, with its words still in the box. */
   failed: boolean
 }
@@ -72,7 +78,7 @@ export type DraftEvent =
   | { type: 'failed'; text: string }
 
 export function startDraft(stored: string): DraftState {
-  return { draft: stored, stored, editing: false, invalid: false, saving: false, failed: false }
+  return { draft: stored, stored, editing: false, invalid: false, saving: false, sent: null, failed: false }
 }
 
 /** The next state, and the text to write when the event commits one. */
@@ -104,24 +110,24 @@ export function stepDraft(state: DraftState, event: DraftEvent): { state: DraftS
     case 'leave':
       return {
         state: { ...state, editing: false, invalid: false, failed: false },
-        commit: state.draft !== state.stored ? state.draft : null,
+        commit: state.draft !== (state.sent ?? state.stored) ? state.draft : null,
       }
     case 'pending':
-      return { state: { ...state, saving: true }, commit: null }
+      return { state: { ...state, saving: true, sent: state.draft }, commit: null }
     case 'saved':
-      return { state: { ...state, saving: false }, commit: null }
+      return { state: { ...state, saving: false, sent: null }, commit: null }
     case 'refused':
       // Back to what is stored - unless the reader has since moved on: new
       // words of theirs are not the value the server turned down.
       return {
         state:
           !state.editing && state.draft === event.text
-            ? { ...state, draft: state.stored, saving: false, failed: false }
-            : { ...state, saving: false },
+            ? { ...state, draft: state.stored, saving: false, sent: null, failed: false }
+            : { ...state, saving: false, sent: null },
         commit: null,
       }
     case 'failed':
-      return { state: { ...state, saving: false, failed: state.draft === event.text }, commit: null }
+      return { state: { ...state, saving: false, sent: null, failed: state.draft === event.text }, commit: null }
   }
 }
 

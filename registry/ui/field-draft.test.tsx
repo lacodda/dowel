@@ -132,6 +132,23 @@ describe('stepDraft, while a save is out', () => {
     expect(escaped).toMatchObject({ draft: '120', failed: false })
   })
 
+  it('does not send the same words twice while they are on their way', () => {
+    // Tabbed back into the field and out of it before the answer came.
+    expect(sent([{ type: 'focus' }, { type: 'leave' }]).commits).toEqual(['128'])
+  })
+
+  it('sends the old value when it is typed back before the save lands', () => {
+    // The store is about to hold 128. Compared with the 120 it holds now,
+    // putting 120 back looked like no change, and the box went to 128.
+    const { state, commits } = sent([{ type: 'focus' }, { type: 'type', text: '120' }, { type: 'leave' }])
+    expect(commits).toEqual(['128', '120'])
+    // And once the answer is in, a change is again what differs from the store.
+    for (const settled of [{ type: 'saved' }, { type: 'refused', text: '128' }, { type: 'failed', text: '128' }] as const) {
+      const after = stepDraft(state, settled).state
+      expect(stepDraft(after, { type: 'leave' }).commit, settled.type).toBeNull()
+    }
+  })
+
   it('goes back to what is stored when the promise refuses', () => {
     const { state } = sent([{ type: 'refused', text: '128' }])
     expect(state).toMatchObject({ draft: '120', saving: false, failed: false })
