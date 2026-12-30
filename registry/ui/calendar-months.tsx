@@ -77,7 +77,7 @@ export function CalendarTurn({ to, className, ...props }: CalendarTurnProps) {
     >
       <svg viewBox="0 0 16 16" className="size-4" aria-hidden>
         <path
-          d={to === 'back' ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5'}
+          d={to === 'back' ? 'M10 3l-5 5 5 5' : 'M6 3l5 5-5 5'}
           fill="none"
           stroke="currentColor"
           strokeWidth="1.75"

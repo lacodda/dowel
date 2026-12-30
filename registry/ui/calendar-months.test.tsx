@@ -126,6 +126,37 @@ describe('CalendarMonths', () => {
     expect(pressedYear()).toBe('2024')
   })
 
+  it('goes to the ends of the year it is on, from the middle of it', async () => {
+    const user = userEvent.setup()
+    render(<Example autoFocus />)
+    await user.keyboard('{End}')
+    expect(cursor()).toBe('December 2026')
+    await user.keyboard('{ArrowLeft}{Home}')
+    expect(cursor()).toBe('January 2026')
+    expect(pressedYear()).toBe('2026')
+  })
+
+  it('keeps the month when the year is pressed', async () => {
+    const user = userEvent.setup()
+    render(<Example />)
+    await user.click(month('2024'))
+    expect(cursor()).toBe('September 2024')
+  })
+
+  it('points each way by the button that leads there', () => {
+    render(<Example />)
+    // A chevron goes to its middle point first, and that is where it points.
+    const towards = (name: string) => Number(month(name).querySelector('path')!.getAttribute('d')!.match(/l(-?\d+)/)![1])
+    expect(towards('2019 – 2023')).toBeLessThan(0)
+    expect(towards('2029 – 2033')).toBeGreaterThan(0)
+  })
+
+  it('shuts a month that ends the day before the bounds begin', () => {
+    render(<Example min="2026-09-01" max="2026-10-31" />)
+    const shut = (name: string) => month(name).getAttribute('aria-disabled')
+    expect(['August 2026', 'September 2026', 'October 2026', 'November 2026'].map(shut)).toEqual(['true', null, null, 'true'])
+  })
+
   it('leaves a key that is not its own to the page', () => {
     render(<Example />)
     const at = month('September 2026')
