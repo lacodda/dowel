@@ -138,24 +138,24 @@ export const drawerPopupVariants = cva(
  * that goes on and is given every press the panel does not take. */
 const drawerFrameVariants = cva('fixed inset-0 flex', {
   variants: {
-    page: {
-      still: '[z-index:var(--z-modal)]',
-      live: 'pointer-events-none [z-index:var(--z-floating)]',
+    live: {
+      false: '[z-index:var(--z-modal)]',
+      true: 'pointer-events-none [z-index:var(--z-floating)]',
     },
   },
-  defaultVariants: { page: 'still' },
+  defaultVariants: { live: false },
 })
 
 /** With the top of the window left alone, a side panel no longer runs from edge
  * to edge: it has a top edge and a corner, where a sheet has a ceiling. */
 const drawerTopVariants = cva('', {
-  variants: { side: { right: '', left: '', bottom: '' }, top: { flush: '', below: '' } },
+  variants: { side: { right: '', left: '', bottom: '' }, below: { true: '' } },
   compoundVariants: [
-    { side: 'right', top: 'below', className: 'rounded-tl-xl border-t' },
-    { side: 'left', top: 'below', className: 'rounded-tr-xl border-t' },
-    { side: 'bottom', top: 'below', className: 'max-h-full' },
+    { side: 'right', below: true, className: 'rounded-tl-xl border-t' },
+    { side: 'left', below: true, className: 'rounded-tr-xl border-t' },
+    { side: 'bottom', below: true, className: 'max-h-full' },
   ],
-  defaultVariants: { side: 'right', top: 'flush' },
+  defaultVariants: { side: 'right' },
 })
 
 /** What the root was told of the page behind, for the popup that draws it. */
@@ -239,15 +239,15 @@ export function DrawerPopup({
 }: DrawerPopupProps) {
   const portal = useRef<HTMLDivElement>(null)
   const live = useContext(LivePage)
-  const top = headroom === undefined ? 'flush' : 'below'
+  const below = headroom !== undefined
 
   return (
     <Base.Portal ref={portal} container={container}>
       {(backdrop ?? !live) && <DrawerBackdrop />}
-      <div className={drawerFrameVariants({ page: live ? 'live' : 'still' })} style={{ top: headroom }}>
+      <div className={drawerFrameVariants({ live })} style={{ top: headroom }}>
         <Base.Viewport className={drawerViewportVariants({ side })}>
           <Base.Popup
-            className={cn(drawerPopupVariants({ side, size }), drawerTopVariants({ side, top }), className)}
+            className={cn(drawerPopupVariants({ side, size }), drawerTopVariants({ side, below }), className)}
             // The dialog's rule: the body's first control, or the panel. Over
             // a page that goes on, the panel.
             initialFocus={() => (live ? portal.current!.querySelector<HTMLElement>('[role="dialog"]') : openingFocus(portal.current))}

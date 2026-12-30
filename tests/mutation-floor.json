@@ -66,6 +66,7 @@
   "registry/ui/copyable.tsx": 69.5,
   "registry/ui/date-picker.tsx": 97.1,
   "registry/ui/date-range-picker.tsx": 96.1,
+  "registry/ui/desktop-drop.tsx": 100,
   "registry/ui/dialog.tsx": 100,
   "registry/ui/diff-lines.tsx": 91.6,
   "registry/ui/diff-view.tsx": 66,
