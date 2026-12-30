@@ -10,7 +10,8 @@ const HELD: Record<string, { title: string; tone: string }[]> = {
     { title: 'Letters from the north', tone: 'var(--series-3)' },
     { title: 'Reading list, autumn', tone: 'var(--series-5)' },
   ],
-  '2026-09-17': [{ title: 'Spring sale', tone: 'var(--series-1)' }],
+  // The accent under the accent's own frame: the chosen day is still told.
+  '2026-09-17': [{ title: 'Spring sale', tone: 'var(--accent)' }],
   '2026-09-24': [
     { title: 'Three knots worth knowing', tone: 'var(--series-6)' },
     { title: 'A shelf in an hour', tone: 'var(--series-7)' },

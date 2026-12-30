@@ -320,11 +320,14 @@ export function Calendar({
                       >
                         {ground !== undefined && (
                           // A chosen day keeps its fill as a frame round the
-                          // ground, and so does a day inside a range. Its
-                          // colours are what it says, in a contrast theme too.
+                          // ground, with a line of the surface between them: the
+                          // ground may be of the accent itself, and the frame
+                          // would be nowhere. A day inside a range has a frame
+                          // too. The ground's colours are what it says, in a
+                          // contrast theme as well.
                           <span
                             aria-hidden
-                            className="absolute inset-0 overflow-hidden rounded-md forced-datum group-data-[selected]/day:inset-0.5 group-data-[selected]/day:rounded-sm group-data-[in-range]/day:inset-0.5 group-data-[in-range]/day:rounded-sm"
+                            className="absolute inset-0 overflow-hidden rounded-md forced-datum group-data-[selected]/day:inset-1 group-data-[selected]/day:rounded-xs group-data-[selected]/day:ring-2 group-data-[selected]/day:ring-raise group-data-[in-range]/day:inset-0.5 group-data-[in-range]/day:rounded-sm"
                           >
                             {ground}
                           </span>
