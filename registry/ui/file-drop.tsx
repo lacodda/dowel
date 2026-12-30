@@ -110,10 +110,10 @@ export interface FileDropProps {
   /** The `id` of the hidden file input, which the zone's label points at. A
    * generated one if omitted. */
   id?: string
-  /** Names the field for a screen reader, when there is no visible label. */
+  /** What the files are for, said to a screen reader before the zone's own
+   * words: "Attachments", then "Drop files here, or choose them". */
   'aria-label'?: string
-  /** The `id` of the element that names the field, when it is not the zone's
-   * own text. */
+  /** The `id` of the element that says it on screen, instead. */
   'aria-labelledby'?: string
   /** The `id` of the element that describes the field - the accepted types, the
    * size limit. */
@@ -123,30 +123,31 @@ export interface FileDropProps {
   desktop?: DesktopDrop
 }
 
+/** What an `accept` list names, one by one, as a browser reads it. */
+const entriesOf = (accept: string) =>
+  accept
+    .split(',')
+    .map((entry) => entry.trim().toLowerCase())
+    .filter(Boolean)
+
 /** Whether a path matches an `accept` list. Only its extensions can be: a
  * path carries no type. */
 function pathMatchesAccept(path: string, accept: string | undefined): boolean {
   if (!accept) return true
   const name = path.toLowerCase()
-  return accept
-    .split(',')
-    .map((entry) => entry.trim().toLowerCase())
-    .some((entry) => entry.startsWith('.') && name.endsWith(entry))
+  return entriesOf(accept).some((entry) => entry.startsWith('.') && name.endsWith(entry))
 }
 
 /** Whether a file matches an `accept` list. Handles the three forms the
  * attribute takes: an extension, a full type, and a wildcard type. */
 function matchesAccept(file: File, accept: string | undefined): boolean {
   if (!accept) return true
-  return accept
-    .split(',')
-    .map((entry) => entry.trim().toLowerCase())
-    .filter(Boolean)
-    .some((entry) => {
-      if (entry.startsWith('.')) return file.name.toLowerCase().endsWith(entry)
-      if (entry.endsWith('/*')) return file.type.toLowerCase().startsWith(entry.slice(0, -1))
-      return file.type.toLowerCase() === entry
-    })
+  const [name, type] = [file.name.toLowerCase(), file.type.toLowerCase()]
+  return entriesOf(accept).some((entry) => {
+    if (entry.startsWith('.')) return name.endsWith(entry)
+    if (entry.endsWith('/*')) return type.startsWith(entry.slice(0, -1))
+    return type === entry
+  })
 }
 
 export function FileDrop({
@@ -167,6 +168,14 @@ export function FileDrop({
   const zoneRef = useRef<HTMLDivElement>(null)
   const generatedId = useId()
   const inputId = id ?? generatedId
+  const wordsId = `${generatedId}-words`
+
+  /* The name is what the product calls the field and then the words on the
+   * zone. A name in place of the words is one nobody can see: whoever steers
+   * by voice says "choose them", and nothing on the page is called that
+   * (WCAG 2.5.3). The control points at itself for its own `aria-label`. */
+  const lead = aria['aria-labelledby'] ?? (aria['aria-label'] && inputId)
+  const named = { ...aria, 'aria-labelledby': lead && `${lead} ${wordsId}` }
 
   /* Nested elements each fire their own enter and leave as the pointer crosses
    * them, so a boolean would flicker while the pointer moves across the zone's
@@ -239,10 +248,7 @@ export function FileDrop({
         event.preventDefault()
         setDepth((d) => d + 1)
       }}
-      onDragLeave={(event) => {
-        event.preventDefault()
-        setDepth((d) => Math.max(0, d - 1))
-      }}
+      onDragLeave={() => setDepth((d) => Math.max(0, d - 1))}
       // Without preventing this, the browser opens the dropped file instead,
       // and the page the reader was filling in is simply gone.
       onDragOver={(event) => event.preventDefault()}
@@ -264,16 +270,18 @@ export function FileDrop({
           type="button"
           id={inputId}
           disabled={disabled}
-          {...aria}
+          {...named}
           onClick={() => void openPicker()}
           // Its focus is drawn on the zone, as the input's is.
           className="block w-full outline-none not-disabled:cursor-pointer"
         >
-          {children}
+          <span id={wordsId} className="contents">
+            {children}
+          </span>
         </button>
       ) : (
         <>
-          <label htmlFor={inputId} className={cn('block', !disabled && 'cursor-pointer')}>
+          <label id={wordsId} htmlFor={inputId} className={cn('block', !disabled && 'cursor-pointer')}>
             {children}
           </label>
           <input
@@ -283,7 +291,7 @@ export function FileDrop({
             accept={accept}
             multiple={multiple}
             disabled={disabled}
-            {...aria}
+            {...named}
             onChange={(event) => {
               take(event.target.files)
               // Cleared so that choosing the same file twice in a row still fires

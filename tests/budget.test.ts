@@ -130,11 +130,12 @@ describe('what a primitive weighs', () => {
     /* Raised in v1.2 by the desktop path: a Tauri window takes a drop before
      * the page, so the zone also hears the window's drag by position. */
     'file-drop': {
-      ceiling: 5376,
+      ceiling: 5504,
       because:
         "two ways a drop arrives - the page's own events and the window's, by position - " +
         'under one set of filters and one lit state. Split, the accept list would be read ' +
-        'in two files, and a zone on the desktop would light by one rule and take by another',
+        'in two files, and a zone on the desktop would light by one rule and take by another. ' +
+        'And a name made of the label and the words on the zone, for whoever steers by voice',
     },
     tier: {
       ceiling: 8704,

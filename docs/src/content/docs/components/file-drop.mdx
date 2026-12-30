@@ -39,6 +39,10 @@ unfocusable, the label stops reaching it, and the field becomes mouse-only. The
 native input is also what the operating system's picker attaches to and what a
 screen reader announces as a file field.
 
+**Its name is your label and then the words on it**: "Attachments, drop files
+here, or choose them". The label alone would hide the words a sighted reader
+goes by, and whoever steers by voice says those: "click choose them".
+
 **Rejected files are reported, not swallowed.** A file dropped and silently
 ignored looks like a broken page. `onReject` hands back each file with a
 reason — `type`, `size` or `count` — and you turn that into a sentence, in your

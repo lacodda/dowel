@@ -71,6 +71,92 @@ describe('FileDrop', () => {
     expect(onFiles).toHaveBeenCalled()
   })
 
+  it('reads each entry of accept the way the browser does, by a name or by a type', () => {
+    // The picker is filtered by the browser; a drop is filtered here, and the
+    // two have to agree about what the list means.
+    const taken = (accept: string, dropped: File) => {
+      const onFiles = vi.fn()
+      const { container, unmount } = render(
+        <FileDrop onFiles={onFiles} accept={accept} aria-label="Attachments">
+          Drop here
+        </FileDrop>,
+      )
+      fireEvent.drop(container.firstElementChild!, dropWith([dropped]))
+      unmount()
+      return onFiles.mock.calls.length === 1
+    }
+    const png = file('scan.png', 'image/png')
+
+    expect(taken('image/*', png)).toBe(true)
+    expect(taken('image/*', file('clip.mp4', 'video/mp4'))).toBe(false)
+    expect(taken('image/png', png)).toBe(true)
+    expect(taken('image/png', file('scan.jpg', 'image/jpeg'))).toBe(false)
+    expect(taken('.png', png)).toBe(true)
+    // By the end of the name, not by its type: a page saved under the wrong
+    // extension is still not a picture.
+    expect(taken('.png', file('scan.png.html', 'image/png'))).toBe(false)
+    // Written by hand: spaces, capitals, a comma too many.
+    expect(taken(' .PDF , IMAGE/PNG,', png)).toBe(true)
+    expect(taken(' .PDF , IMAGE/PNG,', file('Report.pdf', ''))).toBe(true)
+    // The comma too many lets nothing in: a file the system has no type for
+    // carries the empty one.
+    expect(taken('.pdf,', file('LICENSE', ''))).toBe(false)
+  })
+
+  it('takes a file of exactly the limit, and says nothing of a refusal there was not', () => {
+    const onFiles = vi.fn()
+    const onReject = vi.fn()
+    const { container, rerender } = render(
+      <FileDrop onFiles={onFiles} onReject={onReject} maxSize={5} aria-label="Attachments">
+        Drop here
+      </FileDrop>,
+    )
+    fireEvent.drop(container.firstElementChild!, dropWith([file('five.txt', 'text/plain', 5)]))
+    expect(onFiles).toHaveBeenCalledTimes(1)
+    expect(onReject).not.toHaveBeenCalled()
+
+    // And a refusal nobody asked to hear about is not an error.
+    rerender(
+      <FileDrop onFiles={onFiles} maxSize={5} aria-label="Attachments">
+        Drop here
+      </FileDrop>,
+    )
+    fireEvent.drop(container.firstElementChild!, dropWith([file('six.txt', 'text/plain', 6)]))
+    expect(onFiles).toHaveBeenCalledTimes(1)
+  })
+
+  it('goes dark once it has taken a drop', () => {
+    const { container } = render(
+      <FileDrop onFiles={vi.fn()} aria-label="Attachments">
+        Drop here
+      </FileDrop>,
+    )
+    const zone = container.firstElementChild!
+    fireEvent.dragEnter(zone)
+    expect(zone.className).toContain('bg-accent-soft')
+    // A drop is not followed by a leave.
+    fireEvent.drop(zone, dropWith([file('a.txt', 'text/plain')]))
+    expect(zone.className).not.toContain('bg-accent-soft')
+  })
+
+  it('looks as closed as it is while disabled', () => {
+    const drawn = (disabled: boolean) => {
+      const { container, unmount } = render(
+        <FileDrop onFiles={vi.fn()} disabled={disabled} aria-label="Attachments">
+          Drop here
+        </FileDrop>,
+      )
+      const zone = container.firstElementChild!.className.split(/\s+/)
+      const label = screen.getByText('Drop here').className.split(/\s+/)
+      unmount()
+      return { zone, label }
+    }
+    expect(drawn(true).zone).toEqual(expect.arrayContaining(['pointer-events-none', 'opacity-50']))
+    expect(drawn(true).label).not.toContain('cursor-pointer')
+    expect(drawn(false).zone).not.toContain('opacity-50')
+    expect(drawn(false).label).toContain('cursor-pointer')
+  })
+
   it('refuses a file past the size limit', () => {
     const onFiles = vi.fn()
     const onReject = vi.fn()
@@ -145,8 +231,9 @@ describe('FileDrop', () => {
 
     // Without this the page is replaced by the dropped PDF, and the form the
     // reader was filling in is gone.
-    const over = fireEvent.dragOver(zone)
-    expect(over).toBe(false)
+    expect(fireEvent.dragEnter(zone)).toBe(false)
+    expect(fireEvent.dragOver(zone)).toBe(false)
+    expect(fireEvent.drop(zone, dropWith([]))).toBe(false)
   })
 
   it('takes nothing while disabled', () => {
@@ -172,6 +259,27 @@ describe('FileDrop', () => {
     expect(input.className).toContain('sr-only')
     input.focus()
     expect(document.activeElement).toBe(input)
+  })
+
+  it('is called by its name and then by the words on it', () => {
+    const control = (props: Partial<FileDropProps>) => {
+      const { container, unmount } = render(
+        <FileDrop onFiles={vi.fn()} {...props}>
+          Drop here
+        </FileDrop>,
+      )
+      const input = container.querySelector('input')!
+      // A file input has no role to be asked for by name, so the name is put
+      // together here: what it points at, itself included.
+      const said = (input.getAttribute('aria-labelledby')?.split(' ') ?? [input.labels![0]!.id]).map((id) =>
+        id === input.id ? input.getAttribute('aria-label') : document.getElementById(id)!.textContent,
+      )
+      unmount()
+      return said.join(' ')
+    }
+    expect(control({})).toBe('Drop here')
+    expect(control({ 'aria-label': 'Attachments' })).toBe('Attachments Drop here')
+    expect(control({ 'aria-label': 'Attachments', id: 'files' })).toBe('Attachments Drop here')
   })
 
   it('has no accessibility violations', async () => {
@@ -423,7 +531,7 @@ describe('FileDrop, on the desktop', () => {
       expect(container.querySelector('input')).toBeNull()
 
       await userEvent.tab()
-      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Attachments' }))
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Attachments Drop here' }))
       await userEvent.keyboard('{Enter}')
       // The filters are the zone's, whichever way the paths came.
       expect(onPaths).toHaveBeenCalledExactlyOnceWith(['/a/one.png'])
@@ -456,6 +564,20 @@ describe('FileDrop, on the desktop', () => {
       const pick = vi.fn().mockResolvedValue(null)
       render(zone(pick, { disabled: true }))
       expect((screen.getByRole('button') as HTMLButtonElement).disabled).toBe(true)
+    })
+
+    it('is called by the words on it as well as by its name', () => {
+      // A voice says what it sees.
+      const { rerender } = render(zone(vi.fn(), { 'aria-label': undefined }))
+      expect(screen.getByRole('button', { name: 'Drop here' })).toBeDefined()
+      expect(screen.getByRole('button').getAttribute('aria-labelledby')).toBeNull()
+      rerender(
+        <>
+          <h2 id="cover-heading">Cover</h2>
+          {zone(vi.fn(), { 'aria-label': undefined, 'aria-labelledby': 'cover-heading' })}
+        </>,
+      )
+      expect(screen.getByRole('button', { name: 'Cover Drop here' })).toBeDefined()
     })
 
     it('keeps its id, for a label that points at it', () => {

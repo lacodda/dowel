@@ -36,6 +36,10 @@ unfocusable, the label stops reaching it, and the field becomes mouse-only. The
 native input is also what the operating system's picker attaches to and what a
 screen reader announces as a file field.
 
+**Its name is your label and then the words on it**: "Attachments, drop files
+here, or choose them". The label alone would hide the words a sighted reader
+goes by, and whoever steers by voice says those: "click choose them".
+
 **Rejected files are reported, not swallowed.** A file dropped and silently
 ignored looks like a broken page. `onReject` hands back each file with a
 reason — `type`, `size` or `count` — and you turn that into a sentence, in your
@@ -108,7 +112,7 @@ defect in hand-written drop zones.
 | `children` | `ReactNode` |  | What the zone says. The product's words, in the product's language. |
 | `className` | `string` |  |  |
 | `id` | `string` |  | The `id` of the hidden file input, which the zone's label points at. A generated one if omitted. |
-| `aria-label` | `string` |  | Names the field for a screen reader, when there is no visible label. |
-| `aria-labelledby` | `string` |  | The `id` of the element that names the field, when it is not the zone's own text. |
+| `aria-label` | `string` |  | What the files are for, said to a screen reader before the zone's own words: "Attachments", then "Drop files here, or choose them". |
+| `aria-labelledby` | `string` |  | The `id` of the element that says it on screen, instead. |
 | `aria-describedby` | `string` |  | The `id` of the element that describes the field - the accepted types, the size limit. |
 | `desktop` | `DesktopDrop` |  | Drops from the desktop into a window that takes them before the page - Tauri's, with `dragDropEnabled`. `{ source: windowDrop, onPaths }`. |
