@@ -1,4 +1,4 @@
-# dowel 1.6.0
+# dowel 1.6.1
 
 The complete documentation of the lacodda line design system, generated from the same sources the site is built from.
 
@@ -27,7 +27,7 @@ the steps it has, what a component will and will not do for you.
 
 ## Status
 
-**v1.6.0.** The theme and its scales, an accent for each of the nineteen
+**v1.6.1.** The theme and its scales, an accent for each of the nineteen
 products of the line, [every colour of each resolved](/dowel/reference/palettes/)
 for a product that does not draw with a browser - as JSON and as a Rust
 module, from one generator - the line's
@@ -462,7 +462,10 @@ there the sum over your own content is yours to check:
 
 It closes by itself - an opaque surface, whatever the parameter says - for a
 reader who asked for more contrast or for less transparency, under forced
-colours, and on paper.
+colours, and on paper. And inside a `ScrollArea` with `fade` while it has
+something to fade: a `mask`, a `filter` or an `opacity` of your own around a
+glass panel takes the blur from it too, and what is behind shows through sharp.
+Put those on the panel's content, or keep the panel outside.
 
 ## The accent
 
@@ -10103,7 +10106,10 @@ required prop with no default, like every word in the set.
 where there is more to see, reading Base UI's overflow distances, so an edge
 already at its end stays sharp and a fade grows in as scrolling starts
 rather than switching on. A mask rather than a painted gradient, because a
-gradient would have to be the colour of whatever sits behind the area.
+gradient would have to be the colour of whatever sits behind the area. The
+mask is there only while the content overflows. Under one, a `glass` panel
+cannot blur what is behind it, so it turns opaque; while everything fits, it
+stays glass.
 
 **The height goes on the root, and so does a ceiling.** `className` sizes the
 area — `h-64`, `flex-1`, `max-h-80` — and the viewport is a flex item of the

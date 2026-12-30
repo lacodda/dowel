@@ -5,7 +5,7 @@
   "title": "CalendarMonths",
   "description": "The years in a row, the months of one of them under it. It is what the Calendar's title opens, and it stands on its own wherever the month is the answer: a period to plan, a month of a report, a jump in a feed.",
   "dependencies": [
-    "dowel-ui@^1.6.0"
+    "dowel-ui@^1.6.1"
   ],
   "registryDependencies": [
     "https://lacodda.github.io/dowel/r/calendar-math.json"

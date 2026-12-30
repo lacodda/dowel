@@ -5004,6 +5004,19 @@
   ],
   "scroll-area": [
     {
+      "version": "1.6.1",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "scroll-area",
+          "breaking": false,
+          "summary": "mask only what overflows and close the glass under it",
+          "date": "2026-12-30",
+          "commit": "016798da05"
+        }
+      ]
+    },
+    {
       "version": "1.4.0",
       "changes": [
         {

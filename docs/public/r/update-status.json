@@ -5,7 +5,7 @@
   "title": "UpdateStatus",
   "description": "The top of a product's Updates screen, and the same in every product of the line: the name and the version in the face a version is read in, the day it came out, one line saying where it stands, when that was last checked, and the buttons under it.",
   "dependencies": [
-    "dowel-ui@^1.6.0"
+    "dowel-ui@^1.6.1"
   ],
   "registryDependencies": [
     "https://lacodda.github.io/dowel/r/spinner.json"

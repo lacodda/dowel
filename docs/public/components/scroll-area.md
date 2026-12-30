@@ -46,7 +46,10 @@ required prop with no default, like every word in the set.
 where there is more to see, reading Base UI's overflow distances, so an edge
 already at its end stays sharp and a fade grows in as scrolling starts
 rather than switching on. A mask rather than a painted gradient, because a
-gradient would have to be the colour of whatever sits behind the area.
+gradient would have to be the colour of whatever sits behind the area. The
+mask is there only while the content overflows. Under one, a `glass` panel
+cannot blur what is behind it, so it turns opaque; while everything fits, it
+stays glass.
 
 **The height goes on the root, and so does a ceiling.** `className` sizes the
 area — `h-64`, `flex-1`, `max-h-80` — and the viewport is a flex item of the
