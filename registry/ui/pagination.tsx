@@ -190,7 +190,9 @@ export function Pagination({
             aria-current={step === current ? 'page' : undefined}
             aria-label={labels.page(step)}
             onClick={() => onPageChange(step)}
-            className="tabular-nums"
+            // Every step has an edge under forced colours, so the current one
+            // takes the system's own selection there.
+            className="aria-[current=page]:forced-selected tabular-nums"
           >
             {step}
           </Button>
