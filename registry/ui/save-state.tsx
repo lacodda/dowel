@@ -83,8 +83,12 @@ type Retry =
       onRetry: () => void
       /** The button's words - "Try again". Required with `onRetry`. */
       retryLabel: string
+      /** The button's name for a screen reader, where several of these can
+       * stand on one screen - "Try again: Display name". It begins with
+       * `retryLabel`, so that saying what is seen still presses it. */
+      retryName?: string
     }
-  | { onRetry?: never; retryLabel?: never }
+  | { onRetry?: never; retryLabel?: never; retryName?: never }
 
 export type SaveStateProps = SaveStateOwnProps & Retry
 
@@ -116,11 +120,11 @@ export function SaveState({
   failedLabel,
   onRetry,
   retryLabel,
+  retryName,
   className,
 }: SaveStateProps) {
   // A failure with no words is the product's to announce, so it draws as idle.
   const shown = status === 'failed' && failedLabel === undefined ? 'idle' : status
-  const retry = shown === 'failed' && onRetry !== undefined
   const line = (
     <span
       aria-live="polite"
@@ -131,7 +135,7 @@ export function SaveState({
         // The words of a failure are in its colour, not the faint of a
         // background fact: this one asks the reader to do something.
         shown === 'failed' && 'text-bad',
-        !retry && className,
+        !onRetry && className,
       )}
     >
       {status === 'saving' && (
@@ -188,16 +192,20 @@ export function SaveState({
     </span>
   )
 
-  if (!retry) return line
+  if (!onRetry) return line
 
   // The button stands beside the live region rather than inside it: inside,
   // its words would be read out as part of every announcement the line makes.
+  // And the region is held by the same element before the failure and after:
+  // one that is put on the page together with its words is not announced.
   return (
     <span className={cn('inline-flex items-center gap-2', className)}>
       {line}
-      <Button variant="link" className="target-min text-xs" onClick={onRetry}>
-        {retryLabel}
-      </Button>
+      {shown === 'failed' && (
+        <Button variant="link" className="target-min text-xs" aria-label={retryName} onClick={onRetry}>
+          {retryLabel}
+        </Button>
+      )}
     </span>
   )
 }

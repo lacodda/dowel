@@ -126,6 +126,22 @@ describe('SaveState', () => {
     expect(onRetry).toHaveBeenCalledOnce()
   })
 
+  it('says the failure in the region that was there before it', () => {
+    // The retry used to bring a wrapper of its own, so React built a new
+    // region with the words already in it - and that is not announced.
+    const retry = { onRetry: () => {}, retryLabel: 'Try again' }
+    const { container, rerender } = render(<SaveState status="saving" savingLabel="Saving" failedLabel="Not saved" {...retry} />)
+    const region = container.querySelector('[aria-live]')
+    rerender(<SaveState status="failed" savingLabel="Saving" failedLabel="Not saved" {...retry} />)
+    expect(container.querySelector('[aria-live]')).toBe(region)
+    expect(region!.textContent).toBe('Not saved')
+  })
+
+  it('can name what is tried again, for a screen with several', () => {
+    render(<SaveState status="failed" failedLabel="Not saved" onRetry={() => {}} retryLabel="Try again" retryName="Try again: Email" />)
+    expect(screen.getByRole('button', { name: 'Try again: Email' }).textContent).toBe('Try again')
+  })
+
   it('offers no retry while nothing has failed', () => {
     render(<SaveState status="saved" savedLabel="Saved" onRetry={() => {}} retryLabel="Try again" />)
     expect(screen.queryByRole('button')).toBeNull()

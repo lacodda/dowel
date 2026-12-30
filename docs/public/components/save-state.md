@@ -53,7 +53,9 @@ A failure does not decay like the tick: it stays until the next save starts,
 because one that fades is one the reader missed. `onRetry` and `retryLabel`
 travel together, as [QueryState](/dowel/components/query-state/)'s do, and the
 button stands beside the live region rather than inside it, so its words are
-not read out with every announcement. **Without `failedLabel` a failure draws
+not read out with every announcement. Where several of these can stand on one
+screen, `retryName` says which one it is — "Try again: Display name" — to a
+reader who meets the button in a list of buttons. **Without `failedLabel` a failure draws
 nothing**, as it did before 1.2: a product that already says its failures in a
 toast keeps one announcement, not two.
 
@@ -79,6 +81,7 @@ The indicator itself.
 | --- | --- | --- | --- |
 | `onRetry` (with `retryLabel`) | `() => void` |  | Try the failed save again: a button beside the words of a failure. |
 | `retryLabel` (with `onRetry`) | `string` |  | The button's words - "Try again". Required with `onRetry`. |
+| `retryName` | `string` |  | The button's name for a screen reader, where several of these can stand on one screen - "Try again: Display name". It begins with `retryLabel`, so that saying what is seen still presses it. |
 | `status` (required) | `idle \| saving \| saved \| failed` |  | What to show. Usually from `useSaveStatus`. |
 | `savingLabel` | `ReactNode` |  | What to say while saving. The product's word, in the product's language. |
 | `savedLabel` | `ReactNode` |  | What to say once it is saved. |
