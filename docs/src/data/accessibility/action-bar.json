@@ -59,6 +59,12 @@
         "4.1.2"
       ]
     },
+    "avoid-inline-spacing": {
+      "help": "Inline text spacing must be adjustable with custom stylesheets",
+      "criteria": [
+        "1.4.12"
+      ]
+    },
     "button-name": {
       "help": "Buttons must have discernible text",
       "criteria": [
@@ -88,6 +94,13 @@
         "4.1.2"
       ]
     },
+    "scrollable-region-focusable": {
+      "help": "Scrollable region must have keyboard access",
+      "criteria": [
+        "2.1.1",
+        "2.1.3"
+      ]
+    },
     "tabindex": {
       "help": "Elements should not have tabindex greater than zero",
       "criteria": []
@@ -111,15 +124,19 @@
       "aria-roles",
       "aria-valid-attr",
       "aria-valid-attr-value",
+      "avoid-inline-spacing",
       "button-name",
       "color-contrast",
       "empty-heading",
       "link-name",
       "nested-interactive",
+      "scrollable-region-focusable",
       "tabindex",
       "target-size"
     ],
-    "incomplete": [],
+    "incomplete": [
+      "color-contrast"
+    ],
     "violations": []
   },
   "light": {
@@ -134,15 +151,19 @@
       "aria-roles",
       "aria-valid-attr",
       "aria-valid-attr-value",
+      "avoid-inline-spacing",
       "button-name",
       "color-contrast",
       "empty-heading",
       "link-name",
       "nested-interactive",
+      "scrollable-region-focusable",
       "tabindex",
       "target-size"
     ],
-    "incomplete": [],
+    "incomplete": [
+      "color-contrast"
+    ],
     "violations": []
   }
 }

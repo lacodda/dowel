@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import {
   composite,
   contrastFloor,
@@ -69,8 +69,14 @@ describe('the floor a pair has to clear', () => {
 })
 
 describe('what the theme promises', () => {
-  const normal = contrastPromises()
-  const more = contrastPromises('more')
+  // Before each test and not once beside them: the mutation run credits a line
+  // to the test that ran it, and what runs while the file is read is nobody's.
+  let normal: ContrastPromise[]
+  let more: ContrastPromise[]
+  beforeEach(() => {
+    normal = contrastPromises()
+    more = contrastPromises('more')
+  })
   const named = (list: ContrastPromise[]) => list.map(promiseName)
 
   it('promises body text at AAA on every ground, a selected row and a status included', () => {

@@ -39,7 +39,7 @@ a known gap rather than a fault of the product, and the way out is upstream: a
 label prop or a locale in Base UI. The command palette's input stands inside
 its popup, so it draws the button only while focus is trapped.
 
-Run by axe 4.14.1 against `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice`: 133 items of the stand, in two themes each; 47 rules applied, 13 WCAG criteria checked, 133 items with nothing owed.
+Run by axe 4.14.1 against `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice`: 134 items of the stand, in two themes each; 47 rules applied, 13 WCAG criteria checked, 134 items with nothing owed.
 
 ## Not yet passed
 
@@ -58,7 +58,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | --- | --- | --- | --- |
 | about-plate | 10 | `color-contrast` |  |
 | accordion | 19 |  |  |
-| action-bar | 17 |  |  |
+| action-bar | 19 | `color-contrast` |  |
 | activity-heatmap | 16 |  |  |
 | activity-legend | 4 |  |  |
 | activity-weeks | 4 |  |  |
@@ -91,6 +91,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | copyable | 18 |  |  |
 | date-picker | 15 |  |  |
 | date-range-picker | 15 |  |  |
+| desktop-drop | 12 |  |  |
 | dialog | 12 |  |  |
 | diff-lines | 4 |  |  |
 | diff-view | 18 | `color-contrast` |  |
@@ -102,7 +103,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | error-boundary | 6 |  |  |
 | field-draft | 14 |  |  |
 | field | 24 |  |  |
-| file-drop | 13 |  |  |
+| file-drop | 16 |  |  |
 | filter-popover | 23 |  |  |
 | frame | 23 |  |  |
 | image | 14 |  |  |
@@ -127,7 +128,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | page-header | 16 |  |  |
 | page-size | 16 |  |  |
 | pagination | 12 | `label-content-name-mismatch` |  |
-| panel | 4 |  |  |
+| panel | 14 | `color-contrast` |  |
 | password-field | 17 |  |  |
 | popover | 12 |  |  |
 | preview-card | 5 |  |  |

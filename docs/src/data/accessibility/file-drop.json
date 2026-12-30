@@ -31,6 +31,12 @@
         "4.1.2"
       ]
     },
+    "button-name": {
+      "help": "Buttons must have discernible text",
+      "criteria": [
+        "4.1.2"
+      ]
+    },
     "color-contrast": {
       "help": "Elements must meet minimum color contrast ratio thresholds",
       "criteria": [
@@ -59,6 +65,12 @@
         "4.1.2"
       ]
     },
+    "label-content-name-mismatch": {
+      "help": "Elements must have their visible text as part of their accessible name",
+      "criteria": [
+        "2.5.3"
+      ]
+    },
     "label-title-only": {
       "help": "Form elements should have a visible label",
       "criteria": []
@@ -67,6 +79,12 @@
       "help": "Links must have discernible text",
       "criteria": [
         "2.4.4",
+        "4.1.2"
+      ]
+    },
+    "nested-interactive": {
+      "help": "Interactive controls must not be nested",
+      "criteria": [
         "4.1.2"
       ]
     },
@@ -84,13 +102,16 @@
       "aria-prohibited-attr",
       "aria-valid-attr",
       "aria-valid-attr-value",
+      "button-name",
       "color-contrast",
       "duplicate-id-aria",
       "empty-heading",
       "form-field-multiple-labels",
       "label",
+      "label-content-name-mismatch",
       "label-title-only",
       "link-name",
+      "nested-interactive",
       "target-size"
     ],
     "incomplete": [],
@@ -103,13 +124,16 @@
       "aria-prohibited-attr",
       "aria-valid-attr",
       "aria-valid-attr-value",
+      "button-name",
       "color-contrast",
       "duplicate-id-aria",
       "empty-heading",
       "form-field-multiple-labels",
       "label",
+      "label-content-name-mismatch",
       "label-title-only",
       "link-name",
+      "nested-interactive",
       "target-size"
     ],
     "incomplete": [],
