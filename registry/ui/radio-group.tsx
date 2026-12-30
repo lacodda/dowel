@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { Radio as Base } from '@base-ui/react/radio'
 import { RadioGroup as BaseGroup } from '@base-ui/react/radio-group'
 import { cva, type VariantProps } from 'class-variance-authority'
@@ -21,6 +21,9 @@ import { cn } from 'dowel-ui'
  * The dot is drawn rather than native, for the same reason as the tick in
  * Checkbox: a real `<input type=radio>` cannot be styled without
  * `appearance: none`, and after that the dot has to be drawn anyway.
+ *
+ * `RadioCard` is the same radio where a word is not enough to choose by: a
+ * title, a line of what comes of it, and the whole card to press.
  */
 
 export interface RadioGroupProps {
@@ -44,6 +47,8 @@ export interface RadioGroupProps {
   orientation?: VariantProps<typeof radioGroupVariants>['orientation']
   /** The accessible name of the group, when no visible label names it. */
   'aria-label'?: string
+  /** The id of a heading that names the group, when it stands outside a Field. */
+  'aria-labelledby'?: string
   className?: string
 }
 
@@ -70,6 +75,20 @@ export function RadioGroup({ children, orientation, className, ...props }: Radio
   )
 }
 
+/** The ring, as every radio draws it. */
+const dotClasses = [
+  'flex size-4 shrink-0 items-center justify-center rounded-full border border-edge bg-transparent',
+  'transition-colors',
+  'not-data-[disabled]:hover:border-accent',
+  'data-[checked]:border-accent',
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+  // Base UI's state, not `:disabled`: the dot is a `<span>`, which the
+  // pseudo-class never matches - a bare disabled radio looked enabled.
+  'data-[disabled]:cursor-not-allowed',
+]
+
+const Dot = () => <Base.Indicator className="size-2 rounded-full bg-accent forced-fill" render={<span />} />
+
 export interface RadioProps {
   /** What the group's `value` becomes when this radio is chosen. */
   value: string
@@ -90,20 +109,13 @@ export function Radio({ value, children, disabled, 'aria-label': ariaLabel, clas
       disabled={disabled}
       aria-label={ariaLabel}
       className={cn(
-        'flex size-4 shrink-0 items-center justify-center rounded-full border border-edge bg-transparent',
-        'transition-colors',
-        'not-data-[disabled]:hover:border-accent',
-        'data-[checked]:border-accent',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-        // Base UI's state, not `:disabled`: the dot is a `<span>`, which the
-        // pseudo-class never matches - a bare disabled radio looked enabled.
-        'data-[disabled]:cursor-not-allowed',
+        dotClasses,
         // Alone, the dot is the whole control: it dims itself, and the
         // caller's classes are its own. With words the label does both.
         children === undefined && cn('data-[disabled]:opacity-50', className),
       )}
     >
-      <Base.Indicator className="size-2 rounded-full bg-accent forced-fill" render={<span />} />
+      <Dot />
     </Base.Root>
   )
 
@@ -119,6 +131,59 @@ export function Radio({ value, children, disabled, 'aria-label': ariaLabel, clas
     >
       {dot}
       {children}
+    </label>
+  )
+}
+
+export interface RadioCardProps {
+  /** What the group's `value` becomes when this card is chosen. */
+  value: string
+  /** What is chosen, in a word or two. The radio's name. */
+  title: ReactNode
+  /** What comes of choosing it, in a line. The radio's description. */
+  children?: ReactNode
+  /** Disables this card alone; it dims as a whole. */
+  disabled?: boolean
+  className?: string
+}
+
+/** One of a few, where each needs a line to be chosen by: how a product is
+ * updated, who may read a page. The card is the target, and the dot in it is
+ * the radio. */
+export function RadioCard({ value, title, children, disabled, className }: RadioCardProps) {
+  const id = useId()
+  return (
+    <label
+      className={cn(
+        'flex cursor-pointer items-start gap-2.5 rounded-md border border-line px-3 py-2.5 text-text',
+        'transition-colors hover:bg-soft',
+        'has-data-[checked]:border-accent has-data-[checked]:bg-accent-soft',
+        'has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50 has-[:disabled]:hover:bg-transparent',
+        className,
+      )}
+    >
+      <Base.Root
+        value={value}
+        disabled={disabled}
+        // The label holds both lines, and read as one name they are a sentence
+        // where a word was asked for.
+        aria-labelledby={`${id}-title`}
+        aria-describedby={children === undefined ? undefined : `${id}-hint`}
+        // Level with the first line of the text beside it.
+        className={cn(dotClasses, 'mt-0.5')}
+      >
+        <Dot />
+      </Base.Root>
+      <span className="flex min-w-0 flex-col">
+        <span id={`${id}-title`} className="font-semibold">
+          {title}
+        </span>
+        {children === undefined ? null : (
+          <span id={`${id}-hint`} className="text-sm text-dim">
+            {children}
+          </span>
+        )}
+      </span>
     </label>
   )
 }

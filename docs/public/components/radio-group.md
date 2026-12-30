@@ -6,7 +6,7 @@ FENCE0
 
 See it live on the stand: https://lacodda.github.io/dowel/stand/#radio-group
 
-A column of options, a row of them, and a disabled group.
+A column of options, a row of them, cards, and a disabled group.
 
 ## Notes
 
@@ -43,10 +43,33 @@ so the dot stands alone; `aria-label` says which row it picks:
 <Radio value={plan.id} aria-label={plan.name} />
 ```
 
+## Cards
+
+Where a word is not enough to choose by, `RadioCard` gives the option a title
+and a line of what comes of it:
+
+```tsx
+<RadioGroup aria-label="Who may read it" value={access} onValueChange={setAccess}>
+  <RadioCard value="me" title="Only me">
+    It is listed nowhere, and a link to it opens nothing.
+  </RadioCard>
+  <RadioCard value="link" title="Whoever has the link">
+    Listed nowhere, and read without signing in.
+  </RadioCard>
+</RadioGroup>
+```
+
+The whole card is the target. The title is the radio's name and the line under
+it its description: read as one name, the two are a sentence where a word was
+asked for. Three or four of them is a screen of choices; for more, the lines are
+a page of their own.
+
+## Its name
+
 Name the group. It is the question the options answer, and without it a reader
 hears three values and no subject:
 
- FENCE3
+ FENCE4
 
 ## Props
 
@@ -64,6 +87,7 @@ hears three values and no subject:
 | `name` | `string` |  | The field name submitted with a form. |
 | `orientation` | `horizontal \| vertical \| null` |  | Lay the options out in a row. For two or three short ones; a column is the default because it stays readable as labels grow. |
 | `aria-label` | `string` |  | The accessible name of the group, when no visible label names it. |
+| `aria-labelledby` | `string` |  | The id of a heading that names the group, when it stands outside a Field. |
 | `className` | `string` |  |  |
 
 ### `Radio`
@@ -74,4 +98,16 @@ hears three values and no subject:
 | `children` | `ReactNode` |  | The words next to the dot. Omit only where the option is already on screen beside it - a row of a table - and give `aria-label` instead. |
 | `disabled` | `boolean` |  | Disables this radio alone; the label dims with it. |
 | `aria-label` | `string` |  | The accessible name, for a radio with no `children`. |
+| `className` | `string` |  |  |
+
+### `RadioCard`
+
+One of a few, where each needs a line to be chosen by: how a product is updated, who may read a page. The card is the target, and the dot in it is the radio.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` (required) | `string` |  | What the group's `value` becomes when this card is chosen. |
+| `title` (required) | `ReactNode` |  | What is chosen, in a word or two. The radio's name. |
+| `children` | `ReactNode` |  | What comes of choosing it, in a line. The radio's description. |
+| `disabled` | `boolean` |  | Disables this card alone; it dims as a whole. |
 | `className` | `string` |  |  |

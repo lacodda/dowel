@@ -1,6 +1,6 @@
 import { Row } from '../row'
 import { Field } from '../../../registry/ui/field'
-import { Radio, RadioGroup } from '../../../registry/ui/radio-group'
+import { Radio, RadioCard, RadioGroup } from '../../../registry/ui/radio-group'
 
 export function RadioGroupSection() {
   return (
@@ -28,6 +28,20 @@ export function RadioGroupSection() {
             <Radio value="ripe">Ripe</Radio>
           </RadioGroup>
         </Field>
+      </Row>
+
+      <Row label="cards, where a word is not enough to choose by">
+        <RadioGroup aria-label="Who may read it" defaultValue="link" className="w-full max-w-md">
+          <RadioCard value="me" title="Only me">
+            It is listed nowhere, and a link to it opens nothing.
+          </RadioCard>
+          <RadioCard value="link" title="Whoever has the link">
+            Listed nowhere, and read without signing in.
+          </RadioCard>
+          <RadioCard value="all" title="Everyone" disabled>
+            Listed on the first page. Turned off by the owner of the library.
+          </RadioCard>
+        </RadioGroup>
       </Row>
 
       <Row label="without words, for a table cell - the last one disabled">

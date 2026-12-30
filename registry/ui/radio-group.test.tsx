@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
 import { inkOf } from '../../tests/compile'
-import { Radio, RadioGroup } from './radio-group'
+import { Radio, RadioCard, RadioGroup } from './radio-group'
 
 /*
  * RadioGroup.
@@ -149,5 +149,38 @@ describe('RadioGroup', () => {
 
   it('passes axe', async () => {
     await expectNoA11yViolations(<Example />)
+  })
+})
+
+describe('RadioCard', () => {
+  const cards = (onValueChange?: (value: string) => void) => (
+    <RadioGroup aria-label="Who may read it" defaultValue="me" onValueChange={onValueChange}>
+      <RadioCard value="me" title="Only me">
+        It is listed nowhere.
+      </RadioCard>
+      <RadioCard value="link" title="Whoever has the link" className="rounded-none" />
+      <RadioCard value="all" title="Everyone" disabled>
+        Listed on the first page.
+      </RadioCard>
+    </RadioGroup>
+  )
+
+  it('is named by its title and described by its line', async () => {
+    await expectNoA11yViolations(cards())
+    expect(screen.getByRole('radio', { name: 'Only me', description: 'It is listed nowhere.' })).toBeDefined()
+    const bare = screen.getByRole('radio', { name: 'Whoever has the link' })
+    expect(bare.hasAttribute('aria-describedby')).toBe(false)
+    expect(bare.closest('label')!.className).toContain('rounded-none')
+    expect(bare.closest('label')!.className).not.toContain('rounded-md')
+  })
+
+  it('is chosen by a press anywhere on it, and not when disabled', async () => {
+    const onValueChange = vi.fn()
+    render(cards(onValueChange))
+    await userEvent.click(screen.getByText('Listed on the first page.'))
+    expect(onValueChange).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByText('Whoever has the link'))
+    expect(onValueChange.mock.calls.map(([value]) => value as string)).toEqual(['link'])
+    expect(screen.getByRole('radio', { name: 'Whoever has the link' }).getAttribute('aria-checked')).toBe('true')
   })
 })

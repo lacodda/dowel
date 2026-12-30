@@ -9,7 +9,7 @@ import Stand from '../../../components/Stand.astro'
 $ npx shadcn@latest add https://lacodda.github.io/dowel/r/radio-group.json
 ```
 
-<Stand component="radio-group" caption="A column of options, a row of them, and a disabled group." />
+<Stand component="radio-group" caption="A column of options, a row of them, cards, and a disabled group." />
 
 ## Notes
 
@@ -46,10 +46,34 @@ so the dot stands alone; `aria-label` says which row it picks:
 <Radio value={plan.id} aria-label={plan.name} />
 ```
 
+## Cards
+
+Where a word is not enough to choose by, `RadioCard` gives the option a title
+and a line of what comes of it:
+
+```tsx
+<RadioGroup aria-label="Who may read it" value={access} onValueChange={setAccess}>
+  <RadioCard value="me" title="Only me">
+    It is listed nowhere, and a link to it opens nothing.
+  </RadioCard>
+  <RadioCard value="link" title="Whoever has the link">
+    Listed nowhere, and read without signing in.
+  </RadioCard>
+</RadioGroup>
+```
+
+The whole card is the target. The title is the radio's name and the line under
+it its description: read as one name, the two are a sentence where a word was
+asked for. Three or four of them is a screen of choices; for more, the lines are
+a page of their own.
+
+## Its name
+
 Name the group. It is the question the options answer, and without it a reader
 hears three values and no subject:
 
 ```tsx
 <RadioGroup aria-label="Ripeness">        {/* or */}
-<Field label="Ripeness"><RadioGroup>...   {/* named by the field */}
+<Field label="Ripeness"><RadioGroup>...   {/* named by the field, or */}
+<RadioGroup aria-labelledby="heading">    {/* by a heading outside one */}
 ```
