@@ -365,7 +365,8 @@
     "./registry.json",
     "./rust/*.rs",
     "./theme.css",
-    "./tokens.json"
+    "./tokens.json",
+    "./vite"
   ],
   "rules": [
     "no-arbitrary-scale",

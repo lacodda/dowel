@@ -74,10 +74,8 @@ const ALLOWED: Record<string, Record<string, string>> = {
       'a heatmap cell is a pixel of data, ten or twelve pixels across, not a control. The radius scale starts at 4, which rounds a cell that small towards a dot and turns a grid of days into a grid of beads',
   },
   splash: {
-    'text-[26px]':
-      "the product's name on the splash is the mark's wordmark, set to the mark above it - not text in the interface. The type scale stops at 21 because nothing on a working screen is larger; this is the one thing that is not on a working screen",
     'tracking-[0.02em]':
-      'the wordmark is tracked open the way the brand-line wordmarks are, and no interface text is: `tracking-caption` is for 10px capitals and would space a 26px name apart',
+      'the wordmark is tracked open the way the brand-line wordmarks are, and no interface text is: `tracking-caption` is for 10px capitals and would space a 21px name apart',
   },
 }
 

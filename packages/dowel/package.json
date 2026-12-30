@@ -50,6 +50,10 @@
       "import": "./dist/marks.js"
     },
     "./marks/*.svg": "./dist/marks/*.svg",
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js"
+    },
     "./theme.css": "./dist/theme.css",
     "./prose.css": "./dist/prose.css",
     "./tokens.json": "./dist/tokens.json",

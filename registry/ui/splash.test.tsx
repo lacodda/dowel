@@ -47,6 +47,24 @@ describe('Splash', () => {
     expect(screen.getByText('Ctrl+K finds anything.')).toBeDefined()
   })
 
+  it('holds a line it was given empty', () => {
+    // As tall as one with words: an empty `<p>` has no line box at all, and the
+    // picture would drop by a line when the words came.
+    const { container } = render(<Splash name="kilna" status="" tip="" />)
+    const lines = [...container.querySelectorAll('p')]
+    expect(lines.map((line) => line.textContent)).toEqual(['\u00a0', '\u00a0'])
+  })
+
+  it('takes the half the page drew off the page', () => {
+    const page = document.body.appendChild(document.createElement('div'))
+    page.id = 'splash'
+    const beside = document.body.appendChild(document.createElement('div'))
+    render(<Splash name="kilna" />)
+    expect(page.isConnected).toBe(false)
+    expect(beside.isConnected).toBe(true)
+    beside.remove()
+  })
+
   it('sweeps while busy, on the keyframes the theme carries', () => {
     const { container } = render(<Splash name="kilna" />)
     const bar = container.querySelector('[data-sweep]')!

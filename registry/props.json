@@ -6589,12 +6589,12 @@
           {
             "name": "status",
             "type": "string",
-            "description": "What the application is doing right now."
+            "description": "What the application is doing right now. An empty string holds the line's place for words that come later."
           },
           {
             "name": "tip",
             "type": "string",
-            "description": "One thing worth knowing while it does it."
+            "description": "One thing worth knowing while it does it. An empty string holds its place."
           },
           {
             "name": "busy",

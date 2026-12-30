@@ -134,17 +134,18 @@ describe('what the package ships', () => {
     expect(pkg.optionalDependencies).toBeUndefined()
   })
 
-  it('never reaches for the linter from what it ships', () => {
+  it('never reaches for the linter or the bundler from what it ships', () => {
     // With no dependency to resolve it through, a run-time import would fail
-    // in a product, and a type import would turn `dowel-ui/eslint` into an
-    // unresolved module wherever the package manager does not hoist it.
+    // in a product, and a type import would turn `dowel-ui/eslint` or
+    // `dowel-ui/vite` into an unresolved module wherever the package manager
+    // does not hoist it.
     const dist = resolve(root, 'packages/dowel/dist')
     expect(existsSync(dist), 'the package has not been built').toBe(true)
 
     const shipped = readdirSync(dist, { recursive: true, encoding: 'utf8' }).filter((file) => /\.(?:js|d\.ts)$/.test(file))
     expect(shipped.length).toBeGreaterThan(0)
     const reaching = shipped.filter((file) =>
-      /(?:from\s+|import\(\s*|require\(\s*)['"]eslint(?:\/[^'"]*)?['"]/.test(readFileSync(resolve(dist, file), 'utf8')),
+      /(?:from\s+|import\(\s*|require\(\s*)['"](?:eslint|vite)(?:\/[^'"]*)?['"]/.test(readFileSync(resolve(dist, file), 'utf8')),
     )
     expect(reaching).toEqual([])
   })
