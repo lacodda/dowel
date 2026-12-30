@@ -1006,6 +1006,14 @@
       "version": "1.6.0",
       "changes": [
         {
+          "type": "test",
+          "scope": "calendar",
+          "breaking": false,
+          "summary": "hold the ends of a year and which way a chevron points",
+          "date": "2026-12-30",
+          "commit": "92d3d697e9"
+        },
+        {
           "type": "fix",
           "scope": "calendar",
           "breaking": false,
