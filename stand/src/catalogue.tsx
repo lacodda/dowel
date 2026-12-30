@@ -114,6 +114,13 @@ import { AboutPlateSection } from './sections/about-plate'
 import { ProductSwitcherSection } from './sections/product-switcher'
 import { WindowFrameSection } from './sections/window-frame'
 import { SplashSection } from './sections/splash'
+import {
+  ChannelDialogSection,
+  ReleaseNotesSection,
+  UpdateChannelSection,
+  UpdateDialogSection,
+  UpdateStatusSection,
+} from './sections/update'
 import { AvatarSection } from './sections/avatar'
 import { StatusDotSection } from './sections/status-dot'
 import { TierSection } from './sections/tier'
@@ -321,6 +328,13 @@ export const sections: Section[] = [
   { id: 'product-switcher', title: 'ProductSwitcher', render: () => <ProductSwitcherSection /> },
   { id: 'window-frame', title: 'WindowFrame', render: () => <WindowFrameSection /> },
   { id: 'splash', title: 'Splash', render: () => <SplashSection /> },
+  /* A newer version of the product: what it brings, where this one stands, the
+   * press that puts it in, and which line of releases it comes from. */
+  { id: 'update-status', title: 'UpdateStatus', render: () => <UpdateStatusSection /> },
+  { id: 'release-notes', title: 'ReleaseNotes', render: () => <ReleaseNotesSection /> },
+  { id: 'update-dialog', title: 'UpdateDialog', render: () => <UpdateDialogSection /> },
+  { id: 'update-channel', title: 'UpdateChannel', render: () => <UpdateChannelSection /> },
+  { id: 'channel-dialog', title: 'ChannelDialog', render: () => <ChannelDialogSection /> },
   { id: 'avatar', title: 'Avatar', render: () => <AvatarSection /> },
   { id: 'status-dot', title: 'StatusDot', render: () => <StatusDotSection /> },
   { id: 'tier', title: 'Tier', render: () => <TierSection /> },

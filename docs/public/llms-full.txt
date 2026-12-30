@@ -32,7 +32,7 @@ products of the line, [every colour of each resolved](/dowel/reference/palettes/
 for a product that does not draw with a browser - as JSON and as a Rust
 module, from one generator - the line's
 [marks](/dowel/components/product-mark/) at the level their size calls for, and
-a hundred and twenty-two primitives, each with a page of its own on
+a hundred and twenty-seven primitives, each with a page of its own on
 [the stand](/dowel/stand/), which remembers the theme, the accent and the
 density you left it in, and measures the contrast of whichever you chose; each
 page ends with what axe found on it, in both themes, and the history of its
@@ -1013,7 +1013,7 @@ drawn in all nineteen.
 
 ## Primitive
 
-A single component: Button, Dialog, Select. A hundred and twenty-two of them.
+A single component: Button, Dialog, Select. A hundred and twenty-seven of them.
 
 A primitive is not a widget with options bolted on — its parts are exposed
 (`DialogPopup`, `DialogTitle`, `DialogActions`) rather than hidden behind props,
@@ -2873,6 +2873,93 @@ nothing to take back.
 | `aria-describedby` | `string` |  | Points the trigger at a hint or an error message. |
 | `aria-invalid` | `true \| false \| boolean` |  | Marks the trigger as holding a value that is not accepted. |
 | `className` | `string` |  | On the trigger. |
+
+---
+
+# ChannelDialog
+
+Source: https://lacodda.github.io/dowel/components/channel-dialog
+
+FENCE0 
+
+See it live on the stand: https://lacodda.github.io/dowel/stand/#channel-dialog
+
+Press the other card for the question each of them asks.
+
+## Usage
+
+```tsx
+const [asked, setAsked] = useState<Channel>()
+
+<UpdateChannel value={channel} onValueChange={setAsked} labels={…} />
+
+<ChannelDialog
+  open={asked === 'alpha'}
+  onOpenChange={() => setAsked(undefined)}
+  title="Move to the alpha channel?"
+  points={[
+    { icon: <Copy />, text: 'Before the first alpha the data is copied.' },
+    { icon: <Undo2 />, text: 'There is no going back to stable with the same data until 2.0.0 is out.' },
+    { icon: <TriangleAlert />, text: 'An alpha comes out early: something in it may not work.' },
+  ]}
+  copies={{ said: 'The copy is kept until you delete it', where: 'backups/before-alpha-20270114' }}
+  labels={{ stay: 'Stay on stable', go: 'Move to alpha' }}
+  pending={follow.isPending}
+  onGo={() => follow.mutate('alpha')}
+/>
+```
+
+## Notes
+
+**Going there and coming back are not the same question.** On the way to the
+early builds the choice is what somebody has just asked for, and the points are
+what they should know. On the way back the older version cannot open what the
+newer one has written:
+
+```tsx
+<ChannelDialog
+  title="Go back to stable?"
+  description="The stable version cannot read data the alpha has opened. There are two ways."
+  recommend="stay"
+  points={[
+    { icon: <Copy />, title: 'Open the copy of 14 January', text: 'What the alpha has now is kept beside it.' },
+    { icon: <Clock />, title: 'Stay on the alpha until 2.0.0', text: 'Nothing is lost.' },
+  ]}
+  labels={{ stay: 'Stay on the alpha', go: 'Open the copy and go back' }}
+  …
+/>
+```
+
+`recommend="stay"` makes staying the button that stands out and moves it to the
+end of the row, where the eye leaves the text. A point with a `title` is one of
+the ways out, and stands in a box of its own.
+
+**Either way it opens on the answer that changes nothing**, so an Enter already
+on its way does no harm.
+
+**`pending` holds the window** until the answer is written down: neither button
+takes a press and Escape does not close it. `error` says why it was not.
+
+**It is a dialog and not a [ConfirmDialog](/dowel/components/confirm-dialog/).**
+A press outside leaves everything as it was, which is one of its two answers.
+
+## Props
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `open` (required) | `boolean` |  | Whether it is being asked. |
+| `onOpenChange` (required) | `(open: boolean) => void` |  | Called with `false` by the answer that stays, by Escape and by a press outside. |
+| `title` (required) | `ReactNode` |  | "Move to the alpha channel?" |
+| `description` | `ReactNode` |  | Why it is asked at all, when the title does not say. |
+| `points` (required) | `readonly ChannelPoint[]` |  | What to know before going, or the ways out: an icon and a line each. |
+| `copies` | `{ said: ReactNode; where: ReactNode; }` |  | What is kept, and the path it is kept at. |
+| `footnote` | `ReactNode` |  | The last line, in small: what does not change. |
+| `labels` (required) | `{ stay: string; go: string; }` |  | The two answers. |
+| `onGo` (required) | `() => void` |  | The other answer was given. |
+| `recommend` | `go \| stay` | `'go'` | Which answer stands out. `stay` where going costs what is on the screen. |
+| `pending` | `boolean` | `false` | It is being done: neither answer is taken, and the window stays. |
+| `error` | `ReactNode` |  | Why it was not done. |
+| `container` | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot \| null> \| null` |  | Where to portal to, as `DialogPopup` takes it. |
 
 ---
 
@@ -8881,7 +8968,7 @@ FENCE0
 
 See it live on the stand: https://lacodda.github.io/dowel/stand/#radio-group
 
-A column of options, a row of them, and a disabled group.
+A column of options, a row of them, cards, and a disabled group.
 
 ## Notes
 
@@ -8918,10 +9005,33 @@ so the dot stands alone; `aria-label` says which row it picks:
 <Radio value={plan.id} aria-label={plan.name} />
 ```
 
+## Cards
+
+Where a word is not enough to choose by, `RadioCard` gives the option a title
+and a line of what comes of it:
+
+```tsx
+<RadioGroup aria-label="Who may read it" value={access} onValueChange={setAccess}>
+  <RadioCard value="me" title="Only me">
+    It is listed nowhere, and a link to it opens nothing.
+  </RadioCard>
+  <RadioCard value="link" title="Whoever has the link">
+    Listed nowhere, and read without signing in.
+  </RadioCard>
+</RadioGroup>
+```
+
+The whole card is the target. The title is the radio's name and the line under
+it its description: read as one name, the two are a sentence where a word was
+asked for. Three or four of them is a screen of choices; for more, the lines are
+a page of their own.
+
+## Its name
+
 Name the group. It is the question the options answer, and without it a reader
 hears three values and no subject:
 
- FENCE3
+ FENCE4
 
 ## Props
 
@@ -8939,6 +9049,7 @@ hears three values and no subject:
 | `name` | `string` |  | The field name submitted with a form. |
 | `orientation` | `horizontal \| vertical \| null` |  | Lay the options out in a row. For two or three short ones; a column is the default because it stays readable as labels grow. |
 | `aria-label` | `string` |  | The accessible name of the group, when no visible label names it. |
+| `aria-labelledby` | `string` |  | The id of a heading that names the group, when it stands outside a Field. |
 | `className` | `string` |  |  |
 
 ### `Radio`
@@ -8949,6 +9060,18 @@ hears three values and no subject:
 | `children` | `ReactNode` |  | The words next to the dot. Omit only where the option is already on screen beside it - a row of a table - and give `aria-label` instead. |
 | `disabled` | `boolean` |  | Disables this radio alone; the label dims with it. |
 | `aria-label` | `string` |  | The accessible name, for a radio with no `children`. |
+| `className` | `string` |  |  |
+
+### `RadioCard`
+
+One of a few, where each needs a line to be chosen by: how a product is updated, who may read a page. The card is the target, and the dot in it is the radio.
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` (required) | `string` |  | What the group's `value` becomes when this card is chosen. |
+| `title` (required) | `ReactNode` |  | What is chosen, in a word or two. The radio's name. |
+| `children` | `ReactNode` |  | What comes of choosing it, in a line. The radio's description. |
+| `disabled` | `boolean` |  | Disables this card alone; it dims as a whole. |
 | `className` | `string` |  |  |
 
 ---
@@ -9080,6 +9203,75 @@ reader can act on and which looks like a value; an empty `<time>` with no
 | `titleOptions` | `DateTimeFormatOptions` | `{ dateStyle: 'medium', timeStyle: 'short' }` | How the exact moment is written in the `title`. The application's own format by default. |
 
 And every prop of `TimeHTMLAttributes<HTMLTimeElement>` except `title`, passed on.
+
+---
+
+# ReleaseNotes
+
+Source: https://lacodda.github.io/dowel/components/release-notes
+
+FENCE0 
+
+See it live on the stand: https://lacodda.github.io/dowel/stand/#release-notes
+
+From one alpha to another with a stable release in between, and one step of the stable channel.
+
+## Usage
+
+```tsx
+const missed = missedReleases(releases, installed, offered)
+
+<ReleaseNotes
+  releases={missed.map((release) => ({
+    version: release.version,
+    meta: day(release.released),
+    children: <Markdown body={release.notes} />,
+  }))}
+/>
+```
+
+`lines` instead of `children` for notes kept as short sentences.
+
+## Notes
+
+**An update rarely takes somebody one version forward.** They open the product
+after three weeks, and a window with the notes of the newest release alone hides
+two others: the first thing they notice after the restart is the one nobody told
+them about.
+
+**The list does not scroll by itself.** On a page it is part of the page; in a
+dialog the body around it scrolls, as in
+[UpdateDialog](/dowel/components/update-dialog/).
+
+## What was missed
+
+`missedReleases(releases, installed, offered)` takes every release the product
+knows of — `{ version, released }` and whatever else is in it — and gives back
+the ones on the way, newest first.
+
+Two lines are released at once, the stable one and the early builds of the next
+major, so neither the number nor the day answers alone:
+
+| From | To | On the way |
+| --- | --- | --- |
+| `1.36.0` | `1.38.0` | `1.38.0`, `1.37.0` — and none of the alphas that came out meanwhile |
+| `2.0.0-alpha.2` | `2.0.0-alpha.3` | `2.0.0-alpha.3`, and `1.38.0`: a smaller number that came out in between |
+| `1.37.0` | `2.0.0-alpha.2` | `2.0.0-alpha.2`, and `2.0.0-alpha.1`: older by the day, and never in `1.37.0` |
+| `2.0.0-alpha.3` | `2.0.0` | `2.0.0` and the stable releases since — the alphas are in its own notes |
+
+Where a day is missing or cannot be read, the number decides.
+
+`compareVersions(a, b)` is the order SemVer gives — `1.10.0` after `1.9.0`,
+`2.0.0-alpha.10` after `2.0.0-alpha.9`, `2.0.0` after every alpha of it — and
+`isPrerelease(version)` says whether there is anything after the dash.
+
+## Props
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `releases` (required) | `readonly ReleaseNote[]` |  | Newest first, as `missedReleases` gives them. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | Where a version stands in the outline: `3` by default, under the title of the dialog or the section the notes are in. |
+| `className` | `string` |  |  |
 
 ---
 
@@ -12981,6 +13173,208 @@ And every prop of `HTMLAttributes<HTMLSpanElement>`, passed on.
 
 ---
 
+# UpdateChannel
+
+Source: https://lacodda.github.io/dowel/components/update-channel
+
+FENCE0 
+
+See it live on the stand: https://lacodda.github.io/dowel/stand/#update-channel
+
+On the stable channel, on the alpha, and while the answer is being written down.
+
+## Usage
+
+```tsx
+<UpdateChannel
+  value={channel}
+  onValueChange={follow}
+  labels={{
+    heading: 'Update channel',
+    stable: { title: 'Stable', hint: 'Finished versions only: fixes and small news.' },
+    alpha: { title: 'Alpha', hint: 'The next major while it is being built. Rough at times.' },
+  }}
+>
+  An update is put in only when you press the button.
+</UpdateChannel>
+```
+
+## Notes
+
+**Cards rather than a switch.** "Alpha: on" says nothing of what comes of it, and
+what comes of it — rawness, and data an older version cannot read — is the whole
+of the choice. The cards are [RadioGroup's](/dowel/components/radio-group/#cards).
+
+**The product holds the answer.** A press on the other card calls `onValueChange`
+and moves nothing by itself, so there is time to ask — with
+[ChannelDialog](/dowel/components/channel-dialog/) — and the card drawn as
+chosen is the one that is true while the question stands. A product whose alphas
+leave the data alone can write the answer down without asking.
+
+## Props
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `value` (required) | `stable \| alpha` |  | The channel in force. |
+| `onValueChange` (required) | `(channel: Channel) => void` |  | The other card was pressed. Nothing moves until `value` does. |
+| `disabled` | `boolean` |  | While the answer is being written down. |
+| `labels` (required) | `{ heading: string; stable: { title: ReactNode; hint: ReactNode; }; alpha: { title: ReactNode; hint: ReactNode; }; }` |  | The words: the choice's name, and a title and a line for each card. |
+| `children` | `ReactNode` |  | Under the cards: how an update is put in, and where it is turned off. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Where the heading stands in the page's outline: `2` by default. |
+| `className` | `string` |  |  |
+
+---
+
+# UpdateDialog
+
+Source: https://lacodda.github.io/dowel/components/update-dialog
+
+FENCE0 
+
+See it live on the stand: https://lacodda.github.io/dowel/stand/#update-dialog
+
+The offer and what follows a press, a failure, and a copy that does not replace itself. Press them.
+
+## Usage
+
+```tsx
+<UpdateDialog
+  open={open}
+  onOpenChange={setOpen}
+  title={`kilna ${offered.version}`}
+  description="A copy of every space is made first. Then kilna closes, updates and opens again."
+  releases={missedReleases(releases, installed, offered.version)}
+  warning={running > 0 ? `${running} things are going on, and will be stopped.` : undefined}
+  progress={
+    install.isPending || install.isSuccess
+      ? { said: 'Copying the data', amount: `${done} of ${whole}`, value: share * 100 }
+      : undefined
+  }
+  error={install.isError ? `kilna was not updated. ${cause(install.error)}` : undefined}
+  onUpdate={() => install.mutate()}
+  labels={{ notes: 'What is new', cancel: 'Cancel', update: 'Update and restart', updating: 'Updating…' }}
+/>
+```
+
+What puts the update in is the product's: the component draws the offer and says
+how far along it is.
+
+## Notes
+
+**It opens on itself, not on its button.** The first button in it restarts the
+product, and an Enter that was on its way somewhere else must not be the one
+that presses it.
+
+**Once begun, it cannot be shut.** While there is `progress`, Escape, a press
+outside and the missing Cancel all do nothing: closing the window would hide the
+restart rather than prevent it. Keep `progress` to the end — after a success the
+next thing that happens is that the product closes, and an offer flashing up in
+between reads as a failure.
+
+**What will be stopped is said before the press.** `warning` is a line above the
+buttons, not a second window after them.
+
+**The step is read out, the amount is not.** `said` is a live region and changes
+a few times; `amount` beside it changes with every megabyte. Leave `value` out
+when nobody knows how much is left.
+
+**A failure stays, with the button there again.** Whoever pressed may have
+looked away while it came down. It leaves when a second attempt begins.
+
+**A copy that does not replace itself** — installed by a package manager, or run
+from an archive — is given `action` in place of the button: a link to the
+download, or the command that updates it. Say why in `description`.
+
+## Props
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `open` (required) | `boolean` |  | Whether the offer is on the screen. |
+| `onOpenChange` (required) | `(open: boolean) => void` |  | Called with `false` by Cancel, by Escape and by a press outside - and not at all while there is `progress`. |
+| `title` (required) | `ReactNode` |  | What is offered: "kilna 1.38.0". |
+| `description` | `ReactNode` |  | What a press does, before it is made: "A copy is taken first. Then kilna closes, updates and opens again." |
+| `releases` (required) | `readonly ReleaseNote[]` |  | Every release on the way there, newest first: `missedReleases`. |
+| `warning` | `ReactNode` |  | What is going on and will be stopped by the restart. |
+| `progress` | `UpdateProgress` |  | Present from the press to the restart. |
+| `error` | `ReactNode` |  | Why it was not updated. |
+| `onUpdate` | `() => void` |  | Begin. |
+| `action` | `ReactNode` |  | In place of the update button, for a copy that does not replace itself: one put here by a package manager is given a link to it. |
+| `labels` (required) | `{ notes: string; cancel: string; update: string; updating: string; }` |  | The words of the window's own controls. |
+| `container` | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot \| null> \| null` |  | Where to portal to, as `DialogPopup` takes it. |
+
+---
+
+# UpdateStatus
+
+Source: https://lacodda.github.io/dowel/components/update-status
+
+FENCE0 
+
+See it live on the stand: https://lacodda.github.io/dowel/stand/#update-status
+
+The latest version, a newer one, a check under way and one that could not be made.
+
+## Usage
+
+```tsx
+<UpdateStatus
+  heading="Installed"
+  name="kilna"
+  version={version}
+  released={`released on ${day(released)}`}
+  state={check.isPending ? 'checking' : check.isError ? 'unknown' : newer ? 'newer' : 'latest'}
+  said={newer ? `Version ${newer.version} is out.` : 'This is the latest version.'}
+  checked={`Checked today at ${time(checkedAt)}.`}
+>
+  {newer && (
+    <Button variant="primary" onClick={() => setOpen(true)}>
+      What is new in {newer.version}
+    </Button>
+  )}
+  <Button onClick={check}>Check for updates</Button>
+</UpdateStatus>
+```
+
+It is the top of a product's Updates screen. Under it go the
+[channel](/dowel/components/update-channel/) and, on a press,
+[the window that puts the update in](/dowel/components/update-dialog/).
+
+## Notes
+
+**Four states, and one of them is usually missing.** A check that could not be
+made — offline, or the page of releases is down — is not "this is the latest
+version", and a product that says so to somebody three releases behind has told
+them to stop looking. `unknown` is that state, with a sign of its own; `checked`
+then says when the releases were last read.
+
+**The answer is read out where it was asked for.** The line is a live region
+from the start, so a press on "Check for updates" is answered without the focus
+going anywhere.
+
+**The words are the product's**, the day and the time included: dowel does not
+know the person's language.
+
+**One primary button, and only when there is something to do.** "What is new in
+1.38.0" leads to the window with the notes; the update itself is pressed there,
+under what it brings.
+
+## Props
+
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `heading` (required) | `string` |  | Over the version: "Installed". |
+| `name` (required) | `string` |  | The product's name, as it is written. |
+| `version` (required) | `string` |  | The version that is running. |
+| `released` | `ReactNode` |  | Beside it, in the product's words: when it came out. |
+| `state` (required) | `checking \| latest \| newer \| unknown` |  | What is known: `unknown` is a check that could not be made, which is not the same as having the newest. |
+| `said` (required) | `ReactNode` |  | The state in words: "This is the latest version." |
+| `checked` | `ReactNode` |  | When it was last checked, in words. |
+| `children` | `ReactNode` |  | The buttons: what is new, check again. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `2` | Where `heading` stands in the page's outline: `2` by default. |
+| `className` | `string` |  |  |
+
+---
+
 # VirtualGrid
 
 Source: https://lacodda.github.io/dowel/components/virtual-grid
@@ -16757,6 +17151,7 @@ project. Search by a name, by a word from what an item is for, or by a prop:
 - **Calendar** (`https://lacodda.github.io/dowel/r/calendar.json`): The sums live next door in `calendar-math`, which has no React in it; this is the grid that draws them and the keyboard that moves around it.
 - **CalendarMath** (`https://lacodda.github.io/dowel/r/calendar-math.json`): Split out of the Calendar because the size gate asked the right question: the file was two and a half times over its ceiling, and the reason was that it held two things - the sums, and the grid that draws them.
 - **CalendarPopover** (`https://lacodda.github.io/dowel/r/calendar-popover.json`): A field that opens a month: the trigger dressed as a field, with a calendar mark and the chosen value written out, and a popup holding the Calendar and, for a value that can be taken back, a button under the month.
+- **ChannelDialog** (`https://lacodda.github.io/dowel/r/channel-dialog.json`): Going to the early builds and coming back are not the same question.
 - **Checkbox** (`https://lacodda.github.io/dowel/r/checkbox.json`): The interesting part is the words. Exports `Checkbox`, `CheckboxGroup`.
 - **Chip** (`https://lacodda.github.io/dowel/r/chip.json`): A badge you can act on - taken away, or switched - and a row of them that switch together. Exports `Chip`, `ChipGroup`.
 - **CodeBlock** (`https://lacodda.github.io/dowel/r/code-block.json`): The frame around a piece of code is the same everywhere and is written again in every product: the scroll that must not wrap, the gutter of line numbers that must not be selectable, the copy button, the caption saying which file this is, and the marking of the lines the reader was sent here to look at.
@@ -16815,9 +17210,10 @@ project. Search by a name, by a word from what an item is for, or by a prop:
 - **Progress** (`https://lacodda.github.io/dowel/r/progress.json`): The distinction the component is built on, and the one products collapse:
  *   **determinate** - the fraction is known. The bar fills to it, and a reader   can tell how long is left.
 - **QueryState** (`https://lacodda.github.io/dowel/r/query-state.json`): Every list in every product writes the same ladder - loading, then failed, then nothing found, then the content - and writes it slightly differently each time.
-- **RadioGroup** (`https://lacodda.github.io/dowel/r/radio-group.json`): The rule for reaching for this rather than a Select is whether the options are worth the space: a handful of short choices read faster laid out than hidden behind a trigger, and each one becomes a target rather than a step. Exports `RadioGroup`, `Radio`.
+- **RadioGroup** (`https://lacodda.github.io/dowel/r/radio-group.json`): The rule for reaching for this rather than a Select is whether the options are worth the space: a handful of short choices read faster laid out than hidden behind a trigger, and each one becomes a target rather than a step. Exports `RadioGroup`, `Radio`, `RadioCard`.
 - **RatingScale** (`https://lacodda.github.io/dowel/r/rating-scale.json`): Generalised from kilna, where it is how a work is scored on each of its axes.
 - **RelativeTime** (`https://lacodda.github.io/dowel/r/relative-time.json`): The rule the component is built on: **relative time is a convenience, never the only copy of the fact.** "Last week" is quicker to read than a date and useless the moment the reader needs to say when something actually happened - and they cannot get it back, because the page has thrown it away.
+- **ReleaseNotes** (`https://lacodda.github.io/dowel/r/release-notes.json`): An update rarely takes somebody one version forward.
 - **ReorderableList** (`https://lacodda.github.io/dowel/r/reorderable-list.json`): The columns in a column picker, the stops of a dial, the roles of a profile. Exports `ReorderGrip`, `ReorderIndicator`.
 - **SaveState** (`https://lacodda.github.io/dowel/r/save-state.json`): The quiet line beside a field that saves itself: "saving…", then a tick that fades.
 - **SchemaCheck** (`https://lacodda.github.io/dowel/r/schema-check.json`): The other half of `schema-shape`: that file reads which fields there are, this one holds a value against them.
@@ -16860,6 +17256,9 @@ project. Search by a name, by a word from what an item is for, or by a prop:
 - **TreeRows** (`https://lacodda.github.io/dowel/r/tree-rows.json`): Split out of the TreeView for the reason `table-sort` and `calendar-math` were split out of their components: these are the sums, and the component is the thing that draws them.
 - **TreeView** (`https://lacodda.github.io/dowel/r/tree-view.json`): The shape products reach for and then get wrong in the same place every time.
 - **Truncate** (`https://lacodda.github.io/dowel/r/truncate.json`): Text that does not fit, cut with an ellipsis - and, importantly, still readable in full: the element carries its own text as a `title`, so hovering shows what was cut.
+- **UpdateChannel** (`https://lacodda.github.io/dowel/r/update-channel.json`): The stable one, or the early builds of the next major as well.
+- **UpdateDialog** (`https://lacodda.github.io/dowel/r/update-dialog.json`): One window from the offer to the restart.
+- **UpdateStatus** (`https://lacodda.github.io/dowel/r/update-status.json`): The top of a product's Updates screen, and the same in every product of the line: the name and the version in the face a version is read in, the day it came out, one line saying where it stands, when that was last checked, and the buttons under it.
 - **VirtualGrid** (`https://lacodda.github.io/dowel/r/virtual-grid.json`): Rows in columns, a hundred thousand of them, with one chosen: a commit graph, the entries of a disk, a log. Exports `VirtualGrid`, `VirtualGridCell`, `VirtualGridColumn`.
 - **VirtualList** (`https://lacodda.github.io/dowel/r/virtual-list.json`): The browser is fine with long lists until it is not: a hundred thousand `<div>`s is a layout the machine recomputes on every change, and the page stops responding while it does.
 - **WindowDrop** (`https://lacodda.github.io/dowel/r/window-drop.json`): With `dragDropEnabled` - Tauri's default on Windows - the window takes a drop from a folder before the page does.

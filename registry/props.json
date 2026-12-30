@@ -1095,6 +1095,90 @@
       }
     ]
   },
+  "channel-dialog": {
+    "dir": "ui",
+    "components": [
+      {
+        "name": "ChannelDialog",
+        "props": [
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": true,
+            "description": "Whether it is being asked."
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": true,
+            "description": "Called with `false` by the answer that stays, by Escape and by a press outside."
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": "\"Move to the alpha channel?\""
+          },
+          {
+            "name": "description",
+            "type": "ReactNode",
+            "description": "Why it is asked at all, when the title does not say."
+          },
+          {
+            "name": "points",
+            "type": "readonly ChannelPoint[]",
+            "required": true,
+            "description": "What to know before going, or the ways out: an icon and a line each."
+          },
+          {
+            "name": "copies",
+            "type": "{ said: ReactNode; where: ReactNode; }",
+            "description": "What is kept, and the path it is kept at."
+          },
+          {
+            "name": "footnote",
+            "type": "ReactNode",
+            "description": "The last line, in small: what does not change."
+          },
+          {
+            "name": "labels",
+            "type": "{ stay: string; go: string; }",
+            "required": true,
+            "description": "The two answers."
+          },
+          {
+            "name": "onGo",
+            "type": "() => void",
+            "required": true,
+            "description": "The other answer was given."
+          },
+          {
+            "name": "recommend",
+            "type": "go | stay",
+            "default": "'go'",
+            "description": "Which answer stands out. `stay` where going costs what is on the screen."
+          },
+          {
+            "name": "pending",
+            "type": "boolean",
+            "default": "false",
+            "description": "It is being done: neither answer is taken, and the window stays."
+          },
+          {
+            "name": "error",
+            "type": "ReactNode",
+            "description": "Why it was not done."
+          },
+          {
+            "name": "container",
+            "type": "HTMLElement | ShadowRoot | RefObject<HTMLElement | ShadowRoot | null> | null",
+            "description": "Where to portal to, as `DialogPopup` takes it."
+          }
+        ],
+        "inherits": []
+      }
+    ]
+  },
   "checkbox": {
     "dir": "ui",
     "components": [
@@ -5438,6 +5522,11 @@
             "description": "The accessible name of the group, when no visible label names it."
           },
           {
+            "name": "aria-labelledby",
+            "type": "string",
+            "description": "The id of a heading that names the group, when it stands outside a Field."
+          },
+          {
             "name": "className",
             "type": "string"
           }
@@ -5467,6 +5556,39 @@
             "name": "aria-label",
             "type": "string",
             "description": "The accessible name, for a radio with no `children`."
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "name": "RadioCard",
+        "description": "One of a few, where each needs a line to be chosen by: how a product is updated, who may read a page. The card is the target, and the dot in it is the radio.",
+        "props": [
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "description": "What the group's `value` becomes when this card is chosen."
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": "What is chosen, in a word or two. The radio's name."
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "What comes of choosing it, in a line. The radio's description."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "description": "Disables this card alone; it dims as a whole."
           },
           {
             "name": "className",
@@ -5572,6 +5694,33 @@
             ]
           }
         ]
+      }
+    ]
+  },
+  "release-notes": {
+    "dir": "ui",
+    "components": [
+      {
+        "name": "ReleaseNotes",
+        "props": [
+          {
+            "name": "releases",
+            "type": "readonly ReleaseNote[]",
+            "required": true,
+            "description": "Newest first, as `missedReleases` gives them."
+          },
+          {
+            "name": "level",
+            "type": "1 | 2 | 3 | 4 | 5 | 6",
+            "default": "3",
+            "description": "Where a version stands in the outline: `3` by default, under the title of the dialog or the section the notes are in."
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ],
+        "inherits": []
       }
     ]
   },
@@ -8155,6 +8304,197 @@
             "type": "HTMLAttributes<HTMLSpanElement>"
           }
         ]
+      }
+    ]
+  },
+  "update-channel": {
+    "dir": "ui",
+    "components": [
+      {
+        "name": "UpdateChannel",
+        "props": [
+          {
+            "name": "value",
+            "type": "stable | alpha",
+            "required": true,
+            "description": "The channel in force."
+          },
+          {
+            "name": "onValueChange",
+            "type": "(channel: Channel) => void",
+            "required": true,
+            "description": "The other card was pressed. Nothing moves until `value` does."
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "description": "While the answer is being written down."
+          },
+          {
+            "name": "labels",
+            "type": "{ heading: string; stable: { title: ReactNode; hint: ReactNode; }; alpha: { title: ReactNode; hint: ReactNode; }; }",
+            "required": true,
+            "description": "The words: the choice's name, and a title and a line for each card."
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "Under the cards: how an update is put in, and where it is turned off."
+          },
+          {
+            "name": "level",
+            "type": "1 | 2 | 3 | 4 | 5 | 6",
+            "default": "2",
+            "description": "Where the heading stands in the page's outline: `2` by default."
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ],
+        "inherits": []
+      }
+    ]
+  },
+  "update-dialog": {
+    "dir": "ui",
+    "components": [
+      {
+        "name": "UpdateDialog",
+        "props": [
+          {
+            "name": "open",
+            "type": "boolean",
+            "required": true,
+            "description": "Whether the offer is on the screen."
+          },
+          {
+            "name": "onOpenChange",
+            "type": "(open: boolean) => void",
+            "required": true,
+            "description": "Called with `false` by Cancel, by Escape and by a press outside - and not at all while there is `progress`."
+          },
+          {
+            "name": "title",
+            "type": "ReactNode",
+            "required": true,
+            "description": "What is offered: \"kilna 1.38.0\"."
+          },
+          {
+            "name": "description",
+            "type": "ReactNode",
+            "description": "What a press does, before it is made: \"A copy is taken first. Then kilna closes, updates and opens again.\""
+          },
+          {
+            "name": "releases",
+            "type": "readonly ReleaseNote[]",
+            "required": true,
+            "description": "Every release on the way there, newest first: `missedReleases`."
+          },
+          {
+            "name": "warning",
+            "type": "ReactNode",
+            "description": "What is going on and will be stopped by the restart."
+          },
+          {
+            "name": "progress",
+            "type": "UpdateProgress",
+            "description": "Present from the press to the restart."
+          },
+          {
+            "name": "error",
+            "type": "ReactNode",
+            "description": "Why it was not updated."
+          },
+          {
+            "name": "onUpdate",
+            "type": "() => void",
+            "description": "Begin."
+          },
+          {
+            "name": "action",
+            "type": "ReactNode",
+            "description": "In place of the update button, for a copy that does not replace itself: one put here by a package manager is given a link to it."
+          },
+          {
+            "name": "labels",
+            "type": "{ notes: string; cancel: string; update: string; updating: string; }",
+            "required": true,
+            "description": "The words of the window's own controls."
+          },
+          {
+            "name": "container",
+            "type": "HTMLElement | ShadowRoot | RefObject<HTMLElement | ShadowRoot | null> | null",
+            "description": "Where to portal to, as `DialogPopup` takes it."
+          }
+        ],
+        "inherits": []
+      }
+    ]
+  },
+  "update-status": {
+    "dir": "ui",
+    "components": [
+      {
+        "name": "UpdateStatus",
+        "props": [
+          {
+            "name": "heading",
+            "type": "string",
+            "required": true,
+            "description": "Over the version: \"Installed\"."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "description": "The product's name, as it is written."
+          },
+          {
+            "name": "version",
+            "type": "string",
+            "required": true,
+            "description": "The version that is running."
+          },
+          {
+            "name": "released",
+            "type": "ReactNode",
+            "description": "Beside it, in the product's words: when it came out."
+          },
+          {
+            "name": "state",
+            "type": "checking | latest | newer | unknown",
+            "required": true,
+            "description": "What is known: `unknown` is a check that could not be made, which is not the same as having the newest."
+          },
+          {
+            "name": "said",
+            "type": "ReactNode",
+            "required": true,
+            "description": "The state in words: \"This is the latest version.\""
+          },
+          {
+            "name": "checked",
+            "type": "ReactNode",
+            "description": "When it was last checked, in words."
+          },
+          {
+            "name": "children",
+            "type": "ReactNode",
+            "description": "The buttons: what is new, check again."
+          },
+          {
+            "name": "level",
+            "type": "1 | 2 | 3 | 4 | 5 | 6",
+            "default": "2",
+            "description": "Where `heading` stands in the page's outline: `2` by default."
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ],
+        "inherits": []
       }
     ]
   },

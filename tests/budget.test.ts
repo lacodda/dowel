@@ -53,6 +53,11 @@ describe('what a primitive weighs', () => {
    * below asks for, and the reason has to say why splitting it would be
    * worse than the size. */
   const RAISED: Record<string, { ceiling: number; because: string }> = {
+    'update-dialog': {
+      ceiling: 4608,
+      because:
+        'one window from the offer to the restart: the notes, what will be stopped, how far along it is and why it did not work. Two windows would be the thing this exists to avoid - an offer that closes on a press and leaves nobody to say what is being done',
+    },
     drawer: {
       ceiling: 4864,
       because:
@@ -762,6 +767,14 @@ describe('what a primitive drags in', () => {
     // Its own markup and a `<style>` of eight words for the sweep. No
     // dependency, because it runs before most of the application has loaded.
     splash: [],
+    // A list and the order of versions, which is SemVer's and thirty lines.
+    'release-notes': [],
+    // The ring is Spinner's, drawn without its live region: the line it
+    // stands in is one already.
+    'update-status': ['spinner'],
+    'update-dialog': ['button', 'dialog', 'progress', 'release-notes', 'scroll-area'],
+    'update-channel': ['radio-group'],
+    'channel-dialog': ['button', 'dialog'],
     // A span with pointer events and the hook that keeps widths. No library:
     // the arithmetic is one addition, and HTML5 drag-and-drop never reaches
     // the page in a desktop shell that takes file drops for itself.

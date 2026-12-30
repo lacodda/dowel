@@ -177,6 +177,59 @@ test.describe('confirm-dialog', () => {
   })
 })
 
+test.describe('update-dialog', () => {
+  const offer = (page: Page) => page.getByRole('button', { name: 'Offer the update' })
+  const popup = (page: Page) => page.getByRole('dialog', { name: 'kilna 2.0.0-alpha.3' })
+
+  test('holds the focus, and gives it back', async ({ page }) => {
+    await open(page, 'update-dialog')
+    await modalContract(page, offer(page), popup(page))
+  })
+
+  test('is not begun by an Enter on its way somewhere else, and is not shut once begun', async ({ page }) => {
+    await open(page, 'update-dialog')
+    await offer(page).focus()
+    await page.keyboard.press('Enter')
+    await expect(popup(page)).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('progressbar')).toBeHidden()
+
+    await page.getByRole('button', { name: 'Update and restart' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('progressbar')).toBeVisible()
+    await page.keyboard.press('Escape')
+    // Its button is the one that was pressed, and still has the focus.
+    await expect(page.getByRole('button', { name: 'Updating…' })).toBeFocused()
+    // The product closes at the end; the stand closes the window.
+    await expect(popup(page)).toBeHidden()
+  })
+})
+
+test.describe('channel-dialog', () => {
+  const ways = [
+    { on: 0, press: 'ArrowDown', asks: 'Move to the alpha channel?', stay: 'Stay on stable' },
+    { on: 1, press: 'ArrowUp', asks: 'Go back to stable?', stay: 'Stay on the alpha' },
+  ]
+  for (const { on, press, asks, stay } of ways) {
+    test(`"${asks}" opens on staying, holds the focus and gives it back`, async ({ page }) => {
+      await open(page, 'channel-dialog')
+      const cards = page.getByRole('radiogroup').nth(on)
+      const chosen = cards.getByRole('radio', { checked: true })
+      await chosen.focus()
+      const before = await chosen.getAttribute('aria-labelledby')
+      await page.keyboard.press(press)
+      const dialog = page.getByRole('dialog', { name: asks })
+      await expect(dialog.getByRole('button', { name: stay })).toBeFocused()
+      await staysInside(page, dialog, 'Tab', 5)
+      await staysInside(page, dialog, 'Shift+Tab', 5)
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
+      await expectFocusIn(cards)
+      expect(await chosen.getAttribute('aria-labelledby')).toBe(before)
+    })
+  }
+})
+
 test.describe('drawer', () => {
   test('holds the focus, and gives it back', async ({ page }) => {
     await open(page, 'drawer')

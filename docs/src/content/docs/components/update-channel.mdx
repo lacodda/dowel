@@ -1,0 +1,40 @@
+---
+title: UpdateChannel
+description: Which line of a product's releases this machine is given - the stable one, or the early builds of the next major too.
+---
+
+import Stand from '../../../components/Stand.astro'
+
+```console
+$ npx shadcn@latest add https://lacodda.github.io/dowel/r/update-channel.json
+```
+
+<Stand component="update-channel" caption="On the stable channel, on the alpha, and while the answer is being written down." />
+
+## Usage
+
+```tsx
+<UpdateChannel
+  value={channel}
+  onValueChange={follow}
+  labels={{
+    heading: 'Update channel',
+    stable: { title: 'Stable', hint: 'Finished versions only: fixes and small news.' },
+    alpha: { title: 'Alpha', hint: 'The next major while it is being built. Rough at times.' },
+  }}
+>
+  An update is put in only when you press the button.
+</UpdateChannel>
+```
+
+## Notes
+
+**Cards rather than a switch.** "Alpha: on" says nothing of what comes of it, and
+what comes of it — rawness, and data an older version cannot read — is the whole
+of the choice. The cards are [RadioGroup's](/dowel/components/radio-group/#cards).
+
+**The product holds the answer.** A press on the other card calls `onValueChange`
+and moves nothing by itself, so there is time to ask — with
+[ChannelDialog](/dowel/components/channel-dialog/) — and the card drawn as
+chosen is the one that is true while the question stands. A product whose alphas
+leave the data alone can write the answer down without asking.
