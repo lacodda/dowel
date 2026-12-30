@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.6.1] - 2026-12-30
+
+### Bug Fixes
+- Mask only what overflows and close the glass under it
+
+### Build
+- Regenerate the registry and llms for 1.6.1
+
+### Testing
+- Raise the mutation floors to v1.6.0
+
+### Where to look
+
+Take `scroll-area` again if you use `fade`. The mask now stands only while the
+content overflows, and never in print. A `glass` panel inside is blurred while
+everything fits and opaque while something does not; until now the content
+behind it showed through sharp.
+
 ## [1.6.0] - 2026-12-30
 
 ### Bug Fixes
