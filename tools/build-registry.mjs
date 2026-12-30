@@ -17,7 +17,8 @@
  * Output goes to the docs site, so the registry is served from the same place
  * as the documentation that explains it.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { deprecations } from '../packages/dowel/src/deprecated.ts'
@@ -532,13 +533,30 @@ const items = [themeItem, proseItem, ...accentItems, ...componentItems, ...block
  * targets the snapshot that has already shipped - and the work done in that
  * window is exactly the work that must not appear in it. v0.16 caught this:
  * four new components wrote themselves into the published v0.15 snapshot,
- * which is the one thing it promises never to do. An existing snapshot is now
+ * which is the one thing it promises never to do. A released snapshot is now
  * left alone.
+ *
+ * Released, and not merely there. Between the version bump and the tag it is
+ * still being made, and v1.6 went a day the other way: a build in the middle
+ * of the work had written it, every later one left it alone, and it would have
+ * shipped a component as it stood that morning. Until the minor has a tag it
+ * is written anew, and then never.
  */
 const [major, minor] = packageVersion.split('.')
 const snapshot = `v${major}.${minor}`
 const snapshotDir = resolve(outDir, snapshot)
-const snapshotExists = existsSync(snapshotDir)
+const snapshotKept = existsSync(snapshotDir) && isReleased(snapshot)
+
+/** Whether this minor is out. A checkout that has no tags at all, as the one
+ * that publishes, cannot tell - and then what is there stays as it is. */
+function isReleased(minorVersion) {
+  try {
+    const tags = execFileSync('git', ['tag', '--list', 'v*'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean)
+    return tags.length === 0 || tags.some((tag) => tag.startsWith(`${minorVersion}.`))
+  } catch {
+    return true
+  }
+}
 
 /** The same items with sibling names turned into URLs against one base. */
 function addressed(base) {
@@ -588,14 +606,16 @@ for (const row of itemRows(deprecations)) {
   writeFileSync(resolve(outDir, `${item.name}.json`), `${JSON.stringify(item, null, 2)}\n`)
 }
 
-/* The snapshot is written the first time this minor is built and never again.
+/* The snapshot is written until this minor is released and never again.
  * Re-running the build after a release must not touch what that release
- * served, and the check is presence rather than a comparison: a snapshot that
+ * served, and the check is the tag rather than a comparison: a snapshot that
  * differs from what shipped is not a snapshot to reconcile, it is one that
  * should never have been rewritten. */
-if (snapshotExists) {
-  console.log(`registry: ${snapshot} snapshot already exists, left untouched`)
+if (snapshotKept) {
+  console.log(`registry: ${snapshot} snapshot is released, left untouched`)
 } else {
+  // From nothing, so an item renamed on the way to the release leaves no file.
+  rmSync(snapshotDir, { recursive: true, force: true })
   write(snapshotDir, `${homepage}/r/${snapshot}`)
 }
 
@@ -624,4 +644,4 @@ writeFileSync(
   readFileSync(resolve(root, 'registry/history.json'), 'utf8').replace(/\r\n/g, '\n'),
 )
 
-console.log(`registry: ${items.length} items, ${snapshotExists ? `${snapshot} snapshot kept` : `plus the ${snapshot} snapshot`}`)
+console.log(`registry: ${items.length} items, ${snapshotKept ? `${snapshot} snapshot kept` : `plus the ${snapshot} snapshot`}`)
