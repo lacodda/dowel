@@ -242,7 +242,7 @@ describe('DatePicker, taking a date back', () => {
     // Not a button without words either: the days and the two month buttons
     // are all there is.
     const days = grid.querySelectorAll('button').length
-    expect(within(screen.getByRole('dialog')).getAllByRole('button')).toHaveLength(days + 2)
+    expect(within(screen.getByRole('dialog')).getAllByRole('button')).toHaveLength(days + 3)
   })
 
   it('hands nothing only to a handler that can take it', () => {

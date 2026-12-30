@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useLocale } from 'dowel-ui'
+import type { CalendarHold } from './calendar'
 import { CalendarPopover } from './calendar-popover'
 import { isIsoDate, type IsoDate } from './calendar-math'
 
@@ -34,7 +35,7 @@ export interface DateRange {
   end?: IsoDate
 }
 
-export interface DateRangePickerProps {
+export interface DateRangePickerProps extends CalendarHold {
   /** The chosen range. Either end may be absent: a start with no end is the range while it is half made. */
   value?: DateRange
   /** Called on both clicks, so a product sees the half-made range as well as the whole one. */
@@ -86,6 +87,7 @@ export function DateRangePicker({
   'aria-labelledby': labelledBy,
   'aria-describedby': describedBy,
   'aria-invalid': invalid,
+  ...hold
 }: DateRangePickerProps) {
   const [open, setOpen] = useState(false)
   const language = useLocale(locale)
@@ -136,6 +138,7 @@ export function DateRangePicker({
       aria-describedby={describedBy}
       aria-invalid={invalid}
       calendar={{
+        ...hold,
         value: range.start,
         rangeEnd: range.end,
         min,

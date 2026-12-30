@@ -9,7 +9,7 @@ import Stand from '../../../components/Stand.astro'
 $ npx shadcn@latest add https://lacodda.github.io/dowel/r/calendar.json
 ```
 
-<Stand component="calendar" caption="A month, one with bounds, and one showing a range." />
+<Stand component="calendar" caption="A month, one with bounds, one that shows what its days hold, and one showing a range." />
 
 ## Notes
 
@@ -47,6 +47,39 @@ dates on the way to the sixth.
 | `PageUp` `PageDown` | move a month |
 | `Home` `End` | the ends of the week |
 | `Enter` `Space` | choose the day under the cursor |
+
+**Its title opens the months.** A calendar that turns by its arrows is one
+press a month, and March two years back is thirty of them. The title is a
+button: [the months of any year](/dowel/components/calendar-months/) take the
+place of the days, in the same room, so a popup round it does not move. Choosing
+one goes there without choosing a day; Escape gives the days back, and only the
+next Escape closes the popup. `min` and `max` hold for the months too.
+
+**What the days hold is yours to show.** A date for a release picked in a month
+of bare numbers is picked blind. Three props say what stands on each day, and
+the pickers hand them through:
+
+```tsx
+<DatePicker
+  value={date}
+  onValueChange={setDate}
+  renderDay={(day) => taken[day] && <Cover of={taken[day]} />}
+  dayName={(day) => taken[day]?.title}
+  renderFoot={(day) => <p className="h-8 truncate">{taken[day]?.title ?? t('free')}</p>}
+  {...labels}
+/>
+```
+
+- `renderDay` is the ground of a day: a cover, a colour, a mark. The days grow
+  to be told by it and the number moves to a chip in the corner, legible over
+  any picture. Return nothing for a day with nothing.
+- `dayName` says the same after the date - "14 September 2026, Spring sale" -
+  for whoever cannot see the ground.
+- `renderFoot` is words under the month about the day under the pointer, or
+  under the cursor. It is not read out, since `dayName` was; and it needs a
+  height of its own, or the month moves under the pointer that asked.
+
+`renderMonth` and `monthName` do the same for the months behind the title.
 
 **Six rows, always.** A calendar that changes height between months is a popup
 that moves under the pointer.

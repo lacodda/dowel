@@ -38,6 +38,7 @@ Components are copied into a project with `npx shadcn add <url>` rather than imp
 - [Button](https://lacodda.github.io/dowel/components/button.md): The seven buttons the products of the line actually reach for, on the vocabulary rather than on raw values.
 - [Calendar](https://lacodda.github.io/dowel/components/calendar.md): A month of days, built on Intl rather than on a date library - and a value that is a string, never a Date.
 - [calendar-math](https://lacodda.github.io/dowel/components/calendar-math.md): The date arithmetic under the Calendar, importable on its own - strings in, strings out, no Date and no library.
+- [CalendarMonths](https://lacodda.github.io/dowel/components/calendar-months.md): A month of any year in two presses - the years in a row, the months of one of them under it. What the Calendar's title opens.
 - [CalendarPopover](https://lacodda.github.io/dowel/components/calendar-popover.md): A field that opens a month - the shell DatePicker and DateRangePicker are drawn in, and the one a product's own picker is drawn in too.
 - [ChannelDialog](https://lacodda.github.io/dowel/components/channel-dialog.md): The question asked before a product changes the line of releases it is updated from - on the way to the early builds, and on the way back.
 - [Checkbox](https://lacodda.github.io/dowel/components/checkbox.md): A box, its tick, and the words next to it - including the dash that means "some of these".

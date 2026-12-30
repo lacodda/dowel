@@ -67,3 +67,5 @@ a week, a month — is the same shell around its own arithmetic.
 | `aria-describedby` | `string` |  | Points the trigger at a hint or an error message. |
 | `aria-invalid` | `true \| false \| boolean` |  | Marks the trigger as holding a value that is not accepted. |
 | `className` | `string` |  |  |
+
+And every prop of `CalendarHold`, passed on.

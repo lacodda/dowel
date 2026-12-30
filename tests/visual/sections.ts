@@ -28,6 +28,7 @@ export const SECTIONS = [
   'password-field',
   'calendar-math',
   'calendar',
+  'calendar-months',
   'calendar-popover',
   'date-picker',
   'date-range-picker',

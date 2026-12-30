@@ -41,6 +41,43 @@ function Shell(props: Partial<CalendarPopoverProps>) {
   )
 }
 
+describe('the months, in the popup', () => {
+  it('gives one step back on Escape, and keeps the popup for the next', async () => {
+    const user = userEvent.setup()
+    render(<Shell />)
+    await user.click(screen.getByRole('button', { name: /^Release date/ }))
+    await user.click(await screen.findByRole('button', { name: 'September 2026' }))
+    await user.keyboard('{Escape}')
+    expect(screen.getByRole('dialog')).toBeDefined()
+    expect(screen.getByRole('grid')).toBeDefined()
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  })
+
+  it.each(['DatePicker', 'DateRangePicker'])('%s hands what the days hold to the month', async (picker) => {
+    const user = userEvent.setup()
+    const props = {
+      locale: 'en-GB',
+      placeholder: 'Pick a date',
+      'aria-label': 'Release date',
+      previousMonthLabel: 'Previous month',
+      nextMonthLabel: 'Next month',
+      dayName: (date: string) => (date === '2026-09-16' ? 'Newsletter' : undefined),
+      renderFoot: (date: string) => `About ${date}`,
+    }
+    render(
+      picker === 'DatePicker' ? (
+        <DatePicker value="2026-09-14" {...props} />
+      ) : (
+        <DateRangePicker value={{ start: '2026-09-14' }} {...props} />
+      ),
+    )
+    await user.click(screen.getByRole('button', { name: /^Release date/ }))
+    expect(await screen.findByRole('button', { name: '16 September 2026, Newsletter' })).toBeDefined()
+    expect(screen.getByText('About 2026-09-14')).toBeDefined()
+  })
+})
+
 describe('CalendarPopover', () => {
   it('is named by its label and then by what it shows', () => {
     // WCAG 2.5.3: someone saying to voice control what is on the button says

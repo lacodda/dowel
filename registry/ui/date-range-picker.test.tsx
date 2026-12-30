@@ -184,7 +184,7 @@ describe('DateRangePicker', () => {
     const grid = await screen.findByRole('grid')
     expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull()
     // Not a button without words either.
-    expect(within(screen.getByRole('dialog')).getAllByRole('button')).toHaveLength(grid.querySelectorAll('button').length + 2)
+    expect(within(screen.getByRole('dialog')).getAllByRole('button')).toHaveLength(grid.querySelectorAll('button').length + 3)
   })
 
   it('says when it is showing its placeholder, and reads a start that is no date as none', () => {

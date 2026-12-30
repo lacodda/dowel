@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { expectNoA11yViolations } from '../../tests/a11y'
-import { Calendar } from './calendar'
+import { Calendar, type CalendarProps } from './calendar'
 import {
   addDays,
   addMonths,
@@ -462,5 +462,169 @@ describe('the grid on screen', () => {
 
   it('passes axe', async () => {
     await expectNoA11yViolations(<Example value="2026-09-14" />)
+  })
+})
+
+describe('the months behind the title', () => {
+  const title = () => screen.getByRole('button', { name: 'September 2026' })
+
+  it('opens the months in place of the days, on the month shown', async () => {
+    const user = userEvent.setup()
+    render(<Example value="2026-09-14" />)
+    expect(title().getAttribute('aria-expanded')).toBe('false')
+    await user.click(title())
+    // Two buttons of one name now: the title, and the month it is on.
+    const [head, chosen] = screen.getAllByRole('button', { name: 'September 2026' })
+    expect(head!.getAttribute('aria-expanded')).toBe('true')
+    expect(document.activeElement).toBe(chosen)
+    // The days are out of the way of a reader and of the pointer, and hold the
+    // room, so the popup round them keeps its size.
+    expect(screen.queryByRole('grid')).toBeNull()
+    const days = screen.getByRole('grid', { hidden: true }).parentElement!
+    expect(days.className).toContain('invisible')
+    for (const name of ['Previous month', 'Next month']) {
+      expect(screen.getByRole('button', { name }).className).toContain('invisible')
+    }
+  })
+
+  it('goes to a far month and puts the reader on its first day', async () => {
+    const user = userEvent.setup()
+    const [onMonthChange, onValueChange] = [vi.fn(), vi.fn()]
+    render(
+      <Calendar
+        value="2026-09-14"
+        locale="en-GB"
+        aria-label="Choose a date"
+        previousMonthLabel="Previous month"
+        nextMonthLabel="Next month"
+        onMonthChange={onMonthChange}
+        onValueChange={onValueChange}
+      />,
+    )
+    await user.click(title())
+    await user.click(screen.getByRole('button', { name: '2024' }))
+    await user.click(screen.getByRole('button', { name: 'March 2024' }))
+    expect(onMonthChange.mock.calls).toEqual([['2024-03-01']])
+    // Going somewhere is not choosing a day there.
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(screen.getByRole('grid')).toBeDefined()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: '1 March 2024' }))
+    // And back to the chosen day, when its month is the one chosen.
+    await user.click(screen.getByRole('button', { name: 'March 2024' }))
+    await user.click(screen.getByRole('button', { name: '2026' }))
+    await user.click(screen.getByRole('button', { name: 'September 2026' }))
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: '14 September 2026' }))
+  })
+
+  it('gives the days back on Escape and on the title, and keeps the first from whatever is round it', async () => {
+    const user = userEvent.setup()
+    const outside = vi.fn()
+    document.addEventListener('keydown', outside)
+    render(<Example value="2026-09-14" />)
+    await user.click(title())
+    outside.mockClear()
+    await user.keyboard('{ArrowRight}{Escape}')
+    expect(screen.getByRole('grid')).toBeDefined()
+    expect(document.activeElement).toBe(title())
+    // The arrow went on up; the Escape stopped here, where it was used.
+    expect(outside.mock.calls.map(([event]) => event.key)).toEqual(['ArrowRight'])
+    await user.keyboard('{Escape}')
+    expect(outside.mock.calls.map(([event]) => event.key)).toEqual(['ArrowRight', 'Escape'])
+    document.removeEventListener('keydown', outside)
+
+    await user.click(title())
+    await user.click(screen.getAllByRole('button', { name: 'September 2026' })[0]!)
+    expect(screen.getByRole('grid')).toBeDefined()
+  })
+
+  it('holds the months to the calendar’s own bounds, and says what they hold', async () => {
+    const user = userEvent.setup()
+    render(<Example min="2026-09-08" max="2026-10-20" monthName={(month) => (month === '2026-10-01' ? '4 releases' : undefined)} />)
+    await user.click(title())
+    expect(screen.getByRole('button', { name: 'August 2026' }).getAttribute('aria-disabled')).toBe('true')
+    expect(screen.getByRole('button', { name: 'October 2026, 4 releases' }).getAttribute('aria-disabled')).toBeNull()
+    expect(screen.getByRole('button', { name: 'November 2026' }).getAttribute('aria-disabled')).toBe('true')
+  })
+
+  it('leaves the browser its own keys', () => {
+    render(<Example value="2026-09-14" />)
+    const day = screen.getByRole('button', { name: /^14 September 2026/ })
+    for (const held of [{ altKey: true }, { ctrlKey: true }, { metaKey: true }]) {
+      expect(fireEvent.keyDown(day, { key: 'ArrowLeft', ...held })).toBe(true)
+    }
+    expect(day.getAttribute('tabindex')).toBe('0')
+  })
+
+  it('passes axe with the months open', async () => {
+    const { container } = await expectNoA11yViolations(<Example value="2026-09-14" />, undefined, async () => {
+      fireEvent.click(title())
+    })
+    expect(container.querySelector('[data-month]')).not.toBeNull()
+  })
+})
+
+describe('what the days hold', () => {
+  const held: Record<string, string> = { '2026-09-14': 'Spring sale', '2026-09-16': 'Newsletter' }
+  const Held = (props: Partial<CalendarProps>) => (
+    <Example
+      renderDay={(date) => (held[date] ? <i data-ground={date} /> : undefined)}
+      dayName={(date) => held[date]}
+      renderFoot={(date) => <p>{held[date] ?? 'Free'}</p>}
+      {...props}
+    />
+  )
+  const day = (name: string) => screen.getByRole('button', { name })
+
+  it('draws the product’s ground under the number and says the product’s words after the date', () => {
+    render(<Held />)
+    const taken = day('16 September 2026, Newsletter')
+    expect(taken.querySelector('[data-ground="2026-09-16"]')).not.toBeNull()
+    // The number is still what the day shows; the ground is not read out.
+    expect(taken.querySelector('[data-ground]')!.closest('[aria-hidden]')).not.toBeNull()
+    expect(taken.textContent).toBe('16')
+    expect(taken.hasAttribute('data-held')).toBe(true)
+    // A day with nothing is a day as ever.
+    const free = day('15 September 2026')
+    expect(free.hasAttribute('data-held')).toBe(false)
+    expect(free.querySelector('[aria-hidden]')).toBeNull()
+  })
+
+  it('gives the days room for a ground only when there are grounds to draw', () => {
+    const { container, rerender } = render(<Held />)
+    const classes = () => ({ month: container.firstElementChild!.className, day: day('15 September 2026').className })
+    expect(classes().month).toContain('w-84')
+    expect(classes().day).toContain('h-11')
+    rerender(<Example />)
+    expect(classes().month).toContain('w-64')
+    expect(classes().day).toContain('h-8')
+  })
+
+  it('has the foot speak of the day under the pointer, and of the cursor without one', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Held value="2026-09-14" />)
+    expect(screen.getByText('Spring sale')).toBeDefined()
+    // For the eye: a reader heard it as the day's own name.
+    expect(screen.getByText('Spring sale').closest('[aria-hidden="true"]')).not.toBeNull()
+
+    await user.hover(day('16 September 2026, Newsletter'))
+    expect(screen.getByText('Newsletter')).toBeDefined()
+    await user.unhover(container.querySelector('[role="grid"]')!)
+    fireEvent.pointerLeave(container.querySelector('[role="grid"]')!)
+    expect(screen.getByText('Spring sale')).toBeDefined()
+
+    // The keyboard takes the word back from a pointer left lying on a day.
+    await user.hover(day('16 September 2026, Newsletter'))
+    day('14 September 2026, Spring sale').focus()
+    await user.keyboard('{ArrowRight}')
+    expect(screen.getByText('Free')).toBeDefined()
+  })
+
+  it('has no foot when nobody has words for one', () => {
+    const { container } = render(<Example />)
+    expect(container.querySelector('[role="grid"]')!.nextElementSibling).toBeNull()
+  })
+
+  it('passes axe', async () => {
+    await expectNoA11yViolations(<Held value="2026-09-14" />)
   })
 })

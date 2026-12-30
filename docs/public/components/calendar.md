@@ -6,7 +6,7 @@ FENCE0
 
 See it live on the stand: https://lacodda.github.io/dowel/stand/#calendar
 
-A month, one with bounds, and one showing a range.
+A month, one with bounds, one that shows what its days hold, and one showing a range.
 
 ## Notes
 
@@ -44,6 +44,39 @@ dates on the way to the sixth.
 | `Home` `End` | the ends of the week |
 | `Enter` `Space` | choose the day under the cursor |
 
+**Its title opens the months.** A calendar that turns by its arrows is one
+press a month, and March two years back is thirty of them. The title is a
+button: [the months of any year](/dowel/components/calendar-months/) take the
+place of the days, in the same room, so a popup round it does not move. Choosing
+one goes there without choosing a day; Escape gives the days back, and only the
+next Escape closes the popup. `min` and `max` hold for the months too.
+
+**What the days hold is yours to show.** A date for a release picked in a month
+of bare numbers is picked blind. Three props say what stands on each day, and
+the pickers hand them through:
+
+```tsx
+<DatePicker
+  value={date}
+  onValueChange={setDate}
+  renderDay={(day) => taken[day] && <Cover of={taken[day]} />}
+  dayName={(day) => taken[day]?.title}
+  renderFoot={(day) => <p className="h-8 truncate">{taken[day]?.title ?? t('free')}</p>}
+  {...labels}
+/>
+```
+
+- `renderDay` is the ground of a day: a cover, a colour, a mark. The days grow
+  to be told by it and the number moves to a chip in the corner, legible over
+  any picture. Return nothing for a day with nothing.
+- `dayName` says the same after the date - "14 September 2026, Spring sale" -
+  for whoever cannot see the ground.
+- `renderFoot` is words under the month about the day under the pointer, or
+  under the cursor. It is not read out, since `dayName` was; and it needs a
+  height of its own, or the month moves under the pointer that asked.
+
+`renderMonth` and `monthName` do the same for the months behind the title.
+
 **Six rows, always.** A calendar that changes height between months is a popup
 that moves under the pointer.
 
@@ -69,6 +102,9 @@ the string:
 
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
+| `renderDay` | `(date: string) => ReactNode` |  | The ground of a day: a picture, a colour, a mark of what is on it. The days grow to be told by it, and the number moves to its corner. For the eye alone, so say the same in `dayName`; nothing for a day with nothing. |
+| `dayName` | `(date: string) => string \| undefined` |  | Said after the date in the day's accessible name: "Spring sale, 2 more". |
+| `renderFoot` | `(date: string) => ReactNode` |  | Drawn under the days, about the one under the pointer or, without a pointer, under the cursor. Words, not controls: a reader is not told of it, having heard `dayName`. Give it a height of its own, or the month moves under the pointer that asked. |
 | `value` | `string` |  | The selected day, or `undefined` for none. |
 | `onValueChange` | `(value: string) => void` |  | Called with the day the reader chose. It fires on Enter and on a click, not on the arrows - those only move the cursor. |
 | `month` | `string` |  | Which month is shown. Uncontrolled unless given. |
@@ -82,3 +118,5 @@ the string:
 | `previousMonthLabel` (required) | `string` |  | Names the buttons that page the months. Required: they are icons, and an icon with no name is a button that announces nothing. |
 | `nextMonthLabel` (required) | `string` |  | Names the button that pages to the next month. Required, for the same reason as `previousMonthLabel`. |
 | `className` | `string` |  |  |
+
+And every prop of `CalendarMonthsHold`, passed on.

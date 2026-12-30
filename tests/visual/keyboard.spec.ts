@@ -374,6 +374,58 @@ test.describe('date-picker', () => {
   })
 })
 
+test.describe('calendar-months', () => {
+  test('reaches a month of another year without the pointer', async ({ page }) => {
+    await open(page, 'calendar-months')
+    const trigger = page.getByRole('button', { name: 'The month of the report' })
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    const popup = page.getByRole('dialog')
+    await expect(popup).toBeVisible()
+    await expect.poll(() => focusedText(page)).toBe('September')
+    await page.keyboard.press('PageUp')
+    await page.keyboard.press('PageUp')
+    await expect(popup.getByRole('button', { name: 'September 2024' })).toBeFocused()
+    // Down is a quarter, and out of the year into the next one.
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowDown')
+    await expect(popup.getByRole('button', { name: 'March 2025' })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(popup).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+  })
+
+  test('stands behind the title of a calendar, one Escape away from the days', async ({ page }) => {
+    await open(page, 'date-picker')
+    const trigger = page.getByRole('button', { name: /^Release date/ })
+    await trigger.focus()
+    await page.keyboard.press('Enter')
+    const popup = page.getByRole('dialog', { name: 'Release date' })
+    await expect.poll(() => focusedText(page)).toBe('14')
+    const was = await popup.boundingBox()
+    await page.keyboard.press('Shift+Tab')
+    await page.keyboard.press('Shift+Tab')
+    await expect(popup.getByRole('button', { expanded: false })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect.poll(() => focusedText(page)).toBe('September')
+    // The months take the room the days had: nothing moves under the reader.
+    expect(await popup.boundingBox()).toEqual(was)
+    await page.keyboard.press('Escape')
+    await expect(popup.getByRole('grid')).toBeVisible()
+    await expect(popup.getByRole('button', { expanded: false })).toBeFocused()
+
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('Enter')
+    // There, and on its first day; the date itself is still to be chosen.
+    await expect(popup.getByRole('button', { name: '1 October 2026', exact: true })).toBeFocused()
+    await expect(trigger).toContainText('14 September 2026')
+    await page.keyboard.press('Enter')
+    await expect(popup).toHaveCount(0)
+    await expect(trigger).toContainText('1 October 2026')
+  })
+})
+
 test.describe('calendar-popover', () => {
   test('opens a picker built on the shell on its day, and its own rule picks', async ({ page }) => {
     // The stand's week picker: the shell's focus and names, the product's

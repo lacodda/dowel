@@ -935,6 +935,80 @@
       }
     ]
   },
+  "calendar-months": {
+    "dir": "ui",
+    "components": [
+      {
+        "name": "CalendarTurn",
+        "description": "The button that turns a calendar, by whatever it turns: the Calendar's months, the years here. Its name is the caller's, since a chevron says only which way.",
+        "props": [
+          {
+            "name": "to",
+            "type": "back | on",
+            "required": true,
+            "description": "Which way it turns, and so which way its chevron points."
+          }
+        ],
+        "inherits": [
+          {
+            "kind": "react",
+            "type": "ButtonHTMLAttributes<HTMLButtonElement>"
+          }
+        ]
+      },
+      {
+        "name": "CalendarMonths",
+        "props": [
+          {
+            "name": "renderMonth",
+            "type": "(month: string) => ReactNode",
+            "description": "Drawn under the month's name: how many entries it holds, a dot. For the eye - say the same in `monthName`. Told the first day of the month."
+          },
+          {
+            "name": "monthName",
+            "type": "(month: string) => string | undefined",
+            "description": "Said after the month in its accessible name: \"12 releases\"."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "description": "The chosen month: any day of it, or `undefined` for none."
+          },
+          {
+            "name": "onValueChange",
+            "type": "(month: string) => void",
+            "description": "Told the first day of the month the reader chose, by a press or by Enter. The arrows only move the cursor."
+          },
+          {
+            "name": "min",
+            "type": "string",
+            "description": "The earliest day there is, inclusive. A month with no day inside the bounds cannot be chosen."
+          },
+          {
+            "name": "max",
+            "type": "string",
+            "description": "The latest day there is, inclusive. See `min`."
+          },
+          {
+            "name": "locale",
+            "type": "string",
+            "description": "Writes the names. The application's language by default - see `useLocale`."
+          },
+          {
+            "name": "autoFocus",
+            "type": "boolean",
+            "default": "false",
+            "description": "Put the focus on the month under the cursor when it mounts - for one that opens in a popup or in place of something."
+          },
+          {
+            "name": "className",
+            "type": "string"
+          }
+        ],
+        "inherits": []
+      }
+    ]
+  },
   "calendar-popover": {
     "dir": "ui",
     "components": [
@@ -1024,6 +1098,21 @@
         "name": "Calendar",
         "props": [
           {
+            "name": "renderDay",
+            "type": "(date: string) => ReactNode",
+            "description": "The ground of a day: a picture, a colour, a mark of what is on it. The days grow to be told by it, and the number moves to its corner. For the eye alone, so say the same in `dayName`; nothing for a day with nothing."
+          },
+          {
+            "name": "dayName",
+            "type": "(date: string) => string | undefined",
+            "description": "Said after the date in the day's accessible name: \"Spring sale, 2 more\"."
+          },
+          {
+            "name": "renderFoot",
+            "type": "(date: string) => ReactNode",
+            "description": "Drawn under the days, about the one under the pointer or, without a pointer, under the cursor. Words, not controls: a reader is not told of it, having heard `dayName`. Give it a height of its own, or the month moves under the pointer that asked."
+          },
+          {
             "name": "value",
             "type": "string",
             "description": "The selected day, or `undefined` for none."
@@ -1091,7 +1180,13 @@
             "type": "string"
           }
         ],
-        "inherits": []
+        "inherits": [
+          {
+            "kind": "dowel",
+            "item": "calendar-months",
+            "type": "CalendarMonthsHold"
+          }
+        ]
       }
     ]
   },
@@ -2540,7 +2635,13 @@
             "type": "string"
           }
         ],
-        "inherits": []
+        "inherits": [
+          {
+            "kind": "dowel",
+            "item": "calendar",
+            "type": "CalendarHold"
+          }
+        ]
       }
     ]
   },
@@ -2634,7 +2735,13 @@
             "type": "string"
           }
         ],
-        "inherits": []
+        "inherits": [
+          {
+            "kind": "dowel",
+            "item": "calendar",
+            "type": "CalendarHold"
+          }
+        ]
       }
     ]
   },

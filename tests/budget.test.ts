@@ -323,13 +323,21 @@ describe('what a primitive weighs', () => {
         'its words. A separate item for it would be a tab list with two ways of drawing a tab',
     },
     calendar: {
-      ceiling: 8192,
+      ceiling: 10880,
       because:
         'A month grid is three things that cannot be used apart: the header that pages ' +
         'months, the seven-by-six grid, and the keyboard that moves a cursor through it. ' +
-        'The arithmetic was already split out into `calendar-math`, which took it from ' +
-        '10.4 kB to 7.4 kB; splitting further would produce a header nobody can render ' +
-        'alone and a grid that cannot change month.',
+        'The arithmetic was already split out into `calendar-math`, and the choice of a month ' +
+        'and a year (v1.6) into `calendar-months`; what grew here is the day that shows what ' +
+        'it holds - a ground with the number on a chip over it, and a foot about the day ' +
+        'pointed at - which is drawn inside the grid or not at all.',
+    },
+    'calendar-months': {
+      ceiling: 6912,
+      because:
+        'The row of years and the months of one of them share the cursor: an arrow walks out ' +
+        'of a year and the row follows, a year pressed redraws the months. Apart, they are ' +
+        'two lists a product would have to keep in step itself, which is the thing this is for.',
     },
     /* Written in v0.34 from kilna's MonthGrid and DayCell, which were two files
      * in kilna and had to be: the cell took eighteen props from the grid. */
@@ -532,7 +540,9 @@ describe('what a primitive drags in', () => {
     'duration-field': ['input'],
     // The sums live next door with no React in them, which is what the size
     // gate asked for; this is the grid that draws them.
-    calendar: ['calendar-math'],
+    // The months are what its title opens, in place of the days.
+    calendar: ['calendar-math', 'calendar-months'],
+    'calendar-months': ['calendar-math'],
     // Pure functions and `Intl`, no React and no date library - which is the
     // whole reason it exists as a file of its own.
     'calendar-math': [],
@@ -543,8 +553,9 @@ describe('what a primitive drags in', () => {
     // The two pickers are the shell around their own arithmetic. Each carried
     // the popup shape until v1.4, both over the ceiling for it, and the focus
     // defect of v0.40 had to be fixed in each.
-    'date-picker': ['calendar-math', 'calendar-popover'],
-    'date-range-picker': ['calendar-math', 'calendar-popover'],
+    // `calendar` for the name of a type: what the days hold, handed through.
+    'date-picker': ['calendar', 'calendar-math', 'calendar-popover'],
+    'date-range-picker': ['calendar', 'calendar-math', 'calendar-popover'],
     // The month view: the Calendar's weeks and keys from `calendar-math`, the
     // overlay scrollbar for a day opened in place, and the line whose height
     // the fold is counted in.
