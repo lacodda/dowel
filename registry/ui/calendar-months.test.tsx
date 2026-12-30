@@ -165,6 +165,9 @@ describe('CalendarMonths', () => {
       />,
     )
     expect(month('September 2026, 12 releases').textContent).toBe('September12')
+    // Drawn for the eye alone: read as text of the button it would stand
+    // between the month and the year, which the name does not have so.
+    expect(month('September 2026, 12 releases').lastElementChild!.getAttribute('aria-hidden')).toBe('true')
     // A month with nothing keeps the line, so the names stand at one height.
     expect(month('August 2026').children).toHaveLength(2)
   })

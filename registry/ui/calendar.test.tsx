@@ -516,6 +516,15 @@ describe('the months behind the title', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: '14 September 2026' }))
   })
 
+  it('goes to the same month of another year', async () => {
+    const user = userEvent.setup()
+    render(<Calendar value="2026-09-14" locale="en-GB" aria-label="Choose a date" previousMonthLabel="Previous month" nextMonthLabel="Next month" />)
+    await user.click(title())
+    await user.click(screen.getByRole('button', { name: '2025' }))
+    await user.click(screen.getByRole('button', { name: 'September 2025' }))
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: '1 September 2025' }))
+  })
+
   it('gives the days back on Escape and on the title, and keeps the first from whatever is round it', async () => {
     const user = userEvent.setup()
     const outside = vi.fn()

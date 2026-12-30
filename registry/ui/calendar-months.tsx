@@ -235,8 +235,15 @@ export function CalendarMonths({
               <span className="block max-w-full truncate first-letter:uppercase">{write.month(month)}</span>
               {renderMonth !== undefined && (
                 // Its line is there when it is empty, or the names of a year
-                // would stand at two heights.
-                <span className="flex h-4 items-center text-2xs font-normal tabular-nums text-dim group-aria-pressed/month:text-inherit">{renderMonth(month)}</span>
+                // would stand at two heights. Hidden from the name, which says
+                // it in words: read as the button's own text, "February 14" is
+                // not in "February 2026, 14 entries" (WCAG 2.5.3).
+                <span
+                  aria-hidden
+                  className="flex h-4 items-center text-2xs font-normal tabular-nums text-dim group-aria-pressed/month:text-inherit"
+                >
+                  {renderMonth(month)}
+                </span>
               )}
             </button>
           )
