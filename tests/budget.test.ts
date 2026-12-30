@@ -58,6 +58,11 @@ describe('what a primitive weighs', () => {
       because:
         'one window from the offer to the restart: the notes, what will be stopped, how far along it is and why it did not work. Two windows would be the thing this exists to avoid - an offer that closes on a press and leaves nobody to say what is being done',
     },
+    'scroll-area': {
+      ceiling: 4352,
+      because:
+        'one bar, one fade and one way to be reached, for both axes; a third of the weight is the mask, whose four edges and the glass it closes (v1.6.1) are one condition written as classes, and a second file could only hold a copy of it',
+    },
     drawer: {
       ceiling: 6400,
       because:
