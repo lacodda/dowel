@@ -73,6 +73,39 @@ other:
 Left unmatched, the drawer slides in from one edge and is flicked away towards
 another.
 
+### Over a page that goes on
+
+A card over a map, a player over a feed: the page beside the sheet is where the
+next thing is picked, and a scrim would put it out of reach.
+
+```tsx
+<Drawer modal={false} open={star !== undefined} onOpenChange={(open) => !open && setStar(undefined)}>
+  <DrawerPopup side="bottom" headroom={searchBox.bottom}>
+    <DrawerGrip />
+    <DrawerHeader action={<DrawerClose render={<Button variant="icon" size="icon-sm" aria-label="Close" />}><X /></DrawerClose>}>
+      <DrawerTitle>{star.name}</DrawerTitle>
+    </DrawerHeader>
+    …
+  </DrawerPopup>
+</Drawer>
+```
+
+`modal={false}` on the root is all it takes. There is no scrim and no trap, a
+press beside the panel is the page's and closes nothing, the page scrolls, and
+the panel stands on the floating layer — under a dialog, not beside it. It opens
+with the focus on itself rather than on its first control: a card that opened by
+a press on a star should not answer with a ring round its close button. What
+closes it is a button of yours, Escape, or a swipe. A product that does want a
+press beside it to close it says `disablePointerDismissal={false}`.
+
+`headroom` is how much of the top of the window the panel leaves alone — the
+search box or the player a person still needs — in pixels or as a CSS length. A
+sheet then grows up to that line, in place of the ceiling its `size` gives; a
+side panel starts under it, with a corner of its own.
+
+`DrawerGrip` is the bar a bottom sheet is known by. It is a sign and not a
+control: a swipe starts anywhere on the panel, so give it a close button too.
+
 ## Notes
 
 **Base UI positions none of it.** Unlike Popover there is no positioner and no
@@ -87,7 +120,7 @@ The reason is that a drawer is dragged as well as animated: the popup carries a
 live `--drawer-swipe-movement-*` while a finger is on it, and the transform has
 to compose with that rather than replace it.
 
-**The page behind it is genuinely out of reach.** This is the half that gets
+**The page behind it is genuinely out of reach**, unless it was told not to be. This is the half that gets
 forgotten, because a drawer covers only one edge and the rest of the page looks
 usable. It is not — Base UI marks it inert, so Tab cannot walk off into a page
 the user cannot see they are editing.
@@ -118,9 +151,14 @@ anywhere in it.
 
 ### `Drawer`
 
-The root. Controlled with `open` and `onOpenChange`, or left to manage itself around a `DrawerTrigger`.
+The root. Controlled with `open` and `onOpenChange`, or left to manage itself around a `DrawerTrigger`. `modal={false}` leaves the page in reach: the panel closes by its own button, by Escape and by a swipe, and a press beside it is the page's - unless `disablePointerDismissal` says otherwise.
 
-Base UI's `Drawer.Root`, unchanged under dowel's name.
+| Prop | Type | Default | |
+| --- | --- | --- | --- |
+| `disablePointerDismissal` | `boolean` | `modal === false` | Whether to prevent the drawer from closing on outside presses. For non-modal drawers, this also prevents the drawer from closing when focus moves outside of it. |
+| `modal` | `trap-focus \| boolean` | `true` | Determines if the drawer enters a modal state when open. - `true`: user interaction is limited to just the drawer: focus is trapped, document page scroll is locked, and pointer interactions on outside elements are disabled. - `false`: user interaction with the rest of the document is allowed. - `'trap-focus'`: focus is trapped inside the drawer, but document page scroll is not locked and pointer interactions outside of it remain enabled. |
+
+And every prop of Base UI's `Drawer.Root`, passed on.
 
 ### `DrawerTrigger`
 
@@ -149,9 +187,16 @@ The panel. Portalled, and wrapped in its own viewport so the edge it is pinned t
 | `side` | `right \| left \| bottom` | `'right'` |  |
 | `size` | `sm \| md \| lg \| xl \| full` | `'md'` |  |
 | `container` | `HTMLElement \| ShadowRoot \| RefObject<HTMLElement \| ShadowRoot \| null> \| null` |  | Where to portal to. Defaults to the document body, which is what keeps the popup from being clipped by an ancestor. Pass an element to put it somewhere else - inside an overlay that is already open, or into a container being screenshotted. |
-| `backdrop` | `boolean` | `true` | Whether to draw the scrim. On by default, and it should stay on for anything a person actually uses: the dim is what says the page behind is out of reach. Turn it off where the popup is shown alongside other things on purpose - a component gallery, a screenshot - because a scrim is `position: fixed` and covers everything, not only its own container. |
+| `backdrop` | `boolean` |  | Whether to draw the scrim. On by default, and it should stay on for anything a person actually uses: the dim is what says the page behind is out of reach. Turn it off where the popup is shown alongside other things on purpose - a component gallery, a screenshot - because a scrim is `position: fixed` and covers everything, not only its own container. |
+| `headroom` | `string \| number` |  | How much of the top of the window the panel leaves alone, in pixels or as a CSS length: the search box or the player a person still needs. A sheet may then grow up to it, in place of the ceiling its `size` gives. |
 
 And every prop of Base UI's `Drawer.Popup`, passed on.
+
+### `DrawerGrip`
+
+The grip a bottom sheet is known by, first in its panel. It is a sign and not a control: a swipe starts anywhere on the panel, and what closes it for a reader is a button with a name. A side panel has none.
+
+Every prop of `ComponentProps<'span'>`, passed on.
 
 ### `DrawerTitle`
 

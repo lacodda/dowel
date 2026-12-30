@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { cn } from 'dowel-ui'
 import { expectNoA11yViolations } from '../../tests/a11y'
 import { Button } from './button'
@@ -12,6 +12,7 @@ import {
   DrawerBody,
   DrawerClose,
   DrawerDescription,
+  DrawerGrip,
   DrawerHeader,
   DrawerPopup,
   DrawerTitle,
@@ -287,6 +288,107 @@ describe('Drawer', () => {
     )
     expect(screen.getByRole('dialog').parentElement!.className.split(/\s+/)).toContain('justify-end')
     expect(document.querySelector('.inset-0[class*="bg-black"]')).toBeNull()
+  })
+
+  describe('over a page that goes on', () => {
+    const sheet = (props: Partial<Parameters<typeof Drawer>[0]> = {}, popup: Partial<Parameters<typeof DrawerPopup>[0]> = {}) => (
+      <div>
+        <button type="button">the page</button>
+        <Drawer open modal={false} {...props}>
+          <DrawerPopup side="bottom" {...popup}>
+            <DrawerGrip data-testid="grip" />
+            <DrawerTitle>Vega</DrawerTitle>
+            <Button render={<DrawerClose />}>Close</Button>
+          </DrawerPopup>
+        </Drawer>
+      </div>
+    )
+
+    it('draws no scrim and no wall, and stands on the floating layer', () => {
+      render(sheet())
+      const popup = screen.getByRole('dialog', { name: 'Vega' })
+      expect(document.querySelector('[class*="bg-black"]')).toBeNull()
+      // The page is there for a reader, and there for a press.
+      expect(screen.getByRole('button', { name: 'the page' })).toBeDefined()
+      const frame = popup.parentElement!.parentElement!
+      expect(frame.className).toContain('pointer-events-none')
+      expect(popup.className).toContain('pointer-events-auto')
+      expect(frame.className).toContain('var(--z-floating)')
+      expect(frame.className).not.toContain('var(--z-modal)')
+    })
+
+    it('leaves a press on the page to the page', async () => {
+      const onOpenChange = vi.fn()
+      const { unmount } = render(sheet({ onOpenChange }))
+      await userEvent.click(screen.getByText('the page'))
+      expect(onOpenChange).not.toHaveBeenCalled()
+      await userEvent.click(screen.getByRole('button', { name: 'Close' }))
+      expect(onOpenChange.mock.calls.map(([open]) => open as boolean)).toEqual([false])
+      unmount()
+
+      // A product may still want the press to close it.
+      render(sheet({ onOpenChange, disablePointerDismissal: false }))
+      await userEvent.click(screen.getByText('the page'))
+      expect(onOpenChange).toHaveBeenCalledTimes(2)
+    })
+
+    it('opens on itself, not on a ring round its close button', async () => {
+      render(sheet())
+      await waitFor(() => expect(document.activeElement).toBe(screen.getByRole('dialog')))
+    })
+
+    it('takes a scrim when it is asked for one', () => {
+      render(sheet({}, { backdrop: true }))
+      expect(document.querySelector('[class*="bg-black"]')).not.toBeNull()
+    })
+  })
+
+  it('closes on a press beside it when it is modal', async () => {
+    const onOpenChange = vi.fn()
+    render(
+      <Drawer open onOpenChange={onOpenChange}>
+        <DrawerPopup>
+          <DrawerTitle>Filters</DrawerTitle>
+        </DrawerPopup>
+      </Drawer>,
+    )
+    await userEvent.click(document.querySelector('[class*="bg-black"]')!)
+    expect(onOpenChange.mock.calls.map(([open]) => open as boolean)).toEqual([false])
+  })
+
+  it('leaves the top of the window alone when it is told how much', () => {
+    const drawn = (side: 'left' | 'right' | 'bottom' | undefined, headroom?: number | string) => {
+      const { unmount } = render(
+        <Drawer open>
+          <DrawerPopup side={side} headroom={headroom}>
+            <DrawerTitle>Filters</DrawerTitle>
+          </DrawerPopup>
+        </Drawer>,
+      )
+      const popup = screen.getByRole('dialog')
+      const found = { top: popup.parentElement!.parentElement!.style.top, classes: popup.className.split(/\s+/) }
+      unmount()
+      return found
+    }
+    // A sheet grows up to the line, whatever its size allowed it before.
+    expect(drawn('bottom', '4rem').top).toBe('4rem')
+    expect(drawn('bottom', '4rem').classes).toContain('max-h-full')
+    expect(drawn('bottom', '4rem').classes).not.toContain('max-h-[80vh]')
+    // A side panel has a corner where it no longer meets the window's.
+    expect(drawn('right', 56).top).toBe('56px')
+    expect(drawn('right', 56).classes).toEqual(expect.arrayContaining(['rounded-tl-xl', 'border-t']))
+    expect(drawn(undefined, 0).classes).toContain('rounded-tl-xl')
+    expect(drawn('left', 56).classes).toContain('rounded-tr-xl')
+    expect(drawn('left').top).toBe('')
+    expect(drawn('left').classes).not.toContain('border-t')
+  })
+
+  it('has a grip that is a sign and not a control', () => {
+    const { container } = render(<DrawerGrip className="mt-4" />)
+    const grip = container.firstElementChild!
+    expect(grip.getAttribute('aria-hidden')).toBe('true')
+    expect(grip.className).toContain('mt-4')
+    expect(grip.className).not.toContain('mt-2')
   })
 
   it('lets the caller win a conflict', () => {

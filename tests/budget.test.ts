@@ -59,9 +59,9 @@ describe('what a primitive weighs', () => {
         'one window from the offer to the restart: the notes, what will be stopped, how far along it is and why it did not work. Two windows would be the thing this exists to avoid - an offer that closes on a press and leaves nobody to say what is being done',
     },
     drawer: {
-      ceiling: 4864,
+      ceiling: 5888,
       because:
-        'a side and a size that compose - the width of a side panel, the height of a sheet - on top of the swipe-aware transforms; splitting side from size would be two props that only mean anything together',
+        'a side and a size that compose - the width of a side panel, the height of a sheet - on top of the swipe-aware transforms; splitting side from size would be two props that only mean anything together. Then (v1.6) the half that is not modal: a product that needed a sheet over a live page wrote the whole drawer again to have it',
     },
     frame: {
       ceiling: 5376,

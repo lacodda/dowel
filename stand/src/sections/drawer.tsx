@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Button } from '../../../registry/ui/button'
 import {
   Drawer,
@@ -5,6 +6,7 @@ import {
   DrawerBody,
   DrawerClose,
   DrawerDescription,
+  DrawerGrip,
   DrawerHeader,
   DrawerPopup,
   DrawerTitle,
@@ -28,6 +30,60 @@ const MESSAGES = [
   'Save it to the release.',
   'Saved.',
 ]
+
+const STARS = [
+  { name: 'Vega', says: 'In the Lyre, 25 light years away.' },
+  { name: 'Deneb', says: 'In the Swan, and the farthest of the three.' },
+  { name: 'Altair', says: 'In the Eagle. It turns once in nine hours.' },
+]
+
+/** A card over a sky that goes on: the next star is picked with this one's
+ * card still open. */
+function Sky({ side }: { side: 'bottom' | 'right' }) {
+  const [star, setStar] = useState<(typeof STARS)[number]>()
+  const [shown, setShown] = useState(STARS[0]!)
+
+  return (
+    <>
+      {STARS.map((one) => (
+        <Button
+          key={one.name}
+          variant={star === one ? 'soft' : 'ghost'}
+          aria-pressed={star === one}
+          onClick={() => {
+            setShown(one)
+            setStar(one)
+          }}
+        >
+          {one.name}
+        </Button>
+      ))}
+      <Drawer
+        modal={false}
+        open={star !== undefined}
+        onOpenChange={(open) => !open && setStar(undefined)}
+        swipeDirection={side === 'bottom' ? 'down' : 'right'}
+      >
+        <DrawerPopup side={side} size="sm" headroom={side === 'right' ? '7rem' : undefined}>
+          {side === 'bottom' && <DrawerGrip />}
+          <DrawerHeader
+            action={
+              <DrawerClose render={<Button variant="icon" size="icon-sm" aria-label="Close" />}>
+                <XIcon />
+              </DrawerClose>
+            }
+          >
+            <DrawerTitle>{shown.name}</DrawerTitle>
+            <DrawerDescription>{shown.says}</DrawerDescription>
+          </DrawerHeader>
+          <DrawerActions>
+            <Button variant="primary">Fly there</Button>
+          </DrawerActions>
+        </DrawerPopup>
+      </Drawer>
+    </>
+  )
+}
 
 export function DrawerSection() {
   return (
@@ -88,6 +144,14 @@ export function DrawerSection() {
             </DrawerActions>
           </DrawerPopup>
         </Drawer>
+      </Row>
+
+      <Row label="over a page that goes on - pick another star with the sheet still open">
+        <Sky side="bottom" />
+      </Row>
+
+      <Row label="the same from the right, under what stays at the top of the window">
+        <Sky side="right" />
       </Row>
 
       <Row label="sizes - the width of a side panel, the height of a sheet">

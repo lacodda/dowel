@@ -235,6 +235,32 @@ test.describe('drawer', () => {
     await open(page, 'drawer')
     await modalContract(page, page.getByRole('button', { name: 'The assistant' }), page.getByRole('dialog', { name: 'The assistant' }))
   })
+
+  for (const [side, at] of [
+    ['from the bottom', 0],
+    ['from the right', 1],
+  ] as const) {
+    test(`leaves the page in reach when it is not modal, ${side}`, async ({ page }) => {
+      await open(page, 'drawer')
+      const star = (name: string) => page.getByRole('button', { name, exact: true }).nth(at)
+      const sheet = (name: string) => page.getByRole('dialog', { name })
+      await star('Vega').focus()
+      await page.keyboard.press('Enter')
+      await expect(sheet('Vega')).toBeFocused()
+
+      // The page takes a press, and the sheet stays to show the next one.
+      await star('Deneb').click()
+      await expect(sheet('Deneb')).toBeVisible()
+      // So does the page's own scroll: nothing was locked.
+      expect(await page.evaluate(() => getComputedStyle(document.body).overflowY)).not.toBe('hidden')
+
+      await star('Altair').focus()
+      await page.keyboard.press('Enter')
+      await expect(sheet('Altair')).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(sheet('Altair')).toBeHidden()
+    })
+  }
 })
 
 test.describe('shortcuts-dialog', () => {

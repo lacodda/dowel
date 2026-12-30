@@ -1,6 +1,6 @@
 ---
 title: Drawer
-description: A modal panel that slides in from an edge - a filter sheet, a detail pane, a form too long to centre.
+description: A panel that slides in from an edge - a filter sheet, a detail pane, a form too long to centre - and, when told, a sheet over a page that goes on.
 ---
 
 import Stand from '../../../components/Stand.astro'
@@ -76,6 +76,39 @@ other:
 Left unmatched, the drawer slides in from one edge and is flicked away towards
 another.
 
+### Over a page that goes on
+
+A card over a map, a player over a feed: the page beside the sheet is where the
+next thing is picked, and a scrim would put it out of reach.
+
+```tsx
+<Drawer modal={false} open={star !== undefined} onOpenChange={(open) => !open && setStar(undefined)}>
+  <DrawerPopup side="bottom" headroom={searchBox.bottom}>
+    <DrawerGrip />
+    <DrawerHeader action={<DrawerClose render={<Button variant="icon" size="icon-sm" aria-label="Close" />}><X /></DrawerClose>}>
+      <DrawerTitle>{star.name}</DrawerTitle>
+    </DrawerHeader>
+    …
+  </DrawerPopup>
+</Drawer>
+```
+
+`modal={false}` on the root is all it takes. There is no scrim and no trap, a
+press beside the panel is the page's and closes nothing, the page scrolls, and
+the panel stands on the floating layer — under a dialog, not beside it. It opens
+with the focus on itself rather than on its first control: a card that opened by
+a press on a star should not answer with a ring round its close button. What
+closes it is a button of yours, Escape, or a swipe. A product that does want a
+press beside it to close it says `disablePointerDismissal={false}`.
+
+`headroom` is how much of the top of the window the panel leaves alone — the
+search box or the player a person still needs — in pixels or as a CSS length. A
+sheet then grows up to that line, in place of the ceiling its `size` gives; a
+side panel starts under it, with a corner of its own.
+
+`DrawerGrip` is the bar a bottom sheet is known by. It is a sign and not a
+control: a swipe starts anywhere on the panel, so give it a close button too.
+
 ## Notes
 
 **Base UI positions none of it.** Unlike Popover there is no positioner and no
@@ -90,7 +123,7 @@ The reason is that a drawer is dragged as well as animated: the popup carries a
 live `--drawer-swipe-movement-*` while a finger is on it, and the transform has
 to compose with that rather than replace it.
 
-**The page behind it is genuinely out of reach.** This is the half that gets
+**The page behind it is genuinely out of reach**, unless it was told not to be. This is the half that gets
 forgotten, because a drawer covers only one edge and the rest of the page looks
 usable. It is not — Base UI marks it inert, so Tab cannot walk off into a page
 the user cannot see they are editing.
