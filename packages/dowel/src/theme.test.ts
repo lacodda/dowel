@@ -51,6 +51,8 @@ describe('token vocabulary', () => {
       // `--duration-*` steps for Tailwind, as `--color-*` names the colours.
       .filter((name) => !name.startsWith('--color-') && !name.endsWith('--line-height'))
       .filter((name) => !name.startsWith('--transition-duration-') && name !== '--default-transition-duration')
+      // Base UI's own, reset in the rule the theme carries for it.
+      .filter((name) => !name.startsWith('--scroll-area-'))
 
     for (const name of declared) {
       expect(known, `\`${name}\` is declared but not exported by the package`).toContain(name)
@@ -169,12 +171,14 @@ describe('accent', () => {
 
   it('tints the neutrals with the product hue', () => {
     // Directly, or through `--text` and `--bg`, which are: more contrast mixes
-    // its inks from those. The paper's white in print is the one exception,
-    // and only the print block may state it.
+    // its inks from those. Two exceptions, each in its own block alone: the
+    // paper's white in print, and the system's ink under forced colours.
     const paper = blockBody('@media print')
+    const forced = blockBody('@media (forced-colors: active) {\n  :root')
     for (const name of ['bg', 'text', 'dim', 'faint']) {
       for (const value of declarationsOf(`--${name}`)) {
         if (value === '#ffffff' && paper.includes(`--${name}: #ffffff;`)) continue
+        if (value === 'CanvasText' && forced.includes(`--${name}: CanvasText;`)) continue
         expect(value, `\`--${name}\` is not tinted with \`--neutral-base\``).toMatch(/var\(--neutral-base\)|var\(--text\)/)
       }
     }

@@ -598,6 +598,26 @@
 }
 
 /*
+ * Under forced colours the inks are the system's.
+ *
+ * The browser forces what an element paints and not what it hands down: a mark
+ * taken out of the forcing to be filled with the ink of its place -
+ * `forced-fill` below - inherits the theme's own. That is the right ink only
+ * while the theme is the system's: somebody who pinned the light one on a dark
+ * contrast theme had every thumb, dot and rule drawn dark on black.
+ *
+ * After the themes and more contrast, at the pins' weight, as print is.
+ */
+@media (forced-colors: active) {
+  :root:not(.dark),
+  :root.dark {
+    --text: CanvasText;
+    --dim: CanvasText;
+    --faint: CanvasText;
+  }
+}
+
+/*
  * `--on-accent` - what sits on top of an accent fill.
  *
  * A light accent (gold, lime, amber) needs dark glyphs; a dark one needs
@@ -1065,8 +1085,8 @@
 @utility forced-fill {
   @media (forced-colors: active) {
     /* `currentColor` is not a system colour, so the system would put Canvas
-     * in its place; taken out of the forcing, it is the ink the forcing gave
-     * this element's parent. */
+     * in its place; taken out of the forcing, it is the ink of this element's
+     * parent - which the theme makes the system's in this mode. */
     forced-color-adjust: none;
     background-color: currentColor !important;
   }
