@@ -23,11 +23,14 @@ this is what a section holds when there is no Save bar at its foot.
  * and the outcome is told to a reader who cannot see the corner of the screen.
  *
  * Each field owns its own save, so a slow or failed one does not hold up the
- * others. `useFieldDraft` supplies the commit moments (blur, Enter; Escape
- * takes the text back); `useSaveStatus` and `SaveState` supply the quiet line,
- * a live region that is always mounted so a screen reader hears it change.
- * A failure is a separate message with its own way out, because `SaveState`
- * deliberately never says "saved" for a save that was not.
+ * others. `useFieldDraft` is given the promise of the save, and with it does
+ * the whole of a text field: when to commit (blur, Enter; Escape takes the
+ * text back), whether the save is out, and the words of one that failed.
+ * `useSaveStatus` and `SaveState` say it, in a live region that is always
+ * mounted, so a screen reader hears it change - and offer to try again.
+ *
+ * A failed save is not the field's `error`. That marks the box invalid, and
+ * tells the reader that what they entered is wrong; it is not, the network is.
  *
  * This is not the settings screen block: that one lays out sections, a column
  * and a way back, and leaves the fields to the product. This is what goes
@@ -38,7 +41,6 @@ this is what a section holds when there is no Save bar at its foot.
  * place, for the product's language to replace.
  */
 import { useRef, useState } from 'react'
-import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { useFieldDraft } from '@/components/ui/field-draft'
 import { Input } from '@/components/ui/input'
@@ -58,64 +60,31 @@ export interface Settings {
 export type SettingKey = keyof Settings
 
 /**
- * One setting's life: the value that is stored, and the attempt to change it.
- * The attempt is in flight, or has failed and is waiting to be tried again.
+ * One write at a time for one setting. Two of them on their way at once can
+ * land in either order, and the older one would be what is stored.
  */
-function useSetting<T extends SettingValue>(
-  key: SettingKey,
-  initial: T,
-  save: (key: SettingKey, value: T) => Promise<void>,
-) {
-  const [stored, setStored] = useState(initial)
-  const [attempt, setAttempt] = useState<{ value: T; failed: boolean } | null>(null)
-  // Only the newest attempt may settle the state: a slow answer to an old one
-  // must not land over a newer one.
-  const latest = useRef(0)
-
-  const commit = (value: T) => {
-    if (value === stored) {
-      // Nothing to send - and a failure left over from a value that was put
-      // back by hand is no longer a failure.
-      latest.current += 1
-      setAttempt(null)
-      return
-    }
-    const mine = ++latest.current
-    setAttempt({ value, failed: false })
-    save(key, value).then(
-      () => {
-        if (mine !== latest.current) return
-        setStored(value)
-        setAttempt(null)
-      },
-      () => {
-        if (mine === latest.current) setAttempt({ value, failed: true })
-      },
-    )
+function useInTurn<T>(write: (value: T) => Promise<void>) {
+  const last = useRef(Promise.resolve())
+  return (value: T) => {
+    const mine = last.current.then(() => write(value))
+    last.current = mine.catch(() => {})
+    return mine
   }
-
-  const failed = attempt?.failed ?? false
-  const status = useSaveStatus(attempt !== null && !failed, failed)
-  // The attempt is shown while it is in flight or has failed: the reader's
-  // choice stays on screen until it is stored or put back.
-  return { value: attempt?.value ?? stored, stored, failed, status, commit }
 }
 
-/** The quiet line beside a field. */
-function Outcome({ status }: { status: ReturnType<typeof useSaveStatus> }) {
-  return <SaveState status={status} savingLabel="Saving" savedLabel="Saved" />
-}
-
-/** The failure, announced as an alert, with its way out. */
-function NotSaved({ what, onRetry }: { what: string; onRetry: () => void }) {
+/** The quiet line beside a setting, and the way out of a failure. */
+function Outcome({ status, what, onRetry }: { status: ReturnType<typeof useSaveStatus>; what: string; onRetry: () => void }) {
   return (
-    <span role="alert" className="flex items-center gap-2">
-      Not saved. What you entered is still here.
-      {/* Named by the setting: several of these can be on screen at once. */}
-      <Button variant="link" size="xs" onClick={onRetry} aria-label={`Try saving ${what} again`}>
-        Try again
-      </Button>
-    </span>
+    <SaveState
+      status={status}
+      savingLabel="Saving"
+      savedLabel="Saved"
+      failedLabel="Not saved"
+      onRetry={onRetry}
+      retryLabel="Try again"
+      // Named by the setting: several of these can be on screen at once.
+      retryName={`Try again: ${what}`}
+    />
   )
 }
 
@@ -134,23 +103,60 @@ function TextSetting({
   save: (key: SettingKey, value: string) => Promise<void>
   type?: 'email'
 }) {
-  const setting = useSetting(settingKey, initial, save)
-  // The draft belongs to the box; the setting only hears when it is committed.
-  // A failed save leaves the stored value alone, so the box keeps what was typed.
-  const draft = useFieldDraft(setting.stored, setting.commit)
+  const [stored, setStored] = useState(initial)
+  const write = useInTurn((text: string) => save(settingKey, text))
+  const draft = useFieldDraft(stored, async (text) => {
+    await write(text)
+    setStored(text)
+  })
+  const status = useSaveStatus(draft['aria-busy'] === true, draft['data-failed'] !== undefined)
   return (
     <div className="flex items-start gap-3">
-      <Field
-        label={label}
-        help={help}
-        error={setting.failed ? <NotSaved what={label} onRetry={() => setting.commit(draft.value)} /> : undefined}
-        className="flex-1"
-      >
+      <Field label={label} help={help} className="flex-1">
         <Input type={type} {...draft} />
       </Field>
-      <Outcome status={setting.status} />
+      {/* Leaving the field is what saves it, so leaving it again is the retry. */}
+      <Outcome status={status} what={label} onRetry={draft.onBlur} />
     </div>
   )
+}
+
+/**
+ * A setting that is chosen rather than typed: saved at once, since there is no
+ * half-made choice. What was chosen stays on screen until it is stored or put
+ * back by hand.
+ */
+function useChoice<T extends SettingValue>(initial: T, save: (value: T) => Promise<void>) {
+  const [stored, setStored] = useState(initial)
+  const [value, setValue] = useState(initial)
+  const [attempt, setAttempt] = useState<'none' | 'out' | 'failed'>('none')
+  // Only the newest choice may settle the state: a slow answer to an old one
+  // must not land over it.
+  const newest = useRef(0)
+  const write = useInTurn(save)
+
+  const choose = (next: T) => {
+    const mine = ++newest.current
+    setValue(next)
+    if (attempt !== 'out' && next === stored) {
+      // Put back by hand: nothing to send, and no failure any more.
+      setAttempt('none')
+      return
+    }
+    setAttempt('out')
+    write(next).then(
+      () => {
+        setStored(next)
+        if (mine === newest.current) setAttempt('none')
+      },
+      () => {
+        if (mine === newest.current) setAttempt('failed')
+      },
+    )
+  }
+
+  const status = useSaveStatus(attempt === 'out', attempt === 'failed')
+  return { value, choose, status, retry: () => choose(value) }
 }
 
 function SwitchSetting({
@@ -164,19 +170,13 @@ function SwitchSetting({
   initial: boolean
   save: (key: SettingKey, value: boolean) => Promise<void>
 }) {
-  const setting = useSetting(settingKey, initial, save)
+  const setting = useChoice(initial, (value) => save(settingKey, value))
   return (
     <div className="flex items-start gap-3">
-      <Field
-        beside
-        label={label}
-        error={setting.failed ? <NotSaved what={label} onRetry={() => setting.commit(setting.value)} /> : undefined}
-        className="flex-1"
-      >
-        {/* Saved at once: there is no half-typed state of a switch. */}
-        <Switch checked={setting.value} onCheckedChange={setting.commit} />
+      <Field beside label={label} className="flex-1">
+        <Switch checked={setting.value} onCheckedChange={setting.choose} />
       </Field>
-      <Outcome status={setting.status} />
+      <Outcome status={setting.status} what={label} onRetry={setting.retry} />
     </div>
   )
 }
@@ -188,24 +188,19 @@ function DensitySetting({
   initial: Settings['density']
   save: (key: SettingKey, value: string) => Promise<void>
 }) {
-  const setting = useSetting<string>('density', initial, save)
+  const setting = useChoice<string>(initial, (value) => save('density', value))
   return (
     <div className="flex items-start gap-3">
       <div className="flex flex-1 flex-col gap-1.5">
         <span id="density-label" className="caption">
           Density
         </span>
-        <SegmentedControl aria-labelledby="density-label" value={setting.value} onValueChange={setting.commit}>
+        <SegmentedControl aria-labelledby="density-label" value={setting.value} onValueChange={setting.choose}>
           <Segment value="comfortable">Comfortable</Segment>
           <Segment value="compact">Compact</Segment>
         </SegmentedControl>
-        {setting.failed && (
-          <p className="text-xs text-bad">
-            <NotSaved what="Density" onRetry={() => setting.commit(setting.value)} />
-          </p>
-        )}
       </div>
-      <Outcome status={setting.status} />
+      <Outcome status={setting.status} what="Density" onRetry={setting.retry} />
     </div>
   )
 }
@@ -256,12 +251,18 @@ switch, so waiting for a blur would only make the reader wonder.
 region that is always on the page, so a screen reader hears "Saving" and then
 "Saved" change in place; the tick fades on its own.
 
-**A failure keeps what was typed.** The box still shows the text, a message
-says it was not saved, and it is announced as an alert - never "Saved" over a
-save that was not.
+**A failure keeps what was typed.** The box still shows the text and the line
+beside it says "Not saved", in the same region a reader has been hearing -
+never "Saved" over a save that was not. It is not the field's `error`: that
+marks the box invalid, and what was entered is fine. The network is not.
 
 **A failure has a way out.** "Try again" sends the same value again, and its
-name says which setting it is for, since several can be showing at once.
+name says which setting it is for, since several can be showing at once. So
+does coming back to the field and leaving it.
 
 **Each field saves on its own.** A slow or failed save on one does not hold up
 the others, and a late answer to an old attempt cannot land over a newer one.
+
+**A change of mind is a change.** Put the switch back before the first answer
+came, and that is sent too, after the first: the server is about to hold the
+other value, and two writes on their way at once can land in either order.

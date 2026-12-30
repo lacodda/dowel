@@ -29,12 +29,18 @@ switch, so waiting for a blur would only make the reader wonder.
 region that is always on the page, so a screen reader hears "Saving" and then
 "Saved" change in place; the tick fades on its own.
 
-**A failure keeps what was typed.** The box still shows the text, a message
-says it was not saved, and it is announced as an alert - never "Saved" over a
-save that was not.
+**A failure keeps what was typed.** The box still shows the text and the line
+beside it says "Not saved", in the same region a reader has been hearing -
+never "Saved" over a save that was not. It is not the field's `error`: that
+marks the box invalid, and what was entered is fine. The network is not.
 
 **A failure has a way out.** "Try again" sends the same value again, and its
-name says which setting it is for, since several can be showing at once.
+name says which setting it is for, since several can be showing at once. So
+does coming back to the field and leaving it.
 
 **Each field saves on its own.** A slow or failed save on one does not hold up
 the others, and a late answer to an old attempt cannot land over a newer one.
+
+**A change of mind is a change.** Put the switch back before the first answer
+came, and that is sent too, after the first: the server is about to hold the
+other value, and two writes on their way at once can land in either order.
