@@ -66,6 +66,7 @@ export const colorTokens = [
   'raise',
   'soft',
   'softer',
+  'glass',
   'line',
   'line-2',
   'edge',
@@ -157,6 +158,7 @@ export const themeParameters = [
   'neutral-tint-strong',
   'ground',
   'ink',
+  'glass-cover',
 ] as const
 
 /** Elevation. Three steps, and they change with the theme: a shadow that

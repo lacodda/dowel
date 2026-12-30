@@ -39,8 +39,12 @@ export interface ContrastPromise {
   /** The token it sits on. A translucent one (`soft`, `accent-soft`,
    * `good-soft`) is laid over `over` first, the way the screen draws it. */
   ground: ContrastToken
-  /** The opaque surface under a translucent ground. */
-  over?: 'bg' | 'raise'
+  /** The surface under a translucent ground. */
+  over?: 'bg' | 'raise' | 'glass'
+  /** What a page may have behind `glass`, which floats over content that is
+   * not the theme's: the darkest there is, and the lightest. The two together
+   * hold the pair over everything between them. */
+  behind?: 'black' | 'white'
   kind: ContrastKind
   level: ContrastLevel
   /** What the pair is for, in a few words. */
@@ -70,9 +74,12 @@ export function contrastFloor(
   return large ? 3 : 4.5
 }
 
+/** Where an ink stands: a ground, and what is under it. */
+type Ground = Pick<ContrastPromise, 'ground' | 'over' | 'behind'>
+
 /** Every opaque surface, and every translucent one over each of them: where
  * any ink of the set may stand. */
-const NEUTRAL: readonly Pick<ContrastPromise, 'ground' | 'over'>[] = [
+const NEUTRAL: readonly Ground[] = [
   { ground: 'bg' },
   { ground: 'raise' },
   { ground: 'soft', over: 'bg' },
@@ -81,8 +88,17 @@ const NEUTRAL: readonly Pick<ContrastPromise, 'ground' | 'over'>[] = [
   { ground: 'softer', over: 'raise' },
 ]
 
+/** The surface that floats over content, and a control on it under the
+ * pointer, with the darkest and the lightest content behind. */
+const FLOATING: readonly Ground[] = (['black', 'white'] as const).flatMap((behind) => [
+  { ground: 'glass', behind },
+  { ground: 'soft', over: 'glass', behind },
+])
+/** The glass itself, without the veil of a hover on it. */
+const GLASS = FLOATING.filter(({ over }) => over === undefined)
+
 /** A tinted fill, over both surfaces: a selected row, a status. */
-const tinted = (fill: string): Pick<ContrastPromise, 'ground' | 'over'>[] => [
+const tinted = (fill: string): Ground[] => [
   { ground: fill, over: 'bg' },
   { ground: fill, over: 'raise' },
 ]
@@ -92,7 +108,7 @@ const TINTED = [...tinted('accent-soft'), ...STATUSES.flatMap((status) => tinted
 
 function on(
   ink: string,
-  grounds: readonly Pick<ContrastPromise, 'ground' | 'over'>[],
+  grounds: readonly Ground[],
   kind: ContrastKind,
   level: ContrastLevel,
   role: string,
@@ -107,7 +123,14 @@ function on(
  * the tinted fills; `faint` at AA on the neutral grounds only - on a tinted
  * fill the quiet ink is `dim`. The accent and the four statuses are text too
  * (a link, the word on a badge), on the neutral grounds and on their own soft
- * fill. A fill's partner (`on-accent`, `on-warn`) on the fill. And one
+ * fill. A fill's partner (`on-accent`, `on-warn`) on the fill.
+ *
+ * On `glass`, whatever is behind it: `text` at AAA and `dim` at AA, on the
+ * surface and on a `soft` hover over it; the accent and the statuses at AA on
+ * the surface. `faint` is not promised there, and neither is a tinted fill's
+ * own word: over a white page in the dark theme both fall short.
+ *
+ * And one
  * boundary (WCAG 1.4.11): `edge`, the line that is the only thing telling a
  * field or a checkbox from its ground and the fill of a mark that is the only
  * thing telling a state, against every ground a control stands on. The
@@ -117,29 +140,30 @@ function on(
  * Under more contrast the three neutral inks rise a level - `text` and `dim`
  * to AAA everywhere, `faint` to AA on the tinted fills as well - and the
  * hairlines become boundaries too: `line` against both surfaces, `line-2`
- * against every ground a control stands on.
+ * against every ground a control stands on. The glass is opaque there, so what
+ * is behind it no longer matters and `faint` is promised on it as well.
  */
 export function contrastPromises(mode: ContrastMode = 'normal'): ContrastPromise[] {
   const more = mode === 'more'
   return [
-    ...on('text', [...NEUTRAL, ...TINTED], 'text', 'AAA', 'body text'),
-    ...on('dim', [...NEUTRAL, ...TINTED], 'text', more ? 'AAA' : 'AA', 'secondary text'),
-    ...on('faint', more ? [...NEUTRAL, ...TINTED] : NEUTRAL, 'text', 'AA', 'quiet text'),
-    ...on('accent', [...NEUTRAL, ...tinted('accent-soft')], 'text', 'AA', 'a link, the word on its fill'),
-    ...on('accent-2', NEUTRAL, 'text', 'AA', 'a link under the pointer'),
+    ...on('text', [...NEUTRAL, ...FLOATING, ...TINTED], 'text', 'AAA', 'body text'),
+    ...on('dim', [...NEUTRAL, ...FLOATING, ...TINTED], 'text', more ? 'AAA' : 'AA', 'secondary text'),
+    ...on('faint', more ? [...NEUTRAL, ...FLOATING, ...TINTED] : NEUTRAL, 'text', 'AA', 'quiet text'),
+    ...on('accent', [...NEUTRAL, ...GLASS, ...tinted('accent-soft')], 'text', 'AA', 'a link, the word on its fill'),
+    ...on('accent-2', [...NEUTRAL, ...GLASS], 'text', 'AA', 'a link under the pointer'),
     ...STATUSES.flatMap((status) =>
-      on(status, [...NEUTRAL, ...tinted(`${status}-soft`)], 'text', 'AA', 'a status, the word on its fill'),
+      on(status, [...NEUTRAL, ...GLASS, ...tinted(`${status}-soft`)], 'text', 'AA', 'a status, the word on its fill'),
     ),
     ...on('on-accent', [{ ground: 'accent' }, { ground: 'accent-2' }], 'text', 'AA', 'text on a fill'),
     // A neutral mark is cut the other way: `faint` is the fill and the page's
     // own ground the glyph, which is the same pair as faint text read back.
     ...on('bg', [{ ground: 'faint' }], 'text', 'AA', 'a glyph on a neutral mark'),
     ...STATUSES.flatMap((status) => on(`on-${status}`, [{ ground: status }], 'text', 'AA', 'text on a fill')),
-    ...on('edge', [...NEUTRAL, ...TINTED], 'boundary', 'AA', 'the edge or the mark that alone identifies a control or a state'),
+    ...on('edge', [...NEUTRAL, ...FLOATING, ...TINTED], 'boundary', 'AA', 'the edge or the mark that alone identifies a control or a state'),
     ...(more
       ? [
           ...on('line', [{ ground: 'bg' }, { ground: 'raise' }], 'boundary', 'AA', 'a divider'),
-          ...on('line-2', [...NEUTRAL, ...TINTED], 'boundary', 'AA', 'the edge of a control'),
+          ...on('line-2', [...NEUTRAL, ...FLOATING, ...TINTED], 'boundary', 'AA', 'the edge of a control'),
         ]
       : []),
   ]
@@ -170,15 +194,19 @@ export function contrastRatio(a: Rgb, b: Rgb): number {
   return (hi + 0.05) / (lo + 0.05)
 }
 
+/** What `behind` names, painted. */
+const BEHIND: Record<NonNullable<ContrastPromise['behind']>, Rgb> = { black: [0, 0, 0], white: [255, 255, 255] }
+
 /** The ratio a promise measures, given a colour for each token: a
  * translucent ink or ground is laid over what is under it first. */
 export function measure(promise: ContrastPromise, colour: (token: ContrastToken) => Rgba): number {
-  const surface = composite(colour(promise.over ?? promise.ground), [0, 0, 0])
+  const surface = composite(colour(promise.over ?? promise.ground), BEHIND[promise.behind ?? 'black'])
   const ground = promise.over ? composite(colour(promise.ground), surface) : surface
   return contrastRatio(composite(colour(promise.ink), ground), ground)
 }
 
-/** How a promise is named in a report: `faint on soft over raise`. */
-export function promiseName({ ink, ground, over }: ContrastPromise): string {
-  return over ? `${ink} on ${ground} over ${over}` : `${ink} on ${ground}`
+/** How a promise is named in a report: `faint on soft over raise`, `dim on
+ * glass, white behind`. */
+export function promiseName({ ink, ground, over, behind }: ContrastPromise): string {
+  return `${ink} on ${ground}${over ? ` over ${over}` : ''}${behind ? `, ${behind} behind` : ''}`
 }

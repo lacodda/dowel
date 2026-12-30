@@ -12,22 +12,22 @@ resolved. A pair that is not on the list is a pair the set does not draw.
 
 | Ink | On | Held to | For |
 | --- | --- | --- | --- |
-| `text` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 7:1 (AAA) | body text |
-| `dim` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 4.5:1 (AA) | secondary text |
+| `text` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `soft over glass`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 7:1 (AAA) | body text |
+| `dim` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `soft over glass`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 4.5:1 (AA) | secondary text |
 | `faint` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise` | 4.5:1 (AA) | quiet text |
-| `accent` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise` | 4.5:1 (AA) | a link, the word on its fill |
-| `accent-2` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise` | 4.5:1 (AA) | a link under the pointer |
-| `good` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `good-soft over bg`, `good-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
-| `warn` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `warn-soft over bg`, `warn-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
-| `bad` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `bad-soft over bg`, `bad-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
-| `info` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `info-soft over bg`, `info-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
+| `accent` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `accent-soft over bg`, `accent-soft over raise` | 4.5:1 (AA) | a link, the word on its fill |
+| `accent-2` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass` | 4.5:1 (AA) | a link under the pointer |
+| `good` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `good-soft over bg`, `good-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
+| `warn` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `warn-soft over bg`, `warn-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
+| `bad` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `bad-soft over bg`, `bad-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
+| `info` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `info-soft over bg`, `info-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
 | `on-accent` | `accent`, `accent-2` | 4.5:1 (AA) | text on a fill |
 | `bg` | `faint` | 4.5:1 (AA) | a glyph on a neutral mark |
 | `on-good` | `good` | 4.5:1 (AA) | text on a fill |
 | `on-warn` | `warn` | 4.5:1 (AA) | text on a fill |
 | `on-bad` | `bad` | 4.5:1 (AA) | text on a fill |
 | `on-info` | `info` | 4.5:1 (AA) | text on a fill |
-| `edge` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 3:1 (a boundary) | the edge or the mark that alone identifies a control or a state |
+| `edge` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `soft over glass`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 3:1 (a boundary) | the edge or the mark that alone identifies a control or a state |
 
 A translucent ground is measured the way the screen draws it: `soft over raise`
 is the raised surface with the soft veil composited on top. The floor is WCAG's
@@ -64,9 +64,48 @@ them, and at 3:1 they would make every screen heavier.
 ```
 
 **Fills do not stack.** An ink on two translucent layers - a soft button on a
-tinted banner, a soft row on a soft surface - is a pair nobody promised, and
+tinted banner, a soft row on a soft surface - is a pair nobody promised (but
+for a hover on `glass`, below), and
 both layers darken or lighten the same way. Put the state somewhere else: a
 solid button on the banner, a mark at the row's edge.
+
+## Over content: `glass`
+
+A legend on a map, the controls of a video, a bar the page scrolls under: the
+ground there is not the theme's, and it may be white behind one word and black
+behind the next. `glass` is the one surface for all of them - the raised surface
+at a part of its opacity, over a blur of what shows through.
+
+```tsx
+<Panel variant="glass" className="absolute top-3 left-3 p-3">...</Panel>
+<div className="rounded-lg border border-line glass">...</div>
+```
+
+Every promise on it is measured twice, over black and over white, and whatever
+lies between follows. The cover is the least that keeps them: 93% in the dark
+theme, 88% in the light one. The blur does not enter the sum - the average of
+white is white - it is there so that the content's own words do not show
+through under yours.
+
+- `text` and `dim` hold on it, and on a `soft` hover over it: a toolbar over a
+  map has buttons.
+- `accent` and the statuses hold on the glass itself, not on their own soft
+  fill there. A pressed toggle on it takes `text`, or a solid fill.
+- `faint` does not. It would take 96%, and there is no glass left at 96%.
+
+**Know your content, and thin it.** Over a sky that is always dark there is
+nothing white to hold out against. The parameter is `--glass-cover`, and from
+there the sum over your own content is yours to check:
+
+```css
+:root.dark {
+  --glass-cover: 72%;
+}
+```
+
+It closes by itself - an opaque surface, whatever the parameter says - for a
+reader who asked for more contrast or for less transparency, under forced
+colours, and on paper.
 
 ## The accent
 
@@ -91,24 +130,24 @@ product to do:
 
 | Ink | On | Held to | For |
 | --- | --- | --- | --- |
-| `text` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 7:1 (AAA) | body text |
-| `dim` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 7:1 (AAA) | secondary text |
-| `faint` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 4.5:1 (AA) | quiet text |
-| `accent` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise` | 4.5:1 (AA) | a link, the word on its fill |
-| `accent-2` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise` | 4.5:1 (AA) | a link under the pointer |
-| `good` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `good-soft over bg`, `good-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
-| `warn` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `warn-soft over bg`, `warn-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
-| `bad` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `bad-soft over bg`, `bad-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
-| `info` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `info-soft over bg`, `info-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
+| `text` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `soft over glass`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 7:1 (AAA) | body text |
+| `dim` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `soft over glass`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 7:1 (AAA) | secondary text |
+| `faint` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `soft over glass`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 4.5:1 (AA) | quiet text |
+| `accent` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `accent-soft over bg`, `accent-soft over raise` | 4.5:1 (AA) | a link, the word on its fill |
+| `accent-2` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass` | 4.5:1 (AA) | a link under the pointer |
+| `good` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `good-soft over bg`, `good-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
+| `warn` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `warn-soft over bg`, `warn-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
+| `bad` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `bad-soft over bg`, `bad-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
+| `info` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `info-soft over bg`, `info-soft over raise` | 4.5:1 (AA) | a status, the word on its fill |
 | `on-accent` | `accent`, `accent-2` | 4.5:1 (AA) | text on a fill |
 | `bg` | `faint` | 4.5:1 (AA) | a glyph on a neutral mark |
 | `on-good` | `good` | 4.5:1 (AA) | text on a fill |
 | `on-warn` | `warn` | 4.5:1 (AA) | text on a fill |
 | `on-bad` | `bad` | 4.5:1 (AA) | text on a fill |
 | `on-info` | `info` | 4.5:1 (AA) | text on a fill |
-| `edge` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 3:1 (a boundary) | the edge or the mark that alone identifies a control or a state |
+| `edge` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `soft over glass`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 3:1 (a boundary) | the edge or the mark that alone identifies a control or a state |
 | `line` | `bg`, `raise` | 3:1 (a boundary) | a divider |
-| `line-2` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 3:1 (a boundary) | the edge of a control |
+| `line-2` | `bg`, `raise`, `soft over bg`, `soft over raise`, `softer over bg`, `softer over raise`, `glass`, `soft over glass`, `accent-soft over bg`, `accent-soft over raise`, `good-soft over bg`, `good-soft over raise`, `warn-soft over bg`, `warn-soft over raise`, `bad-soft over bg`, `bad-soft over raise`, `info-soft over bg`, `info-soft over raise` | 3:1 (a boundary) | the edge of a control |
 
 The mode follows `prefers-contrast: more`. A product that offers it as a
 setting pins it with a class on the root, the same way it pins a theme:
@@ -128,7 +167,8 @@ they are.
 - **The palette gate** resolves the theme in a browser for each of the line's
   products, in both themes and both modes, and measures every pair above.
 - **The ink gate** reads the set's source: where one class list names an ink
-  and a fill, the two have to be a promised pair.
+  and a fill, the two have to be a promised pair. It also refuses a surface
+  thinned by hand: `bg-bg/95` is a ground no promise covers.
 - **The pairs walk** reads every word the stand draws, in both themes, back to
   the token it was drawn in and the fill under it: the pair has to be one the
   list names, and the size a step of the scale. It catches what one class list

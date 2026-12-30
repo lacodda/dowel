@@ -20,6 +20,9 @@ const merge = extendTailwindMerge({
       tracking: ['caption'],
     },
     classGroups: {
+      // A fill, and the blur that belongs to it: `bg-raise` after it means the
+      // surface, not the colour of the glass.
+      'bg-color': ['glass'],
       // Written by the theme by hand, outside the namespaces of the compiler.
       h: [{ h: ['control', 'control-sm', 'control-lg'] }],
       py: [{ py: ['row'] }],

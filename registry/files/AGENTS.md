@@ -44,6 +44,11 @@ missing; that is the thing to fix.
 *(A translucent black or white is not a colour but a veil: `bg-black/50` over an
 image is fine.)*
 
+**One surface over content.** What floats over a map, a picture, a video or a
+scrolling page is drawn with `glass` (`<Panel variant="glass">`), never with
+`bg-raise/80 backdrop-blur`: `glass` is held legible over black and over white.
+The quiet ink on it is `text-dim`, not `text-faint`.
+
 **No native `<select>`.** Use the `Select` or `Combobox` component. The browser
 draws a native select's popup in the operating system's own chrome, where no
 stylesheet reaches.

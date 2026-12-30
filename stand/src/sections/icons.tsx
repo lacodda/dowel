@@ -42,6 +42,25 @@ export function PlusIcon(props: IconProps) {
   )
 }
 
+export function MinusIcon(props: IconProps) {
+  return (
+    <Lucide name="minus" {...props}>
+      <path d="M5 12h14" />
+    </Lucide>
+  )
+}
+
+export function MaximizeIcon(props: IconProps) {
+  return (
+    <Lucide name="maximize" {...props}>
+      <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+      <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+      <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+      <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+    </Lucide>
+  )
+}
+
 export function TrashIcon(props: IconProps) {
   return (
     <Lucide name="trash-2" {...props}>

@@ -26,7 +26,7 @@ const promised = new Set(promises.map((promise) => `${promise.ink} on ${promise.
 /** Colour tokens a class can name: the whole colour vocabulary, so that
  * `text-xs` (a size) and `bg-[url(...)]` are not mistaken for colours. */
 const COLOURS = new Set([
-  'bg', 'raise', 'soft', 'softer', 'line', 'line-2', 'edge', 'text', 'dim', 'faint',
+  'bg', 'raise', 'soft', 'softer', 'glass', 'line', 'line-2', 'edge', 'text', 'dim', 'faint',
   'accent', 'accent-2', 'accent-soft', 'on-accent',
   ...['good', 'warn', 'bad', 'info'].flatMap((status) => [status, `${status}-soft`, `on-${status}`]),
 ])
@@ -51,7 +51,7 @@ function pairsInSet(): Pair[] {
     for (const list of classLists(source)) {
       const utilities = list.classes.map(utilityOf)
       const texts = utilities.flatMap((u) => colourOf(u, 'text') ?? [])
-      const grounds = utilities.flatMap((u) => colourOf(u, 'bg') ?? [])
+      const grounds = utilities.flatMap((u) => colourOf(u === 'glass' ? 'bg-glass' : u, 'bg') ?? [])
       for (const ink of texts) {
         for (const ground of grounds) {
           pairs.push({ ink: ink.token, ground: ground.token, at: `${source.file}:${list.line}` })
@@ -61,6 +61,30 @@ function pairsInSet(): Pair[] {
   }
   return pairs
 }
+
+describe('the surface that floats over content', () => {
+  const lists = registrySources().flatMap((source) =>
+    classLists(source).map((list) => ({ at: `${source.file}:${list.line}`, classes: list.classes.map(utilityOf) })),
+  )
+
+  it('is one, and the set draws it by its name', () => {
+    // A surface thinned by hand (`bg-bg/95`) is a ground no promise covers:
+    // the gate measures `--glass`, not somebody's 95.
+    const thinned = lists.flatMap(({ at, classes }) =>
+      classes.filter((name) => /^bg-(?:bg|raise|glass)\/\d+$/.test(name)).map((name) => `${name} at ${at}`),
+    )
+    expect(thinned, 'draw it with `glass`').toEqual([])
+    // A blur of its own belongs to a scrim, which dims a page and carries no words.
+    const blurred = lists
+      .filter(({ classes }) => classes.some((name) => name.startsWith('backdrop-blur')))
+      .filter(({ classes }) => !classes.some((name) => /^bg-black\/\d+$/.test(name)))
+      .map(({ at }) => at)
+    expect(blurred, 'draw it with `glass`').toEqual([])
+    expect(lists.filter(({ classes }) => classes.includes('glass')).map(({ at }) => at.replace(/:\d+$/, ''))).toEqual(
+      expect.arrayContaining(['ui/action-bar.tsx', 'ui/panel.tsx']),
+    )
+  })
+})
 
 describe('inks on fills', () => {
   const pairs = pairsInSet()
@@ -86,12 +110,14 @@ describe('inks on fills', () => {
     expect(strays, 'promise the pair in contrast.ts, where the gate measures it, or draw a promised ink').toEqual([])
   })
 
-  it('keeps faint off the tinted fills', () => {
+  it('keeps faint off the tinted fills and off the glass', () => {
     // Stated on its own because it is the rule most likely to be broken: a
     // selected row or a status is where a product reaches for the quietest
-    // ink, and the one ink not promised there.
-    const tinted = promises.filter((promise) => promise.ink === 'faint' && promise.ground.endsWith('-soft'))
-    expect(tinted.map(promiseName)).toEqual([])
-    expect(pairs.filter((pair) => pair.ink === 'faint' && pair.ground.endsWith('-soft')).map((pair) => pair.at)).toEqual([])
+    // ink, and the one ink not promised there. A caption over a picture is the
+    // same reach.
+    const refused = (ground: string) => ground.endsWith('-soft') || ground === 'glass'
+    const promisedThere = promises.filter((promise) => promise.ink === 'faint' && (refused(promise.ground) || promise.over === 'glass'))
+    expect(promisedThere.map(promiseName)).toEqual([])
+    expect(pairs.filter((pair) => pair.ink === 'faint' && refused(pair.ground)).map((pair) => pair.at)).toEqual([])
   })
 })

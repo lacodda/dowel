@@ -21,8 +21,11 @@ export function promiseRows(mode: ContrastMode): PromiseRow[] {
   const rows = new Map<string, PromiseRow>()
   for (const promise of contrastPromises(mode)) {
     const key = `${promise.ink}/${promise.level}/${promise.kind}`
+    // `glass` is held over black and over white, two promises and one ground:
+    // the page says once, in words, what is behind it.
     const ground = promise.over ? `${promise.ground} over ${promise.over}` : promise.ground
     const row = rows.get(key)
+    if (row?.grounds.includes(ground)) continue
     if (row) row.grounds.push(ground)
     else
       rows.set(key, {

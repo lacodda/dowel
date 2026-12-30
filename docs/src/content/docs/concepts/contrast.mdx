@@ -50,9 +50,48 @@ them, and at 3:1 they would make every screen heavier.
 ```
 
 **Fills do not stack.** An ink on two translucent layers - a soft button on a
-tinted banner, a soft row on a soft surface - is a pair nobody promised, and
+tinted banner, a soft row on a soft surface - is a pair nobody promised (but
+for a hover on `glass`, below), and
 both layers darken or lighten the same way. Put the state somewhere else: a
 solid button on the banner, a mark at the row's edge.
+
+## Over content: `glass`
+
+A legend on a map, the controls of a video, a bar the page scrolls under: the
+ground there is not the theme's, and it may be white behind one word and black
+behind the next. `glass` is the one surface for all of them - the raised surface
+at a part of its opacity, over a blur of what shows through.
+
+```tsx
+<Panel variant="glass" className="absolute top-3 left-3 p-3">...</Panel>
+<div className="rounded-lg border border-line glass">...</div>
+```
+
+Every promise on it is measured twice, over black and over white, and whatever
+lies between follows. The cover is the least that keeps them: 93% in the dark
+theme, 88% in the light one. The blur does not enter the sum - the average of
+white is white - it is there so that the content's own words do not show
+through under yours.
+
+- `text` and `dim` hold on it, and on a `soft` hover over it: a toolbar over a
+  map has buttons.
+- `accent` and the statuses hold on the glass itself, not on their own soft
+  fill there. A pressed toggle on it takes `text`, or a solid fill.
+- `faint` does not. It would take 96%, and there is no glass left at 96%.
+
+**Know your content, and thin it.** Over a sky that is always dark there is
+nothing white to hold out against. The parameter is `--glass-cover`, and from
+there the sum over your own content is yours to check:
+
+```css
+:root.dark {
+  --glass-cover: 72%;
+}
+```
+
+It closes by itself - an opaque surface, whatever the parameter says - for a
+reader who asked for more contrast or for less transparency, under forced
+colours, and on paper.
 
 ## The accent
 
@@ -95,7 +134,8 @@ they are.
 - **The palette gate** resolves the theme in a browser for each of the line's
   products, in both themes and both modes, and measures every pair above.
 - **The ink gate** reads the set's source: where one class list names an ink
-  and a fill, the two have to be a promised pair.
+  and a fill, the two have to be a promised pair. It also refuses a surface
+  thinned by hand: `bg-bg/95` is a ground no promise covers.
 - **The pairs walk** reads every word the stand draws, in both themes, back to
   the token it was drawn in and the fill under it: the pair has to be one the
   list names, and the size a step of the scale. It catches what one class list

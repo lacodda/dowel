@@ -10,10 +10,16 @@ The three surfaces, and the caption that usually sits above one.
 
 ## Notes
 
-**Three variants, for three distances from the page.** `raised` sits on it,
-`floating` has left it — a menu, a popover — and says so with a shadow, and
-`inset` is for something inside another panel, where a second border would be
-a box drawn in a box.
+**Four variants, for where it stands.** `raised` sits on the page, `floating`
+has left it — a menu, a popover — and says so with a shadow, and `inset` is for
+something inside another panel, where a second border would be a box drawn in a
+box.
+
+**`glass` is for content that is not the page.** A legend on a map, the controls
+of a picture or a video: the panel lets some of it through, blurred, and its
+words stay legible whether the content under them is black or white. The quiet
+ink on it is `dim`, which is what `SectionLabel` is drawn in; `faint` is [not
+promised there](/dowel/concepts/contrast/#over-content-glass).
 
 **The corner is `lg`.** The two products this came from disagreed about it —
 16px in one, 12px in the other — for a component with the same name and the
@@ -30,7 +36,7 @@ now, so the argument cannot recur.
 
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
-| `variant` | `raised \| floating \| inset` | `'raised'` |  |
+| `variant` | `raised \| floating \| glass \| inset` | `'raised'` |  |
 
 And every prop of `HTMLAttributes<HTMLDivElement>`, passed on.
 

@@ -77,7 +77,7 @@ describe('what the theme promises', () => {
     const body = normal.filter((promise) => promise.ink === 'text')
     expect(body.every((promise) => promise.level === 'AAA' && promise.kind === 'text')).toBe(true)
     expect(named(body)).toEqual(expect.arrayContaining(['text on bg', 'text on soft over raise', 'text on warn-soft over bg']))
-    expect(body).toHaveLength(6 + 10)
+    expect(body).toHaveLength(6 + 4 + 10)
   })
 
   it('raises what more contrast asks for, and leaves the rest', () => {
@@ -109,9 +109,42 @@ describe('what the theme promises', () => {
     expect(named(normal)).not.toContain('good on bad-soft over raise')
   })
 
+  it('holds an ink on the glass over the darkest and the lightest page', () => {
+    const onGlass = (list: ContrastPromise[]) => list.filter(({ ground, over }) => ground === 'glass' || over === 'glass')
+    // Each of them twice, or a picture could be the one nobody measured.
+    const twice = (list: ContrastPromise[]) => {
+      const behind = (colour: 'black' | 'white') =>
+        list.filter((promise) => promise.behind === colour).map((promise) => promiseName({ ...promise, behind: undefined }))
+      expect(behind('black')).toEqual(behind('white'))
+      return behind('black')
+    }
+    expect(twice(onGlass(normal))).toEqual([
+      'text on glass',
+      'text on soft over glass',
+      'dim on glass',
+      'dim on soft over glass',
+      'accent on glass',
+      'accent-2 on glass',
+      'good on glass',
+      'warn on glass',
+      'bad on glass',
+      'info on glass',
+      'edge on glass',
+      'edge on soft over glass',
+    ])
+    // The glass closes under more contrast, and then it is a surface like any.
+    expect(twice(onGlass(more))).toEqual(expect.arrayContaining(['faint on glass', 'faint on soft over glass', 'line-2 on glass']))
+    // Nothing else asks what the page has behind it.
+    expect([...normal, ...more].filter(({ behind }) => behind).every((promise) => onGlass([promise]).length === 1)).toBe(true)
+  })
+
   it('names a pair by its ink, its ground and what the ground lies over', () => {
     expect(promiseName({ ink: 'faint', ground: 'soft', over: 'raise', kind: 'text', level: 'AA', role: '' })).toBe('faint on soft over raise')
     expect(promiseName({ ink: 'text', ground: 'bg', kind: 'text', level: 'AAA', role: '' })).toBe('text on bg')
+    expect(promiseName({ ink: 'dim', ground: 'glass', behind: 'white', kind: 'text', level: 'AA', role: '' })).toBe('dim on glass, white behind')
+    expect(promiseName({ ink: 'dim', ground: 'soft', over: 'glass', behind: 'black', kind: 'text', level: 'AA', role: '' })).toBe(
+      'dim on soft over glass, black behind',
+    )
   })
 
   it('measures a pair on a translucent ground over its surface, as the screen draws it', () => {
@@ -121,6 +154,17 @@ describe('what the theme promises', () => {
     // White text on half-white over black: a ground of 127.5 grey.
     const overBg = measure({ ink: 'text', ground: 'soft', over: 'bg', kind: 'text', level: 'AA', role: '' }, colour)
     expect(overBg).toBeCloseTo(contrastRatio([255, 255, 255], [127.5, 127.5, 127.5]), 6)
+    // The glass lets the page through, so the page is part of the sum: half of
+    // it over white is not half of it over black.
+    const glazed = { ...colours, glass: [0, 0, 0, 0.5] as Rgba }
+    const onGlass = (promise: Partial<ContrastPromise>) =>
+      measure({ ink: 'text', ground: 'glass', kind: 'text', level: 'AA', role: '', ...promise }, (token) => glazed[token as keyof typeof glazed]!)
+    expect(onGlass({ behind: 'black' })).toBeCloseTo(21, 6)
+    expect(onGlass({ behind: 'white' })).toBeCloseTo(contrastRatio([255, 255, 255], [127.5, 127.5, 127.5]), 6)
+    expect(onGlass({ ground: 'soft', over: 'glass', behind: 'white' })).toBeCloseTo(
+      contrastRatio([255, 255, 255], [191.25, 191.25, 191.25]),
+      6,
+    )
     const overRaise = measure({ ink: 'text', ground: 'soft', over: 'raise', kind: 'text', level: 'AA', role: '' }, colour)
     expect(overRaise).toBeCloseTo(contrastRatio([255, 255, 255], [147.5, 147.5, 147.5]), 6)
   })

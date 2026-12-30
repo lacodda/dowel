@@ -29,10 +29,11 @@ export const actionBarVariants = cva('flex items-center gap-2', {
      *
      * The border is on the side facing the content, so the bar reads as
      * attached to the page rather than floating over it - and only when it is
-     * stuck, because a bar in the middle of a page needs no seam. */
+     * stuck, because a bar in the middle of a page needs no seam. Stuck, it
+     * stands on the theme's one surface for what floats over content. */
     position: {
-      bottom: 'sticky bottom-0 border-t border-line bg-bg/95 py-3 backdrop-blur',
-      top: 'sticky top-0 border-b border-line bg-bg/95 py-3 backdrop-blur',
+      bottom: 'sticky bottom-0 border-t border-line glass py-3',
+      top: 'sticky top-0 border-b border-line glass py-3',
       /* Not stuck at all: a strip in the flow of the page. */
       static: '',
     },

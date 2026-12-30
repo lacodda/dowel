@@ -68,6 +68,12 @@ describe('ActionBar', () => {
     expect(actionBarVariants({ position: 'top' })).toContain('border-b')
   })
 
+  it('stands on the surface for what floats over content, and only when stuck', () => {
+    expect(actionBarVariants({ position: 'bottom' }).split(/\s+/)).toContain('glass')
+    expect(actionBarVariants({ position: 'top' }).split(/\s+/)).toContain('glass')
+    expect(actionBarVariants({ position: 'static' }).split(/\s+/)).not.toContain('glass')
+  })
+
   it('clears what scrolls under it, using the theme order rather than a number', () => {
     const { container } = render(
       <ActionBar position="bottom" aria-label="Form actions">

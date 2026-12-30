@@ -99,7 +99,8 @@ describe('themes', () => {
   it('prints the light theme on paper, pinned dark or not', () => {
     // At the pins' own weight, so neither `.dark` nor the system's light block
     // wins on paper; the values are the light theme's, value for value, but
-    // for the paper's white and the shadows a sheet has no light for.
+    // for the paper's white, the shadows a sheet has no light for, and the
+    // glass, which is closed: a printer blurs nothing.
     const paper = blockBody('@media print')
     expect(paper).toMatch(/:root:not\(\.dark\),\s*:root\.dark\s*\{/)
     expect(paper).toContain('color-scheme: light;')
@@ -108,9 +109,12 @@ describe('themes', () => {
     const values = (body: string) =>
       Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1]!, m[2]!.trim()]))
     const paperValues = values(paper)
+    const { '--glass-cover': cover, ...light } = values(blockBody(':root.light'))
+    expect(cover).toMatch(/^\d+%$/)
     expect(paperValues).toEqual({
-      ...values(blockBody(':root.light')),
+      ...light,
       '--bg': '#ffffff',
+      '--glass': 'var(--raise)',
       '--shadow-lift': 'none',
       '--shadow-raise': 'none',
       '--shadow-float': 'none',
@@ -123,7 +127,18 @@ describe('themes', () => {
     const values = (body: string) =>
       Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1]!, m[2]!.trim()]))
     expect(values(system)).toEqual(values(blockBody(':root.contrast-more')))
-    expect(Object.keys(values(system)).sort()).toEqual(['--dim', '--edge', '--faint', '--line', '--line-2'])
+    expect(Object.keys(values(system)).sort()).toEqual(['--dim', '--edge', '--faint', '--glass', '--line', '--line-2'])
+  })
+
+  it('closes the glass for whoever asked to see less through it', () => {
+    // Each of these is a reader's own setting, so it outranks a product's
+    // `--glass-cover`: the glass itself is replaced, not how much it covers.
+    expect(blockBody(':root {')).toMatch(/--glass: color-mix\(in srgb, var\(--raise\) var\(--glass-cover\), transparent\);/)
+    expect(blockBody('@media (prefers-contrast: more)')).toContain('--glass: var(--raise);')
+    const still = blockBody('@media (prefers-reduced-transparency: reduce)')
+    expect(still).toMatch(/:root:not\(\.dark\),\s*:root\.dark\s*\{/)
+    expect(still).toContain('--glass: var(--raise);')
+    expect(blockBody('@media (forced-colors: active)')).toContain('--glass: Canvas;')
   })
 
   it('lays print over the themes and more contrast over all three', () => {
@@ -140,7 +155,7 @@ describe('themes', () => {
     // and read as a bug on a white ground. Translucent surfaces and the
     // accent-derived tokens are the ones that must swap.
     const light = blockBody(':root.light')
-    for (const name of ['bg', 'raise', 'soft', 'softer', 'line', 'line-2', 'edge', 'text', 'dim', 'faint', 'accent', 'accent-2', 'accent-soft', 'good', 'warn', 'bad', 'info', 'shadow-raise']) {
+    for (const name of ['bg', 'raise', 'soft', 'softer', 'glass-cover', 'line', 'line-2', 'edge', 'text', 'dim', 'faint', 'accent', 'accent-2', 'accent-soft', 'good', 'warn', 'bad', 'info', 'shadow-raise']) {
       expect(light, `\`--${name}\` does not swap in the light theme`).toContain(`--${name}:`)
     }
   })

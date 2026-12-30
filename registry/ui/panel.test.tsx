@@ -12,7 +12,7 @@ describe('Panel', () => {
 
   it('draws every variant, and draws each one differently', () => {
     const base = panelVariants({ variant: 'nonexistent' as never })
-    const variants = ['raised', 'floating', 'inset'] as const
+    const variants = ['raised', 'floating', 'glass', 'inset'] as const
     const drawn = new Map(variants.map((variant) => [variant, panelVariants({ variant })]))
 
     for (const [variant, classes] of drawn) {
@@ -25,6 +25,18 @@ describe('Panel', () => {
     // The difference between a surface on the page and one above it.
     expect(panelVariants({ variant: 'floating' })).toContain('shadow-raise')
     expect(panelVariants({ variant: 'raised' })).not.toContain('shadow')
+  })
+
+  it('lays one ground, whichever variant it is', () => {
+    // `raise` under the glass would close it, and two fills in one list leave
+    // the winner to the order of the stylesheet.
+    for (const variant of ['raised', 'floating', 'glass', 'inset'] as const) {
+      const grounds = panelVariants({ variant })
+        .split(/\s+/)
+        .filter((name) => name === 'glass' || name.startsWith('bg-'))
+      expect(grounds, variant).toHaveLength(1)
+    }
+    expect(panelVariants({ variant: 'glass' }).split(/\s+/)).toEqual(expect.arrayContaining(['glass', 'border', 'border-line']))
   })
 
   it('lets the caller win a conflict', () => {
@@ -44,7 +56,7 @@ describe('SectionLabel', () => {
 
 describe('Panel, for a reader', () => {
   it('passes axe in every variant', async () => {
-    for (const variant of ['raised', 'floating', 'inset'] as const) {
+    for (const variant of ['raised', 'floating', 'glass', 'inset'] as const) {
       const { unmount } = await expectNoA11yViolations(<Panel variant={variant}>content</Panel>)
       unmount()
     }

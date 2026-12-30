@@ -18,6 +18,7 @@ interface Measured {
   ink: string
   ground: string
   over: string | undefined
+  behind: string | undefined
   role: string
   needs: number
   ratio: number | null
@@ -37,6 +38,7 @@ function measureAll(): Measured[] {
       ink: promise.ink,
       ground: promise.ground,
       over: promise.over,
+      behind: promise.behind,
       role: promise.role,
       needs: contrastFloor(promise),
       ratio: resolved ? measure(promise, (token) => colour(token)!) : null,
@@ -102,9 +104,10 @@ export function ContrastReport() {
                         aria-hidden
                         className="inline-flex size-6 items-center justify-center rounded-sm border border-line text-xs font-semibold"
                         style={{
-                          background: row.over
-                            ? `linear-gradient(var(--${row.ground}), var(--${row.ground})), var(--${row.over})`
-                            : `var(--${row.ground})`,
+                          background: [row.ground, row.over]
+                            .flatMap((token) => (token ? `linear-gradient(var(--${token}), var(--${token}))` : []))
+                            .join(', '),
+                          backgroundColor: row.behind,
                           color: `var(--${row.ink})`,
                         }}
                       >

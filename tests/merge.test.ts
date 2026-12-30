@@ -64,6 +64,14 @@ describe('a word of the theme, against the utility that overrules it', () => {
   })
 })
 
+describe('the glass, against a fill', () => {
+  it('goes with its blur when the caller names a surface', () => {
+    expect(cn('border border-line glass', 'bg-raise')).toBe('border border-line bg-raise')
+    expect(cn('bg-raise', 'glass')).toBe('glass')
+    expect(cn('glass', 'hover:bg-soft')).toBe('glass hover:bg-soft')
+  })
+})
+
 describe('the words themselves', () => {
   it('read a width and a height of the theme, so the lists above are not empty', () => {
     expect(steps('spacing')).toContain('rail')

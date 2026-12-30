@@ -54,6 +54,29 @@
    * must work over `--bg` and over `--raise` alike. */
   --soft: rgb(255 255 255 / 0.045);
   --softer: rgb(255 255 255 / 0.025);
+
+  /*
+   * `--glass` - the surface of what floats over content: a legend on a map,
+   * the controls of a picture or a video, a bar that stays while the page
+   * scrolls under it. The raised surface at a part of its opacity, and the
+   * `glass` utility below blurs what it lets through.
+   *
+   * How much it lets through is not a taste but a sum. What is under it is not
+   * the theme's: a photograph may be white behind one word and black behind
+   * the next. So `contrastPromises` holds the inks on it over both - `text` at
+   * AAA, `dim`, the accent and the statuses at AA - and `--glass-cover` is the
+   * least cover that keeps them for every product. Blur does not enter the
+   * sum: it averages what is there, and the average of white is white.
+   *
+   * `faint` is not promised on it, as on a tinted fill: it would need 96% here,
+   * and there is no glass left at 96%.
+   *
+   * A product that knows its content - a night sky, always dark - may set
+   * `--glass-cover` lower, and then the sum over that content is its own.
+   */
+  --glass-cover: 93%;
+  --glass: color-mix(in srgb, var(--raise) var(--glass-cover), transparent);
+
   --line: rgb(255 255 255 / 0.08);
   --line-2: rgb(255 255 255 / 0.15);
 
@@ -307,6 +330,7 @@
      * from the tinted colour, the transparency is stated. */
     --soft: oklch(from color-mix(in oklab, var(--neutral-base) 45%, #181420) l c h / 0.05);
     --softer: oklch(from color-mix(in oklab, var(--neutral-base) 45%, #181420) l c h / 0.03);
+    --glass-cover: 88%;
     --line: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.11);
     --line-2: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.2);
     --edge: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.66);
@@ -402,6 +426,7 @@
   /* The same surfaces as above; see the note there. */
   --soft: oklch(from color-mix(in oklab, var(--neutral-base) 45%, #181420) l c h / 0.05);
   --softer: oklch(from color-mix(in oklab, var(--neutral-base) 45%, #181420) l c h / 0.03);
+  --glass-cover: 88%;
   --line: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.11);
   --line-2: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.2);
   --edge: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.66);
@@ -505,6 +530,7 @@
     --raise: #ffffff;
     --soft: oklch(from color-mix(in oklab, var(--neutral-base) 45%, #181420) l c h / 0.05);
     --softer: oklch(from color-mix(in oklab, var(--neutral-base) 45%, #181420) l c h / 0.03);
+    --glass: var(--raise);
     --line: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.11);
     --line-2: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.2);
     --edge: oklch(from color-mix(in oklab, var(--neutral-base) 30%, #181420) l c h / 0.66);
@@ -569,7 +595,8 @@
  * tinted fills as well as the neutral ones - and the hairlines become
  * boundaries that clear 3:1 (WCAG 1.4.11), `line` against both surfaces and
  * `line-2`, the edge of a control, against every ground a control stands on;
- * `edge`, which clears 3:1 as drawn already, rises with them.
+ * `edge`, which clears 3:1 as drawn already, rises with them. The glass
+ * closes: nothing shows through a surface somebody asked to read better.
  *
  * Written once for both themes: each is a mix of the theme's own text with
  * its own ground, so the light theme's values come out of the same lines as
@@ -586,6 +613,7 @@
     --line: oklch(from var(--text) l c h / 0.52);
     --line-2: oklch(from var(--text) l c h / 0.62);
     --edge: oklch(from var(--text) l c h / 0.7);
+    --glass: var(--raise);
   }
 }
 
@@ -595,6 +623,7 @@
   --line: oklch(from var(--text) l c h / 0.52);
   --line-2: oklch(from var(--text) l c h / 0.62);
   --edge: oklch(from var(--text) l c h / 0.7);
+  --glass: var(--raise);
 }
 
 /*
@@ -614,6 +643,19 @@
     --text: CanvasText;
     --dim: CanvasText;
     --faint: CanvasText;
+    /* The browser keeps the alpha of a fill it forces, and what shows through
+     * is not in the system's colours. */
+    --glass: Canvas;
+  }
+}
+
+/* Whoever asked their system for less transparency gets a surface that lets
+ * nothing through. `--soft` and the tints stay: they lie on the theme's own
+ * surfaces, so what shows through them is the theme. */
+@media (prefers-reduced-transparency: reduce) {
+  :root:not(.dark),
+  :root.dark {
+    --glass: var(--raise);
   }
 }
 
@@ -683,6 +725,7 @@
   --color-raise: var(--raise);
   --color-soft: var(--soft);
   --color-softer: var(--softer);
+  --color-glass: var(--glass);
   --color-line: var(--line);
   --color-line-2: var(--line-2);
   --color-edge: var(--edge);
@@ -1023,13 +1066,31 @@
  * things that are already components: a `<legend>`, a `<th>`, a `<label>`.
  * Its colour is `dim`, not `faint`. A caption heads whatever it stands in -
  * a panel, a menu's group, a selected row's details - and `dim` is the quiet
- * ink promised on every ground, the tinted fills included; `faint` is
+ * ink promised on every ground, the tinted fills and the glass included; `faint` is
  * promised on the neutral surfaces alone. (It was first chosen because
  * `faint` measured 3.45:1 at 10px; the palette gate now holds every pair at
  * every step of the scale, and `faint` was raised to clear AA there.)
  */
 @utility caption {
   @apply text-2xs font-semibold uppercase tracking-caption text-dim;
+}
+
+/*
+ * `glass` - the surface of chrome that floats over content: `--glass` and the
+ * blur behind it, which are one thing and useless apart. A fill that lets a
+ * map's own words through sharp is a second text under the first; a blur under
+ * an opaque fill is work for the graphics card that nobody sees.
+ *
+ * The hairline is not in it, because where it goes is the shape's to say: a
+ * panel has it all round (`Panel variant="glass"`), a stuck bar on the side
+ * that faces the page. `border border-line glass` for anything of your own.
+ *
+ * Which inks may stand on it: `text` and `dim`, also on a `soft` hover;
+ * `accent` and the statuses, on the glass itself. Not `faint`.
+ */
+@utility glass {
+  @apply backdrop-blur-md;
+  background-color: var(--glass);
 }
 
 /*

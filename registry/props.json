@@ -3478,12 +3478,12 @@
           {
             "name": "aria-label",
             "type": "string",
-            "description": "Names the field for a screen reader, when there is no visible label."
+            "description": "What the files are for, said to a screen reader before the zone's own words: \"Attachments\", then \"Drop files here, or choose them\"."
           },
           {
             "name": "aria-labelledby",
             "type": "string",
-            "description": "The `id` of the element that names the field, when it is not the zone's own text."
+            "description": "The `id` of the element that says it on screen, instead."
           },
           {
             "name": "aria-describedby",
@@ -4954,7 +4954,7 @@
         "props": [
           {
             "name": "variant",
-            "type": "raised | floating | inset",
+            "type": "raised | floating | glass | inset",
             "default": "'raised'",
             "variant": true
           }

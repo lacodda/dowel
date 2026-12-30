@@ -38,6 +38,7 @@ plain grey chrome points it at a grey.
 | `--neutral-tint-strong` | The same, for the dimmer inks where the tint needs to carry further. |
 | `--ground` | The untinted base of the page. |
 | `--ink` | The untinted base of the text. |
+| `--glass-cover` | How much of itself `glass` puts over the content under it. |
 
 ## Grounds and surfaces
 
@@ -47,6 +48,14 @@ What a screen is built on: the page, the raised card, and the two translucent li
 - `--raise`
 - `--soft`
 - `--softer`
+
+What floats over content that is not the theme's: a map, a picture, a video. Use it through the `glass` utility, which adds the blur.
+
+- `--glass`
+
+`glass` is the raised surface at a part of its opacity, and that part is worked
+out rather than chosen: [the least that keeps the inks legible](/dowel/concepts/contrast/#over-content-glass)
+over black content and over white.
 
 ## Hairlines
 

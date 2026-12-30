@@ -18,7 +18,8 @@ import { SECTIONS } from './sections'
  * For every visible word, in both themes: its ink is resolved back to the
  * token it was drawn in, its ground to the nearest fill under it (and, for a
  * translucent fill, the surface under that), and the two have to be a pair
- * `contrastPromises` names. Its size has to be a step of the scale or above -
+ * `contrastPromises` names. Under `glass` nothing is looked for: the promise
+ * holds over whatever is there. Its size has to be a step of the scale or above -
  * the floor the palette gate measures from. A word that is disabled, or
  * faded with the element it is in, is not held: WCAG exempts the first, and
  * the second is a moment of a transition.
@@ -36,7 +37,7 @@ const SMALLEST = 10
 test.describe.configure({ mode: 'parallel' })
 
 const promises = [...contrastPromises('normal')]
-const promised = promises.map(promiseName)
+const promised = promises.map((promise) => promiseName({ ...promise, behind: undefined }))
 /** Every token a promise names, in either mode: what a colour on screen can be
  * resolved back to. */
 const tokens = [...new Set([...promises, ...contrastPromises('more')].flatMap((p) => [p.ink, p.ground, ...(p.over ? [p.over] : [])]))]
@@ -94,7 +95,7 @@ function survey({ tokens, promised, smallest }: { tokens: string[]; promised: st
       const fill = style.backgroundColor
       const a = alpha(fill)
       if (a === 0) continue
-      if (a === 1) return translucent ? { ground: translucent, over: key(fill) } : { ground: key(fill) }
+      if (a === 1 || named.get(key(fill))?.has('glass')) return translucent ? { ground: translucent, over: key(fill) } : { ground: key(fill) }
       if (translucent) return undefined
       translucent = key(fill)
     }
