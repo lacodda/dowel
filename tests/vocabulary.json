@@ -254,6 +254,7 @@
     "copyable",
     "date-picker",
     "date-range-picker",
+    "desktop-drop",
     "dialog",
     "diff-lines",
     "diff-view",

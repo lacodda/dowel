@@ -32,7 +32,7 @@ products of the line, [every colour of each resolved](/dowel/reference/palettes/
 for a product that does not draw with a browser - as JSON and as a Rust
 module, from one generator - the line's
 [marks](/dowel/components/product-mark/) at the level their size calls for, and
-a hundred and twenty-seven primitives, each with a page of its own on
+a hundred and twenty-eight primitives, each with a page of its own on
 [the stand](/dowel/stand/), which remembers the theme, the accent and the
 density you left it in, and measures the contrast of whichever you chose; each
 page ends with what axe found on it, in both themes, and the history of its
@@ -1013,7 +1013,7 @@ drawn in all nineteen.
 
 ## Primitive
 
-A single component: Button, Dialog, Select. A hundred and twenty-seven of them.
+A single component: Button, Dialog, Select. A hundred and twenty-eight of them.
 
 A primitive is not a widget with options bolted on — its parts are exposed
 (`DialogPopup`, `DialogTitle`, `DialogActions`) rather than hidden behind props,
@@ -5002,6 +5002,83 @@ a week, a month — is the same shell around its own arithmetic.
 
 ---
 
+# desktop-drop
+
+Source: https://lacodda.github.io/dowel/components/desktop-drop
+
+FENCE0 
+
+See it live on the stand: https://lacodda.github.io/dowel/stand/#desktop-drop
+
+A list that takes a file for the row it is let go on - the buttons play the window.
+
+## Usage
+
+[FileDrop](/dowel/components/file-drop/) draws a zone. Most of what takes files
+in a desktop product is not one: it already has a job, and a file let go on it
+is one more thing it can do. This is the answer with nothing drawn - whether a
+drag is over the part now, and the paths when they are let go on it.
+
+```tsx
+import { useDesktopDrop } from '@/components/ui/desktop-drop'
+import { windowDrop } from '@/components/ui/window-drop'
+
+function Cover({ onPaths }: { onPaths: (paths: string[]) => void }) {
+  const card = useRef<HTMLDivElement>(null)
+  const over = useDesktopDrop({ source: windowDrop, target: card, onDrop: onPaths })
+  return (
+    <div ref={card} className={cn('rounded-lg border border-line', over && 'border-accent bg-accent-soft forced-edge')}>
+      …
+    </div>
+  )
+}
+```
+
+`target: 'window'` takes a drop anywhere, for a page that is one thing - a note
+being written, a folder of files. `onHover` says where the files are held as
+they move, for a target of many parts: light the row a drop would land on, and
+read the same point in `onDrop`.
+
+## Notes
+
+**What is drawn at the point has the last word.** A card under an open dialog
+has a box where the dialog stands, and so has a row scrolled out of its pane. A
+drop on the dialog is not a drop on the card. With `target: 'window'` there is
+nothing to compare with, so a page that opens dialogs over itself says
+`disabled` while one is open.
+
+**It filters nothing.** What a card takes is the product's question, and so is
+what it says about the rest. FileDrop, which has an `accept`, is built on this
+and does both.
+
+**It imports no Tauri.** The window comes in as `source`, so a test plays it
+with ten lines, and a product with more to say about a drag wraps the source. A
+window whose own files can be dragged out of it does not want them back:
+
+```ts
+const fromOutside: DesktopDropSource = {
+  subscribe: (listener) => windowDrop.subscribe((event) => listener(draggingOut() ? { type: 'leave' } : event)),
+}
+```
+
+Keep a wrapper like that outside the component: a new `source` is a new
+subscription.
+
+**The keyboard needs another way in.** Nobody drops a file without a pointer, so
+whatever takes one also has a button that picks one.
+
+## Exports
+
+| Export | Type | |
+| --- | --- | --- |
+| `useDesktopDrop` | `(options) => boolean` | Whether a drag from the desktop is over the target |
+| `DesktopDropOptions` | `{ source, target, onDrop, onHover?, disabled? }` | |
+| `DesktopDropSource` | `{ subscribe(listener) }` | Where the window's drops come from |
+| `DesktopDropEvent` | `enter`, `over`, `drop` or `leave` | What a window says, in the page's pixels |
+| `DropPoint` | `{ x, y }` | A point in the page's pixels |
+
+---
+
 # Dialog
 
 Source: https://lacodda.github.io/dowel/components/dialog
@@ -6250,6 +6327,31 @@ list the extensions you want beside any type (`image/*,.png,.jpg,.webp`) and
 check a size when you open the file. A type with no extension beside it takes no
 path — each one comes back to `desktop.onReject` with the reason `type`, rather
 than being let through unchecked. `maxFiles` holds on both paths.
+
+**`desktop.pick` makes the press answer in paths too.** What a file input hands
+over in a Tauri window is a file without its path, so a product that keeps
+paths would get them by a drop and not by a press. Give it the system's own
+dialog and the zone is a button that opens it:
+
+```tsx
+import { open } from '@tauri-apps/plugin-dialog'
+
+<FileDrop
+  accept=".png,.jpg,.webp"
+  onFiles={() => {}}
+  desktop={{ source: windowDrop, pick: () => open({ multiple: true, filters }), onPaths: attach }}
+>
+```
+
+What was picked goes through the same filters to the same `onPaths`, a dialog
+shut without a choice does nothing, and a second press while one is open opens
+no other. There is no file input under the zone then, so `onFiles` hears only
+the drops a browser would hand over.
+
+**What takes files is not always a zone.** A card that already has a job, the
+rows of a table, a note being written:
+[desktop-drop](/dowel/components/desktop-drop/) is the hook underneath, with
+nothing drawn.
 
 **The lit state counts enters and leaves rather than toggling.** `dragleave`
 fires when the pointer crosses onto a *child* of the zone, so a zone that
@@ -13663,6 +13765,10 @@ import { windowDrop } from '@/components/ui/window-drop'
 </FileDrop>
 ```
 
+A part of the screen that is not a zone - a card, a table, a page being
+written - hears the same source through
+[`useDesktopDrop`](/dowel/components/desktop-drop/).
+
 **One listener, shared.** The first zone that subscribes starts it, the last
 one to leave stops it, and every zone on the screen hears every event and keeps
 the drop that lands on its own box — two zones side by side never both take one
@@ -13674,7 +13780,7 @@ divided by `devicePixelRatio`, which counts the page's zoom as well as the
 screen's scale, so a zone compares it with `getBoundingClientRect()` and
 nothing else.
 
-**It is the only file of FileDrop's that imports Tauri.** A product in a browser
+**It is the only file of the three that imports Tauri.** A product in a browser
 installs FileDrop and not this, and pays for no `@tauri-apps/api`. Outside
 Tauri — a browser preview, a test, the stand — subscribing does nothing rather
 than throwing on the first render.
@@ -13688,7 +13794,7 @@ arrive asks again.
 
 | Export | Type | |
 | --- | --- | --- |
-| `windowDrop` | `DesktopDropSource` | The window's drops — the `source` of a FileDrop's `desktop` prop |
+| `windowDrop` | `DesktopDropSource` | The window's drops — the `source` of `useDesktopDrop`, and of a FileDrop's `desktop` prop |
 
 ---
 
@@ -17221,6 +17327,7 @@ project. Search by a name, by a word from what an item is for, or by a prop:
 - **Copyable** (`https://lacodda.github.io/dowel/r/copyable.json`): Any text that someone will eventually want to copy - an id, a path, a hash, a token - copied with one click.
 - **DatePicker** (`https://lacodda.github.io/dowel/r/date-picker.json`): The trigger is a button rather than a text input, and that is the decision worth stating.
 - **DateRangePicker** (`https://lacodda.github.io/dowel/r/date-range-picker.json`): The interesting part is the state between them.
+- **DesktopDrop** (`https://lacodda.github.io/dowel/r/desktop-drop.json`): A Tauri window takes a drop from the desktop before the page does and says it once, for the whole window: the paths, and where the pointer was.
 - **Dialog** (`https://lacodda.github.io/dowel/r/dialog.json`): The parts are exposed rather than wrapped in one component with `title` and `footer` props. Exports `Dialog`, `DialogTrigger`, `DialogClose`, `DialogBackdrop`, `DialogPopup`, `DialogHeader`, `DialogBody`, `DialogActions`, `DialogTitle`, `DialogDescription`.
 - **DiffLines** (`https://lacodda.github.io/dowel/r/diff-lines.json`): Split out like `line-scale` and `table-sort`: a product that wants to know how much moved between two drafts - to put a number in a list, to decide whether to offer the comparison at all - should not have to render a component to find out.
 - **DiffView** (`https://lacodda.github.io/dowel/r/diff-view.json`): The question this answers is "how did this read before, and how does it read now" - a version against the one before it, a proposal against what is there, a file against what is on disk.

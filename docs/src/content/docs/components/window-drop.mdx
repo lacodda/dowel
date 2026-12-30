@@ -1,6 +1,6 @@
 ---
 title: window-drop
-description: Files dragged onto a Tauri window from the desktop, as the source a FileDrop listens to.
+description: Files dragged onto a Tauri window from the desktop, as the source a FileDrop or a part of your own listens to.
 ---
 
 import Stand from '../../../components/Stand.astro'
@@ -34,6 +34,10 @@ import { windowDrop } from '@/components/ui/window-drop'
 </FileDrop>
 ```
 
+A part of the screen that is not a zone - a card, a table, a page being
+written - hears the same source through
+[`useDesktopDrop`](/dowel/components/desktop-drop/).
+
 **One listener, shared.** The first zone that subscribes starts it, the last
 one to leave stops it, and every zone on the screen hears every event and keeps
 the drop that lands on its own box — two zones side by side never both take one
@@ -45,7 +49,7 @@ divided by `devicePixelRatio`, which counts the page's zoom as well as the
 screen's scale, so a zone compares it with `getBoundingClientRect()` and
 nothing else.
 
-**It is the only file of FileDrop's that imports Tauri.** A product in a browser
+**It is the only file of the three that imports Tauri.** A product in a browser
 installs FileDrop and not this, and pays for no `@tauri-apps/api`. Outside
 Tauri — a browser preview, a test, the stand — subscribing does nothing rather
 than throwing on the first render.
@@ -59,4 +63,4 @@ arrive asks again.
 
 | Export | Type | |
 | --- | --- | --- |
-| `windowDrop` | `DesktopDropSource` | The window's drops — the `source` of a FileDrop's `desktop` prop |
+| `windowDrop` | `DesktopDropSource` | The window's drops — the `source` of `useDesktopDrop`, and of a FileDrop's `desktop` prop |

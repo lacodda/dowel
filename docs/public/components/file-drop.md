@@ -64,6 +64,31 @@ check a size when you open the file. A type with no extension beside it takes no
 path — each one comes back to `desktop.onReject` with the reason `type`, rather
 than being let through unchecked. `maxFiles` holds on both paths.
 
+**`desktop.pick` makes the press answer in paths too.** What a file input hands
+over in a Tauri window is a file without its path, so a product that keeps
+paths would get them by a drop and not by a press. Give it the system's own
+dialog and the zone is a button that opens it:
+
+```tsx
+import { open } from '@tauri-apps/plugin-dialog'
+
+<FileDrop
+  accept=".png,.jpg,.webp"
+  onFiles={() => {}}
+  desktop={{ source: windowDrop, pick: () => open({ multiple: true, filters }), onPaths: attach }}
+>
+```
+
+What was picked goes through the same filters to the same `onPaths`, a dialog
+shut without a choice does nothing, and a second press while one is open opens
+no other. There is no file input under the zone then, so `onFiles` hears only
+the drops a browser would hand over.
+
+**What takes files is not always a zone.** A card that already has a job, the
+rows of a table, a note being written:
+[desktop-drop](/dowel/components/desktop-drop/) is the hook underneath, with
+nothing drawn.
+
 **The lit state counts enters and leaves rather than toggling.** `dragleave`
 fires when the pointer crosses onto a *child* of the zone, so a zone that
 toggled on it flickers as the pointer moves over its own text — the commonest

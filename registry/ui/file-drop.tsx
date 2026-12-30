@@ -1,14 +1,8 @@
-import {
-  useCallback,
-  useEffect,
-  useEffectEvent,
-  useId,
-  useRef,
-  useState,
-  type DragEvent,
-  type ReactNode,
-} from 'react'
+import { useCallback, useId, useRef, useState, type DragEvent, type ReactNode } from 'react'
 import { cn } from 'dowel-ui'
+import { useDesktopDrop, type DesktopDropSource } from './desktop-drop'
+
+export type { DesktopDropEvent, DesktopDropSource } from './desktop-drop'
 
 /*
  * FileDrop.
@@ -48,9 +42,16 @@ import { cn } from 'dowel-ui'
  * path. Its `source` says where the window's drops come from - `windowDrop`
  * from the `window-drop` item, which is the one file here that imports
  * Tauri, so a product in a browser installs none of it - and every zone on
- * the screen hears every drop and keeps the one that lands on its own box.
+ * the screen hears every drop and keeps the one that lands on it
+ * (`desktop-drop`, which is there for what takes files and is not a zone).
  * kilna's styles screen has two zones side by side; one picture must not
  * become a copy in both.
+ *
+ * **And the picker is the product's.** What an `<input type="file">` hands
+ * over in a Tauri window is a file without its path, so a product that keeps
+ * paths would get them by a drop and not by a press. `desktop.pick` opens the
+ * system's own dialog instead: the zone is then a button, and what was picked
+ * goes through the same filters to the same `onPaths`.
  *
  * A path has no type and no size until something reads the disk, so on that
  * path `accept` is matched by its extensions alone and `maxSize` is not
@@ -73,24 +74,16 @@ export type PathRejection = {
   reason: 'type' | 'count'
 }
 
-/** What a window says about files dragged over it from the desktop, with the
- * position already in the page's own pixels. */
-export type DesktopDropEvent =
-  | { type: 'enter' | 'over'; x: number; y: number }
-  | { type: 'drop'; x: number; y: number; paths: string[] }
-  | { type: 'leave' }
-
-/** Where a window's drops come from: anything a zone can subscribe to and
- * stop hearing. `windowDrop` is Tauri's; a test hands in its own. */
-export interface DesktopDropSource {
-  subscribe(listener: (event: DesktopDropEvent) => void): () => void
-}
-
 /** The desktop path of a zone: where the drops come from and what to do with
  * the paths. One prop, so a zone cannot listen without saying what it takes. */
 export interface DesktopDrop {
   source: DesktopDropSource
-  /** Called with the paths that landed on this zone and passed the filters. */
+  /** Opens the system's own dialog and answers with what was chosen, or `null`
+   * - the shape Tauri's `open()` answers in. Given one, the zone is a button
+   * and there is no file input under it. */
+  pick?(): Promise<string | string[] | null>
+  /** Called with the paths that landed on this zone, or were picked, and
+   * passed the filters. */
   onPaths: (paths: string[]) => void
   /** Called with the ones that did not, so the product can say why. */
   onReject?: (rejections: PathRejection[]) => void
@@ -141,11 +134,6 @@ function pathMatchesAccept(path: string, accept: string | undefined): boolean {
     .some((entry) => entry.startsWith('.') && name.endsWith(entry))
 }
 
-/** Whether a point in the page's pixels falls on the box, edges included. */
-function landsOn(box: DOMRect, x: number, y: number): boolean {
-  return x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
-}
-
 /** Whether a file matches an `accept` list. Handles the three forms the
  * attribute takes: an extension, a full type, and a wildcard type. */
 function matchesAccept(file: File, accept: string | undefined): boolean {
@@ -184,11 +172,6 @@ export function FileDrop({
    * them, so a boolean would flicker while the pointer moves across the zone's
    * own label. The depth counter is what makes "still inside" answerable. */
   const [depth, setDepth] = useState(0)
-  /* The window's drag is a position rather than an enter and a leave on this
-   * element, so it is a boolean of its own: over this box, or not. */
-  const [desktopOver, setDesktopOver] = useState(false)
-  const over = depth > 0 || desktopOver
-
   const takePaths = (paths: string[]) => {
     if (!desktop) return
     const accepted: string[] = []
@@ -202,34 +185,24 @@ export function FileDrop({
     if (rejected.length) desktop.onReject?.(rejected)
   }
 
-  /* Read when an event arrives rather than subscribed to: the props a product
-   * writes inline change on every render, and subscribing again each time
-   * would lose the events that land while one listener is taken down and the
-   * next put up. */
-  const hear = useEffectEvent((event: DesktopDropEvent) => {
-    if (event.type === 'leave' || disabled) {
-      setDesktopOver(false)
-      return
-    }
-    const box = zoneRef.current?.getBoundingClientRect()
-    const here = box !== undefined && landsOn(box, event.x, event.y)
-    if (event.type === 'drop') {
-      setDesktopOver(false)
-      if (here) takePaths(event.paths)
-      return
-    }
-    setDesktopOver(here)
-  })
+  /* The window's drag is a position rather than an enter and a leave on this
+   * element, so it is heard apart from them. */
+  const desktopOver = useDesktopDrop({ source: desktop?.source, target: zoneRef, onDrop: takePaths, disabled })
+  const over = depth > 0 || desktopOver
 
-  const source = desktop?.source
-  useEffect(() => {
-    if (!source) return
-    const stop = source.subscribe((event) => hear(event))
-    return () => {
-      stop()
-      setDesktopOver(false)
+  const picking = useRef(false)
+  const openPicker = async () => {
+    // One dialog at a time: a second press while it is open would open
+    // another behind it.
+    if (!desktop?.pick || picking.current) return
+    picking.current = true
+    try {
+      const picked = await desktop.pick()
+      if (picked !== null) takePaths([picked].flat())
+    } finally {
+      picking.current = false
     }
-  }, [source])
+  }
 
   const take = useCallback(
     (list: FileList | null) => {
@@ -286,28 +259,44 @@ export function FileDrop({
         className,
       )}
     >
-      <label htmlFor={inputId} className={cn('block', !disabled && 'cursor-pointer')}>
-        {children}
-      </label>
-      <input
-        ref={inputRef}
-        id={inputId}
-        type="file"
-        accept={accept}
-        multiple={multiple}
-        disabled={disabled}
-        {...aria}
-        onChange={(event) => {
-          take(event.target.files)
-          // Cleared so that choosing the same file twice in a row still fires
-          // a change - otherwise the second attempt silently does nothing.
-          event.target.value = ''
-        }}
-        /* Visually hidden, not `hidden`: it stays focusable, keeps its place
-         * in the tab order, and the label above still points at a real
-         * control. `display: none` would take all three away. */
-        className="sr-only"
-      />
+      {desktop?.pick ? (
+        <button
+          type="button"
+          id={inputId}
+          disabled={disabled}
+          {...aria}
+          onClick={() => void openPicker()}
+          // Its focus is drawn on the zone, as the input's is.
+          className="block w-full outline-none not-disabled:cursor-pointer"
+        >
+          {children}
+        </button>
+      ) : (
+        <>
+          <label htmlFor={inputId} className={cn('block', !disabled && 'cursor-pointer')}>
+            {children}
+          </label>
+          <input
+            ref={inputRef}
+            id={inputId}
+            type="file"
+            accept={accept}
+            multiple={multiple}
+            disabled={disabled}
+            {...aria}
+            onChange={(event) => {
+              take(event.target.files)
+              // Cleared so that choosing the same file twice in a row still fires
+              // a change - otherwise the second attempt silently does nothing.
+              event.target.value = ''
+            }}
+            /* Visually hidden, not `hidden`: it stays focusable, keeps its place
+             * in the tab order, and the label above still points at a real
+             * control. `display: none` would take all three away. */
+            className="sr-only"
+          />
+        </>
+      )}
     </div>
   )
 }

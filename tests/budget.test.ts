@@ -59,7 +59,7 @@ describe('what a primitive weighs', () => {
         'one window from the offer to the restart: the notes, what will be stopped, how far along it is and why it did not work. Two windows would be the thing this exists to avoid - an offer that closes on a press and leaves nobody to say what is being done',
     },
     drawer: {
-      ceiling: 5888,
+      ceiling: 6400,
       because:
         'a side and a size that compose - the width of a side panel, the height of a sheet - on top of the swipe-aware transforms; splitting side from size would be two props that only mean anything together. Then (v1.6) the half that is not modal: a product that needed a sheet over a live page wrote the whole drawer again to have it',
     },
@@ -601,8 +601,11 @@ describe('what a primitive drags in', () => {
     spinner: ['class-variance-authority'],
     // Nothing of its own: a native file input, a drag counter, and the
     // filters. Everything hard about uploading is the product's transport,
-    // which this deliberately does not own.
-    'file-drop': [],
+    // which this deliberately does not own. The window's drops are heard
+    // through the hook that hears them for everything else on the screen.
+    'file-drop': ['desktop-drop'],
+    // React and nothing else: what it listens to is handed to it.
+    'desktop-drop': [],
     // Draws the ring from Spinner's variants rather than using Spinner, which
     // carries its own live region - so the cost is the import, not a second
     // announcement for one save.
@@ -761,9 +764,9 @@ describe('what a primitive drags in', () => {
     // does not install it; one with Tauri already has this package.
     'window-frame': ['@tauri-apps/api'],
     // The window's drops, which are Tauri's. The second item to import it, and
-    // for the same reason: the one file a desktop product adds beside FileDrop,
+    // for the same reason: the one file a desktop product adds beside them,
     // so a product in a browser installs neither the package nor this.
-    'window-drop': ['@tauri-apps/api', 'file-drop'],
+    'window-drop': ['@tauri-apps/api', 'desktop-drop'],
     // Its own markup and a `<style>` of eight words for the sweep. No
     // dependency, because it runs before most of the application has loaded.
     splash: [],

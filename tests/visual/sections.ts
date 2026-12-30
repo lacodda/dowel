@@ -64,6 +64,7 @@ export const SECTIONS = [
   'tag-input',
   'file-drop',
   'window-drop',
+  'desktop-drop',
   'color-field',
   'action-bar',
   'save-state',

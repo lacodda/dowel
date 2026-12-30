@@ -411,6 +411,59 @@ describe('FileDrop, on the desktop', () => {
     expect(latest).toHaveBeenCalledWith(['/a.png'])
   })
 
+  describe('with a picker of its own', () => {
+    const zone = (pick: () => Promise<string | string[] | null>, props: Partial<FileDropProps> = {}, desktop = {}) => (
+      <Zone {...props} desktop={{ source: source(), pick, onPaths: vi.fn(), ...desktop }} />
+    )
+
+    it('is a button that opens it, with no file input to pick files without paths', async () => {
+      const pick = vi.fn().mockResolvedValue(['/a/one.png', '/a/notes.txt'])
+      const [onPaths, onReject] = [vi.fn(), vi.fn()]
+      const { container } = await expectNoA11yViolations(zone(pick, { accept: '.png' }, { onPaths, onReject }))
+      expect(container.querySelector('input')).toBeNull()
+
+      await userEvent.tab()
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Attachments' }))
+      await userEvent.keyboard('{Enter}')
+      // The filters are the zone's, whichever way the paths came.
+      expect(onPaths).toHaveBeenCalledExactlyOnceWith(['/a/one.png'])
+      expect(onReject).toHaveBeenCalledExactlyOnceWith([{ path: '/a/notes.txt', reason: 'type' }])
+    })
+
+    it('takes the one path a dialog for one answers with, and nothing for a dialog shut', async () => {
+      const pick = vi.fn().mockResolvedValueOnce('/a/one.png').mockResolvedValueOnce(null)
+      const [onPaths, onReject] = [vi.fn(), vi.fn()]
+      render(zone(pick, {}, { onPaths, onReject }))
+      await userEvent.click(screen.getByText('Drop here'))
+      await userEvent.click(screen.getByText('Drop here'))
+      expect(pick).toHaveBeenCalledTimes(2)
+      expect(onPaths.mock.calls).toEqual([[['/a/one.png']]])
+      expect(onReject).not.toHaveBeenCalled()
+    })
+
+    it('opens one dialog at a time', async () => {
+      let answer: (picked: null) => void = () => {}
+      const pick = vi.fn(() => new Promise<null>((resolve) => (answer = resolve)))
+      render(zone(pick))
+      await userEvent.dblClick(screen.getByRole('button'))
+      expect(pick).toHaveBeenCalledOnce()
+      await act(async () => answer(null))
+      await userEvent.click(screen.getByRole('button'))
+      expect(pick).toHaveBeenCalledTimes(2)
+    })
+
+    it('opens nothing while disabled', async () => {
+      const pick = vi.fn().mockResolvedValue(null)
+      render(zone(pick, { disabled: true }))
+      expect((screen.getByRole('button') as HTMLButtonElement).disabled).toBe(true)
+    })
+
+    it('keeps its id, for a label that points at it', () => {
+      render(zone(vi.fn(), { id: 'cover' }))
+      expect(screen.getByRole('button').id).toBe('cover')
+    })
+  })
+
   it('leaves the browser path as it was', () => {
     const window = source()
     const onFiles = vi.fn()

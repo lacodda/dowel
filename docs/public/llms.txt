@@ -55,6 +55,7 @@ Components are copied into a project with `npx shadcn add <url>` rather than imp
 - [Copyable](https://lacodda.github.io/dowel/components/copyable.md): Any text worth showing is worth being able to take away.
 - [DatePicker](https://lacodda.github.io/dowel/components/date-picker.md): A field that opens a month, and a value a form can carry.
 - [DateRangePicker](https://lacodda.github.io/dowel/components/date-range-picker.md): Two days chosen in two clicks, and the half-made range in between.
+- [desktop-drop](https://lacodda.github.io/dowel/components/desktop-drop.md): Files let go on one part of a Tauri window, for a part that is not a drop zone - a card, the rows of a table, a page being written.
 - [Dialog](https://lacodda.github.io/dowel/components/dialog.md): A question the reader has to answer before anything else continues.
 - [diff-lines](https://lacodda.github.io/dowel/components/diff-lines.md): The comparison behind DiffView - an exact line diff, and the pairing that makes two columns line up.
 - [DiffView](https://lacodda.github.io/dowel/components/diff-view.md): Two drafts side by side, with what moved between them shown - and the two columns kept in step, which is the whole point.
@@ -145,7 +146,7 @@ Components are copied into a project with `npx shadcn add <url>` rather than imp
 - [UpdateStatus](https://lacodda.github.io/dowel/components/update-status.md): Which version this is, and whether there is a newer one - with a state for the answer that did not come.
 - [VirtualGrid](https://lacodda.github.io/dowel/components/virtual-grid.md): Rows in columns, a hundred thousand of them, with one chosen - a window of rows, a keyboard that walks all of them, rows read by index, a heading that stands and a layer over the rows in view.
 - [VirtualList](https://lacodda.github.io/dowel/components/virtual-list.md): A hundred thousand rows that puts a screenful in the DOM, and keeps the scrollbar honest.
-- [window-drop](https://lacodda.github.io/dowel/components/window-drop.md): Files dragged onto a Tauri window from the desktop, as the source a FileDrop listens to.
+- [window-drop](https://lacodda.github.io/dowel/components/window-drop.md): Files dragged onto a Tauri window from the desktop, as the source a FileDrop or a part of your own listens to.
 - [WindowFrame](https://lacodda.github.io/dowel/components/window-frame.md): The window's own frame for a window with no system frame - the title bar with its documents, the three buttons, drag and double-click, and the edges you resize by.
 - [Wizard](https://lacodda.github.io/dowel/components/wizard.md): A Stepper, the current step's content and Back / Next / Finish - with a check on every way forward, focus moved to each new step, and nothing lost on Back.
 

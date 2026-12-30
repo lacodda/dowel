@@ -1,9 +1,9 @@
 import { getCurrentWebview, type DragDropEvent } from '@tauri-apps/api/webview'
-import type { DesktopDropEvent, DesktopDropSource } from './file-drop'
+import type { DesktopDropEvent, DesktopDropSource } from './desktop-drop'
 
 /*
- * Files dragged onto a Tauri window from the desktop, as a source FileDrop
- * listens to.
+ * Files dragged onto a Tauri window from the desktop, as a source FileDrop and
+ * `useDesktopDrop` listen to.
  *
  * With `dragDropEnabled` - Tauri's default on Windows - the window takes a
  * drop from a folder before the page does. No `drop` event reaches an
@@ -21,7 +21,7 @@ import type { DesktopDropEvent, DesktopDropSource } from './file-drop'
  * scale - so a zone compares it with `getBoundingClientRect()` and nothing
  * else.
  *
- * It is the only file of FileDrop's that imports Tauri. A product in a
+ * It is the only file of the three that imports Tauri. A product in a
  * browser does not install it, and outside Tauri - a browser preview, a test,
  * the stand - subscribing is a no-op rather than a throw on the first render.
  */
@@ -66,7 +66,8 @@ function toPage(payload: DragDropEvent): DesktopDropEvent {
   return { type: payload.type, x, y }
 }
 
-/** The window's drops - the `source` of a FileDrop's `desktop` prop. */
+/** The window's drops - the `source` of `useDesktopDrop`, and of a FileDrop's
+ * `desktop` prop. */
 export const windowDrop: DesktopDropSource = {
   subscribe(listener) {
     // The bridge is what `getCurrentWebview` reads its label from, so its

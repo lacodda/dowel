@@ -1,37 +1,13 @@
 import { useRef, useState } from 'react'
 import { Row } from '../row'
 import { Button } from '../../../registry/ui/button'
-import { FileDrop, type DesktopDropEvent, type DesktopDropSource } from '../../../registry/ui/file-drop'
+import { FileDrop } from '../../../registry/ui/file-drop'
+import { centreOf, useStandWindow } from './stand-window'
 
 /*
- * The stand runs in a browser, where no window takes a drop before the page:
- * `windowDrop` subscribes to nothing here. So the window is played by the
- * buttons below - a source of the same shape, saying what Tauri would say -
- * and the two zones show the part that matters: each keeps the drop that
- * lands on its own box, and the other stays out of it.
+ * The two zones show the part that matters: each keeps the drop that lands on
+ * its own box, and the other stays out of it.
  */
-
-/** A window the buttons speak for. */
-function useStandWindow() {
-  const listeners = useRef(new Set<(event: DesktopDropEvent) => void>())
-  const [source] = useState<DesktopDropSource>(() => ({
-    subscribe(listener) {
-      listeners.current.add(listener)
-      return () => listeners.current.delete(listener)
-    },
-  }))
-  const say = (event: DesktopDropEvent) => {
-    for (const listener of [...listeners.current]) listener(event)
-  }
-  return { source, say }
-}
-
-/** The centre of an element, in the page's pixels - where the window would
- * say the pointer is. */
-function centreOf(element: HTMLElement | null) {
-  const box = element?.getBoundingClientRect()
-  return box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : { x: -1, y: -1 }
-}
 
 export function WindowDropSection() {
   const window = useStandWindow()

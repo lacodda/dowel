@@ -224,6 +224,9 @@ describe('every item', () => {
     // Not a component but the source one listens to: `windowDrop`, the
     // window's drops that FileDrop subscribes to on the desktop.
     'window-drop',
+    // The hook under FileDrop's desktop half, for what takes files and is not
+    // a zone.
+    'desktop-drop',
   ])
 
   it('names a component the way a consumer types it', () => {
