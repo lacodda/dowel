@@ -68,10 +68,17 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'rounded-md bg-accent font-semibold text-on-accent not-data-disabled:hover:bg-accent-2',
+        /*
+         * The filled two are a box by their fill alone, and a contrast theme
+         * takes fills away: the answer that stands out was a word with nothing
+         * round it, beside a ghost that kept its line. There they get the
+         * ghost's border - not an outline, which is the focus's.
+         */
+        primary:
+          'rounded-md bg-accent font-semibold text-on-accent not-data-disabled:hover:bg-accent-2 forced-colors:border',
         ghost:
           'rounded-md border border-line text-dim not-data-disabled:hover:border-line-2 not-data-disabled:hover:text-text',
-        soft: 'rounded-md bg-accent-soft text-accent not-data-disabled:hover:bg-accent-soft/60',
+        soft: 'rounded-md bg-accent-soft text-accent not-data-disabled:hover:bg-accent-soft/60 forced-colors:border',
         danger: 'rounded-md text-bad not-data-disabled:hover:bg-bad-soft',
         /*
          * The destructive one in the quiet one's outline, for the place where it
