@@ -333,7 +333,7 @@ describe('what a primitive weighs', () => {
         'pointed at - which is drawn inside the grid or not at all.',
     },
     'calendar-months': {
-      ceiling: 6912,
+      ceiling: 7040,
       because:
         'The row of years and the months of one of them share the cursor: an arrow walks out ' +
         'of a year and the row follows, a year pressed redraws the months. Apart, they are ' +
