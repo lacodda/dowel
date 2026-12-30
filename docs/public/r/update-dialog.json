@@ -5,7 +5,7 @@
   "title": "UpdateDialog",
   "description": "One window from the offer to the restart. The notes are every release the person has missed, not the newest alone; what is going on and will be stopped is said before the press, not asked about after it; and once pressed, the window stays where it is and says what is being done, because the next thing that happens is that the whole product closes. So while there is `progress` it cannot be shut: that would hide a restart, not prevent it.",
   "dependencies": [
-    "dowel-ui@^1.5.0"
+    "dowel-ui@^1.6.0"
   ],
   "registryDependencies": [
     "https://lacodda.github.io/dowel/r/button.json",

@@ -5,7 +5,7 @@
   "title": "UpdateChannel",
   "description": "The stable one, or the early builds of the next major as well. Two cards rather than a switch: \"alpha: on\" says nothing of what comes of it, and what comes of it - rawness, and data an older version cannot read - is the whole of the choice.",
   "dependencies": [
-    "dowel-ui@^1.5.0"
+    "dowel-ui@^1.6.0"
   ],
   "registryDependencies": [
     "https://lacodda.github.io/dowel/r/radio-group.json"

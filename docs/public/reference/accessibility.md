@@ -39,7 +39,7 @@ a known gap rather than a fault of the product, and the way out is upstream: a
 label prop or a locale in Base UI. The command palette's input stands inside
 its popup, so it draws the button only while focus is trapped.
 
-Run by axe 4.14.1 against `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice`: 134 items of the stand, in two themes each; 47 rules applied, 13 WCAG criteria checked, 134 items with nothing owed.
+Run by axe 4.14.1 against `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice`: 135 items of the stand, in two themes each; 47 rules applied, 13 WCAG criteria checked, 135 items with nothing owed.
 
 ## Not yet passed
 
@@ -73,6 +73,7 @@ Nothing: every item passes every rule that applied to it, in both themes.
 | breadcrumbs | 15 |  |  |
 | button | 16 |  |  |
 | calendar-math | 4 |  |  |
+| calendar-months | 18 |  |  |
 | calendar-popover | 15 |  |  |
 | calendar | 21 |  |  |
 | channel-dialog | 17 | `aria-toggle-field-name` |  |

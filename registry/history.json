@@ -57,6 +57,19 @@
   ],
   "action-bar": [
     {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "one surface for what floats over content",
+          "date": "2026-12-30",
+          "commit": "bb36c603ec"
+        }
+      ]
+    },
+    {
       "version": "1.3.0",
       "changes": [
         {
@@ -220,6 +233,19 @@
     }
   ],
   "agents": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "one surface for what floats over content",
+          "date": "2026-12-30",
+          "commit": "bb36c603ec"
+        }
+      ]
+    },
     {
       "version": "0.36.0",
       "changes": [
@@ -658,6 +684,27 @@
   ],
   "button": [
     {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "rows for icon buttons and for fields that grow",
+          "date": "2026-12-30",
+          "commit": "5a586b0706"
+        },
+        {
+          "type": "fix",
+          "scope": "button",
+          "breaking": false,
+          "summary": "keep a filled button a box under forced colours",
+          "date": "2026-12-30",
+          "commit": "bb66804fe2"
+        }
+      ]
+    },
+    {
       "version": "1.5.0",
       "changes": [
         {
@@ -750,6 +797,27 @@
     }
   ],
   "calendar": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "calendar",
+          "breaking": false,
+          "summary": "tell the chosen day over a ground of the accent",
+          "date": "2026-12-30",
+          "commit": "616ce6ff4b"
+        },
+        {
+          "type": "feat",
+          "scope": "calendar",
+          "breaking": false,
+          "summary": "months and years behind the title, and what a day holds",
+          "date": "2026-12-30",
+          "commit": "482156db05"
+        }
+      ]
+    },
     {
       "version": "1.3.0",
       "changes": [
@@ -933,6 +1001,37 @@
       ]
     }
   ],
+  "calendar-months": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "calendar",
+          "breaking": false,
+          "summary": "name a month in the order it is seen",
+          "date": "2026-12-30",
+          "commit": "adaf5ebdcc"
+        },
+        {
+          "type": "fix",
+          "scope": "calendar",
+          "breaking": false,
+          "summary": "keep what a month holds out of its button's own text",
+          "date": "2026-12-30",
+          "commit": "b6542ca441"
+        },
+        {
+          "type": "feat",
+          "scope": "calendar",
+          "breaking": false,
+          "summary": "months and years behind the title, and what a day holds",
+          "date": "2026-12-30",
+          "commit": "482156db05"
+        }
+      ]
+    }
+  ],
   "calendar-popover": [
     {
       "version": "1.4.0",
@@ -944,6 +1043,21 @@
           "summary": "measure a body that is a ScrollArea in its viewport",
           "date": "2026-12-08",
           "commit": "d33233e9b4"
+        }
+      ]
+    }
+  ],
+  "channel-dialog": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": null,
+          "breaking": false,
+          "summary": "the update screen - status, notes, dialog, channel",
+          "date": "2026-12-30",
+          "commit": "e6e0de2b8c"
         }
       ]
     }
@@ -1276,6 +1390,19 @@
     }
   ],
   "combobox": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "rows for icon buttons and for fields that grow",
+          "date": "2026-12-30",
+          "commit": "5a586b0706"
+        }
+      ]
+    },
     {
       "version": "1.3.0",
       "changes": [
@@ -1848,6 +1975,19 @@
   ],
   "date-picker": [
     {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "calendar",
+          "breaking": false,
+          "summary": "months and years behind the title, and what a day holds",
+          "date": "2026-12-30",
+          "commit": "482156db05"
+        }
+      ]
+    },
+    {
       "version": "1.4.0",
       "changes": [
         {
@@ -1962,6 +2102,19 @@
   ],
   "date-range-picker": [
     {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "calendar",
+          "breaking": false,
+          "summary": "months and years behind the title, and what a day holds",
+          "date": "2026-12-30",
+          "commit": "482156db05"
+        }
+      ]
+    },
+    {
       "version": "1.4.0",
       "changes": [
         {
@@ -2070,6 +2223,21 @@
           "summary": "dates, on Intl rather than on a date library",
           "date": "2026-09-02",
           "commit": "5ec8403592"
+        }
+      ]
+    }
+  ],
+  "desktop-drop": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "desktop-drop",
+          "breaking": false,
+          "summary": "a drop from the desktop on any part of the screen",
+          "date": "2026-12-30",
+          "commit": "9fcc7414f5"
         }
       ]
     }
@@ -2349,6 +2517,35 @@
     }
   ],
   "drawer": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "refactor",
+          "scope": "drawer",
+          "breaking": false,
+          "summary": "tell the panel's shapes apart by yes and no",
+          "date": "2026-12-30",
+          "commit": "7412a0c824"
+        },
+        {
+          "type": "refactor",
+          "scope": "drawer",
+          "breaking": false,
+          "summary": "name the drawer's shapes where the gates read them",
+          "date": "2026-12-30",
+          "commit": "f10010683f"
+        },
+        {
+          "type": "feat",
+          "scope": "drawer",
+          "breaking": false,
+          "summary": "a sheet over a page that goes on",
+          "date": "2026-12-30",
+          "commit": "f67da2ab65"
+        }
+      ]
+    },
     {
       "version": "1.5.0",
       "changes": [
@@ -2630,6 +2827,19 @@
   ],
   "field-draft": [
     {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "field-draft",
+          "breaking": false,
+          "summary": "send the old value typed back while a save is out",
+          "date": "2026-12-30",
+          "commit": "485b458831"
+        }
+      ]
+    },
+    {
       "version": "1.2.0",
       "changes": [
         {
@@ -2657,6 +2867,27 @@
     }
   ],
   "file-drop": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "file-drop",
+          "breaking": false,
+          "summary": "name the zone by the words on it as well",
+          "date": "2026-12-30",
+          "commit": "ea642a36b8"
+        },
+        {
+          "type": "feat",
+          "scope": "desktop-drop",
+          "breaking": false,
+          "summary": "a drop from the desktop on any part of the screen",
+          "date": "2026-12-30",
+          "commit": "9fcc7414f5"
+        }
+      ]
+    },
     {
       "version": "1.5.0",
       "changes": [
@@ -3718,6 +3949,19 @@
   ],
   "number-field": [
     {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "number-field",
+          "breaking": false,
+          "summary": "leave no English name on the step buttons",
+          "date": "2026-12-30",
+          "commit": "18e94e4190"
+        }
+      ]
+    },
+    {
       "version": "1.1.0",
       "changes": [
         {
@@ -3942,6 +4186,19 @@
   ],
   "pagination": [
     {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "pagination",
+          "breaking": false,
+          "summary": "tell the current page apart under forced colours",
+          "date": "2026-12-30",
+          "commit": "6a28b5e563"
+        }
+      ]
+    },
+    {
       "version": "0.41.0",
       "changes": [
         {
@@ -3969,6 +4226,19 @@
     }
   ],
   "panel": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "one surface for what floats over content",
+          "date": "2026-12-30",
+          "commit": "bb36c603ec"
+        }
+      ]
+    },
     {
       "version": "0.39.0",
       "changes": [
@@ -4010,6 +4280,19 @@
     }
   ],
   "password-field": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "carry every rule Base UI writes for itself",
+          "date": "2026-12-30",
+          "commit": "38999823a2"
+        }
+      ]
+    },
     {
       "version": "1.1.0",
       "changes": [
@@ -4334,6 +4617,19 @@
   ],
   "radio-group": [
     {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "radio-group",
+          "breaking": false,
+          "summary": "RadioCard, a choice with a line under it",
+          "date": "2026-12-30",
+          "commit": "c4e1d6f853"
+        }
+      ]
+    },
+    {
       "version": "1.5.0",
       "changes": [
         {
@@ -4530,6 +4826,21 @@
       ]
     }
   ],
+  "release-notes": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": null,
+          "breaking": false,
+          "summary": "the update screen - status, notes, dialog, channel",
+          "date": "2026-12-30",
+          "commit": "e6e0de2b8c"
+        }
+      ]
+    }
+  ],
   "reorderable-list": [
     {
       "version": "0.41.0",
@@ -4572,6 +4883,19 @@
     }
   ],
   "save-state": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "save-state",
+          "breaking": false,
+          "summary": "say a failure in the region that was there before it",
+          "date": "2026-12-30",
+          "commit": "49004f6d4b"
+        }
+      ]
+    },
     {
       "version": "1.2.0",
       "changes": [
@@ -5487,6 +5811,19 @@
   ],
   "spinner": [
     {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "fix",
+          "scope": "button",
+          "breaking": false,
+          "summary": "keep a filled button a box under forced colours",
+          "date": "2026-12-30",
+          "commit": "bb66804fe2"
+        }
+      ]
+    },
+    {
       "version": "0.37.0",
       "changes": [
         {
@@ -5514,6 +5851,19 @@
     }
   ],
   "splash": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "splash",
+          "breaking": false,
+          "summary": "write the page's half of the splash when it is built",
+          "date": "2026-12-30",
+          "commit": "1281c0a55a"
+        }
+      ]
+    },
     {
       "version": "1.3.0",
       "changes": [
@@ -5991,6 +6341,19 @@
   ],
   "tag-input": [
     {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "rows for icon buttons and for fields that grow",
+          "date": "2026-12-30",
+          "commit": "5a586b0706"
+        }
+      ]
+    },
+    {
       "version": "1.5.0",
       "changes": [
         {
@@ -6085,6 +6448,43 @@
     }
   ],
   "theme": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "rows for icon buttons and for fields that grow",
+          "date": "2026-12-30",
+          "commit": "5a586b0706"
+        },
+        {
+          "type": "feat",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "one surface for what floats over content",
+          "date": "2026-12-30",
+          "commit": "bb36c603ec"
+        },
+        {
+          "type": "fix",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "fill a mark with the system's ink under forced colours",
+          "date": "2026-12-30",
+          "commit": "1195386177"
+        },
+        {
+          "type": "fix",
+          "scope": "theme",
+          "breaking": false,
+          "summary": "carry every rule Base UI writes for itself",
+          "date": "2026-12-30",
+          "commit": "38999823a2"
+        }
+      ]
+    },
     {
       "version": "1.3.0",
       "changes": [
@@ -7038,6 +7438,51 @@
       ]
     }
   ],
+  "update-channel": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": null,
+          "breaking": false,
+          "summary": "the update screen - status, notes, dialog, channel",
+          "date": "2026-12-30",
+          "commit": "e6e0de2b8c"
+        }
+      ]
+    }
+  ],
+  "update-dialog": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": null,
+          "breaking": false,
+          "summary": "the update screen - status, notes, dialog, channel",
+          "date": "2026-12-30",
+          "commit": "e6e0de2b8c"
+        }
+      ]
+    }
+  ],
+  "update-status": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": null,
+          "breaking": false,
+          "summary": "the update screen - status, notes, dialog, channel",
+          "date": "2026-12-30",
+          "commit": "e6e0de2b8c"
+        }
+      ]
+    }
+  ],
   "virtual-grid": [
     {
       "version": "1.4.0",
@@ -7142,6 +7587,19 @@
     }
   ],
   "window-drop": [
+    {
+      "version": "1.6.0",
+      "changes": [
+        {
+          "type": "feat",
+          "scope": "desktop-drop",
+          "breaking": false,
+          "summary": "a drop from the desktop on any part of the screen",
+          "date": "2026-12-30",
+          "commit": "9fcc7414f5"
+        }
+      ]
+    },
     {
       "version": "1.2.0",
       "changes": [
