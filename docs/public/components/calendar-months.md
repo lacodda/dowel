@@ -41,8 +41,9 @@ named by the years it turns to - "2019 – 2023" - which is more than "earlier"
 would say.
 
 **What a month holds is yours to show.** `renderMonth` draws a line under the
-name - a count, a dot - and `monthName` says it to whoever cannot see it. The
-line is kept where it is empty, so the names of a year stand at one height.
+name - a count, a dot - and `monthName` says it to whoever cannot see it:
+"February, 14 entries, 2026", in the order it is seen, so begin with the count
+where the line shows one. The line is kept where it is empty, so the names of a year stand at one height.
 
 ```tsx
 <CalendarMonths

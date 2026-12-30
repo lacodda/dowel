@@ -205,6 +205,7 @@ export function CalendarMonths({
         {monthsOf(at).map((month) => {
           // Not `disabled`, as with a day: the cursor walks over it.
           const shut = (max !== undefined && month > max) || (min !== undefined && addDays(addMonths(month, 1), -1) < min)
+          const held = monthName?.(month)
           return (
             <button
               // By its year as well, so turning the year moves the focus to
@@ -213,7 +214,11 @@ export function CalendarMonths({
               type="button"
               data-month={month}
               tabIndex={month === at ? 0 : -1}
-              aria-label={[write.full(month), monthName?.(month)].filter(Boolean).join(', ')}
+              // In the order it is seen, the month and then what it holds,
+              // and the year after them: "February 14" is not to be found in
+              // "February 2026, 14 entries" by whoever says what they see to
+              // a machine that listens (WCAG 2.5.3).
+              aria-label={held ? `${write.month(month)}, ${held}, ${write.year(month)}` : write.full(month)}
               aria-pressed={month === chosen}
               aria-current={month === now ? 'date' : undefined}
               aria-disabled={shut || undefined}
@@ -235,15 +240,14 @@ export function CalendarMonths({
               <span className="block max-w-full truncate first-letter:uppercase">{write.month(month)}</span>
               {renderMonth !== undefined && (
                 // Its line is there when it is empty, or the names of a year
-                // would stand at two heights. Hidden from the name, which says
-                // it in words: read as the button's own text, "February 14" is
-                // not in "February 2026, 14 entries" (WCAG 2.5.3).
-                <span
-                  aria-hidden
-                  className="flex h-4 items-center text-2xs font-normal tabular-nums text-dim group-aria-pressed/month:text-inherit"
-                >
-                  {renderMonth(month)}
-                </span>
+                // would stand at two heights. A space before it: two blocks
+                // side by side read as one word, "February14".
+                <>
+                  {' '}
+                  <span className="flex h-4 items-center text-2xs font-normal tabular-nums text-dim group-aria-pressed/month:text-inherit">
+                    {renderMonth(month)}
+                  </span>
+                </>
               )}
             </button>
           )

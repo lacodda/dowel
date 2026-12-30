@@ -551,7 +551,7 @@ describe('the months behind the title', () => {
     render(<Example min="2026-09-08" max="2026-10-20" monthName={(month) => (month === '2026-10-01' ? '4 releases' : undefined)} />)
     await user.click(title())
     expect(screen.getByRole('button', { name: 'August 2026' }).getAttribute('aria-disabled')).toBe('true')
-    expect(screen.getByRole('button', { name: 'October 2026, 4 releases' }).getAttribute('aria-disabled')).toBeNull()
+    expect(screen.getByRole('button', { name: 'October, 4 releases, 2026' }).getAttribute('aria-disabled')).toBeNull()
     expect(screen.getByRole('button', { name: 'November 2026' }).getAttribute('aria-disabled')).toBe('true')
   })
 

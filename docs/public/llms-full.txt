@@ -27,7 +27,7 @@ the steps it has, what a component will and will not do for you.
 
 ## Status
 
-**v1.5.0.** The theme and its scales, an accent for each of the nineteen
+**v1.6.0.** The theme and its scales, an accent for each of the nineteen
 products of the line, [every colour of each resolved](/dowel/reference/palettes/)
 for a product that does not draw with a browser - as JSON and as a Rust
 module, from one generator - the line's
@@ -46,7 +46,11 @@ time - and the first four are drawn together in [kilna-lite](/dowel/demo/). Date
 and numbers are written in the application's language, never the browser's, and
 a month of days holds the screen it is given; the two date pickers are one
 [shell](/dowel/components/calendar-popover/) a product's own picker is drawn
-in too. Every box the set scrolls - a screen, a rail, a dialog's body, a table,
+in too, and the title of a month opens the months of any year. A desktop
+product's first second and its next version are in the set as well: the
+[splash](/dowel/components/splash/) a build writes into the page before React is
+there, and the [screen](/dowel/components/update-status/) that says what is new
+and puts it in. Every box the set scrolls - a screen, a rail, a dialog's body, a table,
 a code block, a long list - scrolls under the line's
 [overlay bar](/dowel/concepts/scrollbars/), and so does this site. A key is written once, in one
 [list of commands](/dowel/components/commands/) the keyboard, the palette and
@@ -2913,8 +2917,9 @@ named by the years it turns to - "2019 – 2023" - which is more than "earlier"
 would say.
 
 **What a month holds is yours to show.** `renderMonth` draws a line under the
-name - a count, a dot - and `monthName` says it to whoever cannot see it. The
-line is kept where it is empty, so the names of a year stand at one height.
+name - a count, a dot - and `monthName` says it to whoever cannot see it:
+"February, 14 entries, 2026", in the order it is seen, so begin with the count
+where the line shows one. The line is kept where it is empty, so the names of a year stand at one height.
 
 ```tsx
 <CalendarMonths
