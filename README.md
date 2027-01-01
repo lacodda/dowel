@@ -182,7 +182,7 @@ $ npx dowel update --write
 
 ## Status
 
-**v1.6.1.** In daily use across ten products of the line.
+**v1.7.0.** In daily use across ten products of the line.
 [What stays put](https://lacodda.github.io/dowel/concepts/stability/) says what
 a 1.x release can no longer do to a product, and the
 [changelog](https://github.com/lacodda/dowel/blob/main/CHANGELOG.md) what each

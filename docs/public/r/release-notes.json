@@ -5,7 +5,7 @@
   "title": "ReleaseNotes",
   "description": "An update rarely takes somebody one version forward. They open the product after three weeks, and a window that shows the notes of the newest release alone hides two others: the thing they notice first after the restart is the one nobody told them about. So the notes come as a list, one part per release, newest first, and `missedReleases` says which belong in it.",
   "dependencies": [
-    "dowel-ui@^1.6.1"
+    "dowel-ui@^1.7.0"
   ],
   "registryDependencies": [],
   "files": [

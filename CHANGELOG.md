@@ -2,6 +2,36 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.7.0] - 2027-01-01
+
+### Bug Fixes
+- Ask for the Base UI a copy was written against
+- Answer --help with the usage and a zero
+
+### CI
+- Try the commit in the projects lyrn makes
+- Put a release out in one pass
+
+### Documentation
+- Rewrap a comment
+
+### Features
+- Bring untouched copies level with dowel update
+- Describe a snippet by the registry when its source does not
+- Read a token as a colour for a canvas
+- Name the copies a release changed, and the commands
+
+### Refactoring
+- Keep one list of its sections
+- Read a frozen minor from its tag
+
+### Testing
+- Keep a component's budget in one entry
+- Hold every spelling of the site's address together
+- Run the gate in contexts rather than in a process a file
+- Take the overflow mark away before the sheet is a screen
+- Set the floors of what this version added
+
 ## [1.6.1] - 2026-12-30
 
 ### Bug Fixes

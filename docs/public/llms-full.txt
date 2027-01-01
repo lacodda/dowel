@@ -1,4 +1,4 @@
-# dowel 1.6.1
+# dowel 1.7.0
 
 The complete documentation of the lacodda line design system, generated from the same sources the site is built from.
 
@@ -27,7 +27,7 @@ the steps it has, what a component will and will not do for you.
 
 ## Status
 
-**v1.6.1.** The theme and its scales, an accent for each of the nineteen
+**v1.7.0.** The theme and its scales, an accent for each of the nineteen
 products of the line, [every colour of each resolved](/dowel/reference/palettes/)
 for a product that does not draw with a browser - as JSON and as a Rust
 module, from one generator - the line's
@@ -17045,7 +17045,7 @@ $ npx dowel update --write
 
 ```console
 $ npx dowel outdated
-dowel-ui 1.6.1 is out, and 1.5.0 is installed here.
+dowel-ui 1.7.0 is out, and 1.5.0 is installed here.
 
 Changed since - 4 of the 29 copies here:
   action-bar 1.6.0
@@ -17083,7 +17083,7 @@ When the upgrade brings a new Base UI, or dowel has renamed something,
 
 ```console
 $ npx dowel update
-46 copies against dowel-ui 1.6.1: 34 current, 11 behind, 1 edited here.
+46 copies against dowel-ui 1.7.0: 34 current, 11 behind, 1 edited here.
 
 Replace - nobody here has changed these
   action-bar         as of 1.3.0

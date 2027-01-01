@@ -6,7 +6,7 @@
   "description": "Two to five options, one of them chosen, all of them in view - a radio group in a segment's clothes.",
   "dependencies": [
     "@base-ui/react@^1.10.0",
-    "dowel-ui@^1.6.1"
+    "dowel-ui@^1.7.0"
   ],
   "registryDependencies": [],
   "files": [
