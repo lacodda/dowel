@@ -20,9 +20,10 @@
  * changed, by name, and the two commands that bring them over. A name there
  * is read from the same file `dowel outdated` answers from.
  *
- * Appended to git-cliff's notes by `.github/workflows/release.yml`:
+ * The publish job of `.github/workflows/ci.yml` puts it after the changelog's
+ * section:
  *
- *   node tools/release-notes.mjs v0.36.0
+ *   node tools/release-notes.mjs vX.Y.Z
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -129,7 +130,7 @@ export function readInputs(root = defaultRoot) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const tag = process.argv[2]
   if (!tag || !/^v\d+\.\d+\.\d+$/.test(tag)) {
-    console.error('usage: node tools/release-notes.mjs v0.36.0')
+    console.error('usage: node tools/release-notes.mjs vX.Y.Z')
     process.exit(2)
   }
   const inputs = { tag, ...readInputs() }

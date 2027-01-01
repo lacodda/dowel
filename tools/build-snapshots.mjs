@@ -24,8 +24,8 @@ import { fileURLToPath } from 'node:url'
 const defaultRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const REGISTRY = 'docs/public/r'
 
-/** The first release of each minor, oldest first: `[['v1.6', 'v1.6.0'], ...]`.
- * The first and not the newest: a path that never changes cannot follow a
+/** The first release of each minor, oldest first, as `[minor, tag]`. The first
+ * and not the newest: a path that never changes cannot follow a
  * patch. */
 export function firstReleases(tags) {
   const first = new Map()

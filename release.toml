@@ -1,0 +1,40 @@
+# How dowel is released, read by furca's release engine: `furca release plan`
+# says what the next release is and what stands in its way, `furca release run`
+# makes the release commit and pushes it, waits while ci.yml checks it, tags it
+# and puts it out, and checks what went out. `lyrn check` reads it too.
+# Reference: https://lacodda.github.io/furca/reference/release/
+
+[project]
+name = "dowel"
+changelog = "CHANGELOG.md"
+# The package is what ships; the workspace around it is private and carries
+# no version.
+manifests = ["packages/dowel/package.json"]
+# ADRs record what happened, and the versions they name are history. The other
+# two are written by the build.
+as_written = ["docs/adr/", "docs/public/", "registry/"]
+
+[bump]
+# What carries the number beside the manifest: the history of every item, the
+# registry's pin of the package, and the docs as machines read them.
+after = [
+    "node tools/build-history.mjs",
+    "pnpm build",
+]
+
+[gate]
+# The lint alone: it takes seconds and builds nothing. The rest of the gate is
+# CI, which the run waits for before the tag.
+commands = [
+    "pnpm exec eslint .",
+]
+
+[ci]
+provider = "github"
+workflow = "ci.yml"
+publish = "publish.yml"
+
+[[package]]
+registry = "npm"
+name = "dowel-ui"
+manifest = "packages/dowel/package.json"

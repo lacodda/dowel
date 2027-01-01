@@ -133,3 +133,22 @@ reads every tracked file for addresses, home paths and machine names.
 changelog is written from them by git-cliff, and each component's page lists
 the commits that touched its file - so the subject line is read by people
 choosing whether to upgrade.
+
+## Releasing
+
+[furca](https://github.com/lacodda/furca)'s release engine runs a release from
+[`release.toml`](release.toml): `furca release plan` says what the next one is
+and what stands in its way, and `furca release run` makes the release commit
+and pushes it. `ci.yml` checks that commit, tags it when everything is green and
+puts the release out; `publish.yml` then takes the package to npm, and the
+documentation follows it. The notes end with a
+[checklist](.github/release-notes.md), ticked on the release page once the
+package has been installed the way a consumer does it.
+
+## Decisions and dependencies
+
+A decision that shaped the code has a record in
+[`docs/adr/`](docs/adr/README.md). Dependencies are updated by hand, at most
+once a week, in a commit of their own: Dependabot is off on purpose
+([ADR 0014](docs/adr/0014-dependabot-is-off.md)), and the audit workflows fail
+on a published advisory or a license outside the accepted list.

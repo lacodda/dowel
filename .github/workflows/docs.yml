@@ -20,8 +20,7 @@ concurrency:
 jobs:
   # The registry pins every component to `dowel-ui@^<this version>`, so a site
   # deployed before npm has that version promises an install that fails
-  # (ETARGET, seen live in v0.29.1, when this job beat the publish by a
-  # minute). A push that raised the version deploys nothing: the release's
+  # (ETARGET, seen live, when this job beat the publish by a minute). A push that raised the version deploys nothing: the release's
   # publish job sends the docs out once npm serves it, and waits here for the
   # registry to answer.
   npm:
@@ -34,8 +33,8 @@ jobs:
         id: version
         env:
           # Asked for by the publish job: npm may take a while to answer. Five
-          # minutes was not enough for v1.4.0, whose deploy was skipped and had
-          # to be sent again by hand; ten is.
+          # minutes was not enough once, and the deploy it skipped had to be sent
+          # again by hand; ten is.
           ATTEMPTS: ${{ github.event_name == 'workflow_dispatch' && '40' || '1' }}
         run: |
           version=$(node -p "require('./packages/dowel/package.json').version")
