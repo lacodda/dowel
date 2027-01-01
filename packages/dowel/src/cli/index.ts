@@ -742,7 +742,7 @@ function commandUpdate(options: Options): Outcome {
 
   const files = plan.behind.length + placed.length
   say()
-  if (files === 0) say(green(plan.edited.length > 0 ? 'Nothing to take again: the rest are current.' : 'Every copy is current.'))
+  if (files === 0) say(green(plan.edited.length > 0 ? 'Nothing to take again.' : 'Every copy is current.'))
   else if (options.write) say(`${green('Wrote')} ${counted(files, 'file')}. The type checker and the linter say what your own code makes of them.`)
   else say(dim('Nothing was written. Run again with --write.'))
   return 0
@@ -857,16 +857,20 @@ Everything reads the catalogue inside the installed package; only outdated asks
 the network. https://lacodda.github.io/dowel/guides/migration/
 `
 
+/** `--help` asks for the usage wherever it stands, and is an answer rather than
+ * a mistake. */
+const asksHelp = (argv: readonly string[]) => argv.includes('--help') || argv.includes('-h')
+
 /** Any command, the one that asks the network included. What the executable
  * runs; `run` is every command that answers from the installed package. */
 export async function main(argv: readonly string[], ask?: typeof fetch): Promise<Outcome> {
   const command = argv.find((arg) => !arg.startsWith('-'))
-  if (command !== 'outdated') return run(argv)
+  if (command !== 'outdated' || asksHelp(argv)) return run(argv)
   return commandOutdated(parseOptions(argv.filter((arg) => arg !== command)), ask)
 }
 
 export function run(argv: readonly string[]): Outcome {
-  const command = argv.find((arg) => !arg.startsWith('-'))
+  const command = asksHelp(argv) ? 'help' : argv.find((arg) => !arg.startsWith('-'))
   const options = parseOptions(argv.filter((arg) => arg !== command))
 
   switch (command) {

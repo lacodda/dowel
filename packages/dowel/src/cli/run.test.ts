@@ -129,8 +129,9 @@ describe('exit codes', () => {
     expect(printed()).toContain('migration tools')
   })
 
-  it('is 0 for `help`, which was asked for', () => {
-    expect(run(['help'])).toBe(0)
+  it.each([['help'], ['--help'], ['-h'], ['update', '--write', '--help']])('is 0 for `%s %s %s`, which was asked for', (...argv) => {
+    expect(run(argv.filter(Boolean))).toBe(0)
+    expect(printed()).toMatch(/^dowel - migration tools/)
   })
 
   it('is 2 when the directory does not exist', () => {
@@ -439,7 +440,7 @@ Nothing was written. Run again with --write.
 Left alone - yours, with changes of your own: dowel diff <name>
   beta  +1 -1
 
-Nothing to take again: the rest are current.
+Nothing to take again.
 `)
   })
 
@@ -587,6 +588,13 @@ Then
   it('hands every other command on', async () => {
     expect(await main(['help'])).toBe(0)
     expect(printed()).toContain('dowel outdated')
+  })
+
+  it('says what it can do without asking the network', async () => {
+    const asked = vi.fn()
+    expect(await main(['outdated', '--help'], asked)).toBe(0)
+    expect(printed()).toMatch(/^dowel - migration tools/)
+    expect(asked).not.toHaveBeenCalled()
   })
 })
 
