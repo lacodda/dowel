@@ -180,7 +180,7 @@ they are.
   [accessibility report](/dowel/reference/accessibility/). It sees one accent;
   the palette gate sees all of them.
 
-The [stand](/dowel/stand/) measures the same list live, in the accent, theme
+The [stand](https://lacodda.github.io/dowel/stand/) measures the same list live, in the accent, theme
 and contrast mode on screen.
 
 ## Forced colours

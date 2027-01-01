@@ -61,14 +61,11 @@ npx shadcn@latest add https://lacodda.github.io/dowel/r/button.json
 npx shadcn@latest add https://lacodda.github.io/dowel/r/app.json   # or a whole set
 ```
 
-A hundred and twenty-nine primitives so far - controls, forms drawn from a JSON
-Schema, overlays on [Base UI](https://base-ui.com), menus, the command palette
-and every key it lists, tables and long lists, charts, a month of days, loading
-and empty screens, markdown, code and diffs, a screen's frame and how it
-divides, a desktop window's own chrome, what is new in the next version and the
-press that puts it in, and the line's marks. Every box among them that scrolls -
-a screen, a rail, a dialog's body, a table, a code block, a long list - scrolls
-under the line's overlay bar, never beside a gutter.
+A hundred and twenty-nine primitives so far: controls, forms drawn from a JSON
+Schema, overlays on [Base UI](https://base-ui.com), menus and the command
+palette, tables and long lists, charts, markdown, code and diffs, a screen's
+frame, a desktop window's own chrome, and the line's marks. Each box that
+scrolls does it under [a bar drawn over its content](https://lacodda.github.io/dowel/components/scroll-area/).
 
 Each is written in the vocabulary - no raw colours, no `dark:` utilities, no
 date in the browser's language - and runs its own gate: axe, the keyboard, a
@@ -168,13 +165,11 @@ $ npx dowel doctor
 The installation is coherent.
 ```
 
-That is the whole loop, and it is the one the line's second product actually
-went through. kasl-server had written its own theme first, in the same words -
-`bg`, `raise`, `line`, `dim`, `accent` - so moving over deleted about a hundred
-and thirty lines and changed nothing on screen except one thing it silently
-fixed: the hand-written theme pinned dark ink on the accent for both themes,
-which was right on gold and wrong on the darkened gold the light theme uses,
-where it measured 3.49:1. Derived, it is white there, at 6.01:1.
+That is the whole loop, and it is the one the line's second product went
+through. kasl-server had written its own theme first, in the same words, so
+moving over deleted about a hundred and thirty lines. One thing changed on
+screen: the old theme put dark ink on the darkened gold of light mode, at
+3.49:1. Derived, it is white there, at 6.01:1.
 
 **Bring the copies along when dowel moves.** A component is your file, and most
 of them nobody ever edits. Those are told apart from the ones you did, and
@@ -187,17 +182,11 @@ $ npx dowel update --write
 
 ## Status
 
-The theme, the scales, an accent per product and a hundred and twenty-nine
-primitives are in daily use across ten products of the line, with five blocks
-and a demo built from them. Every component installs from a versioned registry
-and passes its gate before it ships: axe, a dependency budget, the scale, a
-picture in both themes, every ink at its contrast floor for every product, the
-keyboard driven in a real browser, every overlay held inside the window, and
-tests that a weekly mutation run proves would notice a fault. The names are
-recorded and held for 1.0, and [what stays put](https://lacodda.github.io/dowel/concepts/stability/)
-says what a release can no longer do to a product.
-
-Released versions and what landed in each: [CHANGELOG](https://github.com/lacodda/dowel/blob/main/CHANGELOG.md).
+**v1.6.1.** In daily use across ten products of the line.
+[What stays put](https://lacodda.github.io/dowel/concepts/stability/) says what
+a 1.x release can no longer do to a product, and the
+[changelog](https://github.com/lacodda/dowel/blob/main/CHANGELOG.md) what each
+one brought.
 
 ## Documentation
 

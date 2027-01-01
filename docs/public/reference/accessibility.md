@@ -2,7 +2,7 @@
 
 Source: https://lacodda.github.io/dowel/reference/accessibility
 
-Every item on [the stand](/dowel/stand/) is put through
+Every item on [the stand](https://lacodda.github.io/dowel/stand/) is put through
 [axe-core](https://github.com/dequelabs/axe-core) in a real browser, in the dark
 theme and in the light one, against WCAG 2.2 at A and AA and axe's own best
 practices. The numbers below are that run. They are not typed here: the browser

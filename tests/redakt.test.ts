@@ -24,8 +24,8 @@ import { describe, expect, it } from 'vitest'
  * - a path into somebody's home directory;
  * - a host on a private network's names (`.pi`, `.lan`, `.local`).
  *
- * One exception, and it is not private: the package's `author`, which npm
- * publishes on purpose.
+ * Two exceptions, and neither is private: the package's `author`, which npm
+ * publishes on purpose, and `.mailmap`, which says what every commit does.
  */
 
 const root = resolve(import.meta.dirname, '..')
@@ -82,7 +82,7 @@ describe('nothing here is anybody', () => {
       if (RESERVED_DOMAIN.test(match)) return true
       // The package's author, which npm publishes on purpose.
       return /^\s*"author":/.test(line)
-    })
+    }).filter(({ file }) => file !== '.mailmap')
     expect(found, `an address off a reserved domain:\n${show(found)}`).toEqual([])
   })
 

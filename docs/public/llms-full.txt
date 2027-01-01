@@ -12,13 +12,13 @@ One theme, one token vocabulary, one set of primitives - so every product in the
 
 ## Three places
 
-**[The stand](/dowel/stand/)** is where the components are. Every one of them,
+**[The stand](https://lacodda.github.io/dowel/stand/)** is where the components are. Every one of them,
 live, in either theme and in the accent of any product of the line — change the
 accent and watch what follows from it: the hover shade, the soft fill, the focus
 ring, the colour of text on an accent fill. None of which a component states for
 itself.
 
-**[The demo](/dowel/demo/)** is where they are used: kilna-lite, a small
+**[The demo](https://lacodda.github.io/dowel/demo/)** is where they are used: kilna-lite, a small
 product made of nothing but the [blocks](/dowel/blocks/list-detail-screen/) -
 whole screens built from the components - on an invented world.
 
@@ -33,7 +33,7 @@ for a product that does not draw with a browser - as JSON and as a Rust
 module, from one generator - the line's
 [marks](/dowel/components/product-mark/) at the level their size calls for, and
 a hundred and twenty-nine primitives, each with a page of its own on
-[the stand](/dowel/stand/), which remembers the theme, the accent and the
+[the stand](https://lacodda.github.io/dowel/stand/), which remembers the theme, the accent and the
 density you left it in, and measures the contrast of whichever you chose; each
 page ends with what axe found on it, in both themes, and the history of its
 file, release by release - the whole of the first is the
@@ -42,7 +42,7 @@ from the JSON Schema its data already has, by
 [SchemaFields](/dowel/components/schema-fields/). Five
 [blocks](/dowel/blocks/list-detail-screen/) - a list beside the open thing,
 settings, a sign-in, a dashboard's first day, a text read a paragraph at a
-time - and the first four are drawn together in [kilna-lite](/dowel/demo/). Dates
+time - and the first four are drawn together in [kilna-lite](https://lacodda.github.io/dowel/demo/). Dates
 and numbers are written in the application's language, never the browser's, and
 a month of days holds the screen it is given; the two date pickers are one
 [shell](/dowel/components/calendar-popover/) a product's own picker is drawn
@@ -537,7 +537,7 @@ they are.
   [accessibility report](/dowel/reference/accessibility/). It sees one accent;
   the palette gate sees all of them.
 
-The [stand](/dowel/stand/) measures the same list live, in the accent, theme
+The [stand](https://lacodda.github.io/dowel/stand/) measures the same list live, in the accent, theme
 and contrast mode on screen.
 
 ## Forced colours
@@ -16112,7 +16112,7 @@ property is a valid class and no ceiling at all.
 
 ## Nothing here is anybody's
 
-The stand, the [demo](/dowel/demo/) and every picture of them are drawn on one
+The stand, the [demo](https://lacodda.github.io/dowel/demo/) and every picture of them are drawn on one
 invented world - people on `example.com`, works nobody has made - kept in
 `fixtures/world.ts`, so a list in one block and its detail in another are the
 same works. That is the default, and a gate keeps it one: every tracked file
@@ -16918,7 +16918,7 @@ because they share one registry with the components, and `list-detail` would
 sit beside the `ListDetail` it is built on. They are held to what a component
 is held to: no word of their own (every word is in a `words` prop), only the
 scale, axe, a page on the stand and a picture in both themes. They are drawn
-together in [kilna-lite](/dowel/demo/), a small product made of nothing else.
+together in [kilna-lite](https://lacodda.github.io/dowel/demo/), a small product made of nothing else.
 
 ## Pinning a version
 
@@ -17364,7 +17364,7 @@ before it reached a screen.
 
 Source: https://lacodda.github.io/dowel/reference/accessibility
 
-Every item on [the stand](/dowel/stand/) is put through
+Every item on [the stand](https://lacodda.github.io/dowel/stand/) is put through
 [axe-core](https://github.com/dequelabs/axe-core) in a real browser, in the dark
 theme and in the light one, against WCAG 2.2 at A and AA and axe's own best
 practices. The numbers below are that run. They are not typed here: the browser

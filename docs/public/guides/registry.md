@@ -78,7 +78,7 @@ because they share one registry with the components, and `list-detail` would
 sit beside the `ListDetail` it is built on. They are held to what a component
 is held to: no word of their own (every word is in a `words` prop), only the
 scale, axe, a page on the stand and a picture in both themes. They are drawn
-together in [kilna-lite](/dowel/demo/), a small product made of nothing else.
+together in [kilna-lite](https://lacodda.github.io/dowel/demo/), a small product made of nothing else.
 
 ## Pinning a version
 
