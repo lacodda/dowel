@@ -20,9 +20,9 @@ concurrency:
 jobs:
   # The registry pins every component to `dowel-ui@^<this version>`, so a site
   # deployed before npm has that version promises an install that fails
-  # (ETARGET, seen live, when this job beat the publish by a minute). A push that raised the version deploys nothing: the release's
-  # publish job sends the docs out once npm serves it, and waits here for the
-  # registry to answer.
+  # (ETARGET, seen live, when this job beat the publish by a minute). A push
+  # that raised the version deploys nothing: the release's publish job sends the
+  # docs out once npm serves it, and waits here for the registry to answer.
   npm:
     runs-on: ubuntu-latest
     outputs:
