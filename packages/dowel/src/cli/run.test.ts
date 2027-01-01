@@ -740,7 +740,9 @@ describe('snippets', () => {
   }
 
   function project(): void {
-    installPackage([{ name: 'badge', type: 'registry:ui', files: [{ path: 'ui/badge.tsx', content: source }] }])
+    installPackage([
+      { name: 'badge', type: 'registry:ui', description: 'A word beside a thing. In four tones.', files: [{ path: 'ui/badge.tsx', content: source }] },
+    ])
     file('node_modules/dowel-ui/dist/props.json', JSON.stringify(props))
     file('src/ui/badge.tsx', source)
   }
@@ -758,8 +760,9 @@ describe('snippets', () => {
     const written = readFileSync(resolve(directory, '.vscode/dowel.code-snippets'), 'utf8')
     // VS Code reads the file as JSON with comments; the comments are the
     // header, and what follows them is plain JSON.
-    const snippets = JSON.parse(written.replace(/^\/\/.*$/gm, '')) as Record<string, { body: string[] }>
+    const snippets = JSON.parse(written.replace(/^\/\/.*$/gm, '')) as Record<string, { body: string[]; description: string }>
     expect(Object.keys(snippets)).toEqual(['Badge'])
+    expect(snippets.Badge!.description).toBe('A word beside a thing.')
     expect(snippets.Badge!.body[0]).toBe('<Badge variant="${1|outline,soft|}">')
   })
 

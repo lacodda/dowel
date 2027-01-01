@@ -122,6 +122,30 @@ describe('the file', () => {
     expect(Object.keys(snippetsFor(catalogue, ['button', 'button']))).toEqual(['Button'])
   })
 
+  it('borrows the words of the registry for a component with none of its own', () => {
+    const catalogue = {
+      tabs: { dir: 'ui' as const, components: [{ name: 'Tabs' }, { name: 'TabsList' }, { name: 'TabsPanel', description: 'One panel.' }] },
+      kbd: { dir: 'ui' as const, components: [{ name: 'Kbd' }] },
+      button: { dir: 'ui' as const, components: [button] },
+      input: { dir: 'ui' as const, components: [{ name: 'Input' }] },
+    }
+    const said = new Map([
+      ['tabs', 'Views of one thing (dowel v1.2). Arrow keys move between them.'],
+      ['kbd', 'A key, as it is drawn'],
+      ['button', 'What is pressed.'],
+      ['input', undefined],
+    ])
+    const snippets = snippetsFor(catalogue, ['tabs', 'kbd', 'button', 'input'], said)
+    expect(Object.fromEntries(Object.entries(snippets).map(([name, { description }]) => [name, description]))).toEqual({
+      Tabs: 'Views of one thing (dowel v1.2).',
+      TabsList: 'TabsList',
+      TabsPanel: 'One panel.',
+      Kbd: 'A key, as it is drawn',
+      Button: 'A button.',
+      Input: 'Input',
+    })
+  })
+
   it('says where it came from, and that it is overwritten', () => {
     const text = snippetsFile({ Button: snippetFor(button) }, '0.41.0')
     expect(text).toContain('dowel-ui 0.41.0')

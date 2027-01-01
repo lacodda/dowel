@@ -96,8 +96,9 @@ function takesChildren(component: ComponentEntry): boolean {
   return (component.inherits?.length ?? 0) > 0
 }
 
-/** The snippet for one component. */
-export function snippetFor(component: ComponentEntry): Snippet {
+/** The snippet for one component. `about` is what the registry says of it, for
+ * one whose source says nothing: its name is already the prefix. */
+export function snippetFor(component: ComponentEntry, about?: string): Snippet {
   const props = (component.props ?? []).filter((prop) => prop.name !== 'children')
   // Required first: they are what the component cannot do without.
   const asked = [...props.filter((prop) => prop.required), ...props.filter((prop) => !prop.required && prop.variant)]
@@ -107,16 +108,28 @@ export function snippetFor(component: ComponentEntry): Snippet {
   return {
     prefix: `dw-${kebab(component.name)}`,
     body,
-    description: component.description ?? component.name,
+    description: component.description ?? about ?? component.name,
     scope: 'typescriptreact,javascriptreact',
   }
 }
 
-/** Snippets for every component of the items named, keyed by component. */
-export function snippetsFor(catalogue: PropsCatalogue, items: readonly string[]): Record<string, Snippet> {
+/** The first sentence of an item's description: a list shows one line of it. */
+const firstSentence = (text: string) => /.*?[.!?](?=\s)/s.exec(text)?.[0] ?? text
+
+/** Snippets for every component of the items named, keyed by component. The
+ * component an item is named for is described as the item is - `TabsList` is
+ * not what the registry says of `tabs`. */
+export function snippetsFor(
+  catalogue: PropsCatalogue,
+  items: readonly string[],
+  descriptions: ReadonlyMap<string, string | undefined> = new Map(),
+): Record<string, Snippet> {
   const snippets: Record<string, Snippet> = {}
   for (const item of [...new Set(items)].sort()) {
-    for (const component of catalogue[item]?.components ?? []) snippets[component.name] = snippetFor(component)
+    for (const component of catalogue[item]?.components ?? []) {
+      const about = kebab(component.name) === item ? descriptions.get(item) : undefined
+      snippets[component.name] = snippetFor(component, about && firstSentence(about))
+    }
   }
   return snippets
 }

@@ -816,7 +816,9 @@ function commandSnippets(options: Options): Outcome {
     return 0
   }
 
-  const snippets = snippetsFor(catalogue, items)
+  // There is a catalogue: the components above were found by it.
+  const described = new Map(facts.catalogue!.items.map(({ name, description }) => [name, description]))
+  const snippets = snippetsFor(catalogue, items, described)
   const target = '.vscode/dowel.code-snippets'
   if (options.json) {
     process.stdout.write(`${JSON.stringify({ target, snippets }, null, 2)}\n`)

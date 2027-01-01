@@ -43,6 +43,7 @@ export interface Catalogue {
   readonly items: readonly {
     readonly name: string
     readonly type: string
+    readonly description?: string
     readonly dependencies?: readonly string[]
     readonly files?: readonly { readonly path: string; readonly target?: string }[]
   }[]
