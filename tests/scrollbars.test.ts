@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
-import { type Browser, type Page, chromium } from '@playwright/test'
+import { type Browser, type Page, chromium } from 'playwright'
 import ts from 'typescript'
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest'
 import { compileClasses } from './compile'

@@ -53,7 +53,7 @@ export default async function setup(project: TestProject) {
  * disagrees, not as a plausible colour nobody questions.
  */
 async function paint(dir: string): Promise<Painted> {
-  const { chromium } = await import('@playwright/test')
+  const { chromium } = await import('playwright')
   const theme = readFileSync(resolve(root, 'packages/dowel/src/theme.css'), 'utf8')
   const written = new Set(readdirSync(dir))
   // The colours are read the way a product drawing on a canvas is told to, so
@@ -140,7 +140,7 @@ async function measureMotion(): Promise<MotionMeasure[]> {
   const attribute = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
   const body = strings.map((string, at) => `<i data-at="${at}" class="${attribute(string.classes.join(' '))}"></i>`).join('')
 
-  const { chromium } = await import('@playwright/test')
+  const { chromium } = await import('playwright')
   const browser = await chromium.launch()
   try {
     const page = await browser.newPage()
@@ -189,7 +189,7 @@ async function measureCeilings(): Promise<CeilingMeasure[] | { error: string }> 
   const room = `position:absolute;left:0;top:0;--available-width:${CEILING_ROOM.width}px;--available-height:${CEILING_ROOM.height}px;--anchor-width:120px;--anchor-height:32px`
   const content = '<div style="width:3000px;height:3000px"></div>'
 
-  const { chromium } = await import('@playwright/test')
+  const { chromium } = await import('playwright')
   const browser = await chromium.launch()
   const measures: CeilingMeasure[] = []
   try {
@@ -252,7 +252,7 @@ async function measureScrollbars(): Promise<ScrollbarMeasure> {
   const scroller = (id: string, classes = '') =>
     `<div id="${id}" class="${classes}" style="width:200px;height:100px;overflow:auto"><div style="height:800px"></div></div>`
 
-  const { chromium } = await import('@playwright/test')
+  const { chromium } = await import('playwright')
   const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] })
   try {
     const page = await browser.newPage()
@@ -303,7 +303,7 @@ async function measureAliases(): Promise<AliasMeasure> {
   const { palettes } = await import('../tools/tokens/palettes.mjs')
   const palette = (await palettes(theme, lineProducts.slice(0, 1), '0.0.0', RENAMED))[lineProducts[0]!.name]!
 
-  const { chromium } = await import('@playwright/test')
+  const { chromium } = await import('playwright')
   const browser = await chromium.launch()
   try {
     const page = await browser.newPage()

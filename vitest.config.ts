@@ -50,6 +50,12 @@ export default defineConfig({
     // also finishes sooner than sixteen (81s against 146s): past this point
     // the workers are competing for the same cores, not using more of them.
     maxWorkers: 4,
+    // A file in a context of its own inside a worker that stays, rather than a
+    // worker of its own: the gate takes half the time on Linux, 48 seconds in
+    // place of 96, and a third less on Windows. A module that minds
+    // being loaded twice in one process minds this too: `@playwright/test`
+    // does, so what runs here takes its browser from `playwright`.
+    pool: 'vmThreads',
     // The browser the palette checks need, run once before the workers start
     // rather than beside them - see the file for why.
     globalSetup: ['tests/browser.setup.ts'],

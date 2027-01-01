@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -43,6 +43,22 @@ describe('the browser the pictures are taken in', () => {
         `A minor apart is not a diff - it is every snapshot failing with "Executable doesn't exist", ` +
         `because the image carries the browser revision its own release pinned.`,
     ).toBe(declared)
+  })
+})
+
+describe('the browser the gate runs', () => {
+  const inGate = readdirSync(import.meta.dirname).filter((name) => name.endsWith('.ts'))
+
+  it('is the one the pictures are taken in', () => {
+    // Two releases want two browsers, and CI installs one.
+    expect(manifest.devDependencies.playwright).toBe(manifest.devDependencies['@playwright/test'])
+  })
+
+  it.each(inGate)('%s does not load the runner that refuses a second load', (name) => {
+    const source = readFileSync(resolve(import.meta.dirname, name), 'utf8')
+    expect(source, '`@playwright/test` throws in the second file of a worker: take it from `playwright`').not.toMatch(
+      /(from |import\()'@playwright\/test'/,
+    )
   })
 })
 

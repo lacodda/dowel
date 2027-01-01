@@ -1,4 +1,4 @@
-import { type Browser, chromium } from '@playwright/test'
+import { type Browser, chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { buttonVariants } from '../registry/ui/button'
 import { spinnerVariants } from '../registry/ui/spinner'
