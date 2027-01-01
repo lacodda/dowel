@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import type { History } from '../tools/build-history.mjs'
-import { LIMIT, readInputs, screensSection } from '../tools/release-notes.mjs'
+import { copiesSection, LIMIT, readInputs, screensSection } from '../tools/release-notes.mjs'
 
 /*
  * The pictures a release note carries: what the release added or changed the
@@ -27,7 +27,10 @@ const HISTORY: History = {
     { version: '0.4.0', changes: [change('feat')] },
   ],
   frame: [{ version: '0.36.0', changes: [change('feat')] }],
-  table: [{ version: '0.36.0', changes: [change('refactor')] }],
+  table: [
+    { version: '0.36.0', changes: [change('refactor')] },
+    { version: '0.9.0', changes: [change('feat')] },
+  ],
   theme: [{ version: '0.36.0', changes: [change('feat')] }],
   input: [{ version: '0.35.0', changes: [change('fix')] }],
 }
@@ -42,6 +45,30 @@ const pictures = (...names: string[]) => new Set(names.map((name) => `${name}-da
 
 const notes = (history = HISTORY, baselines = pictures('button', 'frame', 'table', 'input')) =>
   screensSection({ tag: 'v0.36.0', history, titles: TITLES, baselines })
+
+describe('what a release note tells a project to do', () => {
+  const copied = new Set(['button', 'frame', 'table', 'input'])
+  const told = (history = HISTORY) => copiesSection({ tag: 'v0.36.0', history, copied })
+
+  it('names the copies that changed and the command that brings them over', () => {
+    const text = told()
+    expect(text).toContain('$ npm install dowel-ui@0.36.0\n$ npx dowel update --write\n')
+    // A refactor changes the text a project holds, whatever it does to the look.
+    expect(text).toContain('Changed: `button`, `table`.')
+    expect(text).toContain('New: `frame`.')
+  })
+
+  it('leaves out the theme, which comes with the package, and other releases', () => {
+    expect(told()).not.toMatch(/theme|input/)
+  })
+
+  it('asks for no update when no copy changed', () => {
+    const text = told({ theme: HISTORY.theme!, frame: HISTORY.frame! })
+    expect(text).toContain('No copied component changed.')
+    expect(text).not.toContain('dowel update')
+    expect(text).toContain('New: `frame`.')
+  })
+})
 
 describe('the pictures in a release note', () => {
   it('draws what the release added, first, and what it changed', () => {
@@ -81,6 +108,13 @@ describe('the pictures in a release note', () => {
     const text = notes(many, pictures(...names))
     expect(text.match(/!\[/g)).toHaveLength(LIMIT)
     expect(text).toContain('And 3 more:')
+  })
+
+  it('reads the real repository for the copies', () => {
+    // v1.6.1 changed one component; v1.6.0 the theme and the agents' briefing too.
+    const inputs = readInputs(root)
+    expect(copiesSection({ tag: 'v1.6.1', ...inputs })).toContain('Changed: `scroll-area`.')
+    expect(copiesSection({ tag: 'v1.6.0', ...inputs })).not.toMatch(/`theme`|`agents`/)
   })
 
   it('reads the real repository', () => {

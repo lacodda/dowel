@@ -12,9 +12,11 @@ declare module '*/release-notes.mjs' {
   export interface ReleaseInputs {
     history: History
     titles: Map<string, string>
+    copied: Set<string>
     baselines: Set<string>
   }
 
-  export function screensSection(options: ReleaseInputs & { tag: string; limit?: number }): string
+  export function copiesSection(options: Pick<ReleaseInputs, 'history' | 'copied'> & { tag: string }): string
+  export function screensSection(options: Omit<ReleaseInputs, 'copied'> & { tag: string; limit?: number }): string
   export function readInputs(root?: string): ReleaseInputs
 }

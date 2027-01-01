@@ -1,5 +1,6 @@
 /*
- * The pictures in a release note.
+ * What a release note says beside its list of changes: what there is to take
+ * into a project that copies components, and how it looks.
  *
  * A release of a design system is mostly a change in how something looks,
  * and the note said so in words only: "set the caption in dim", "stand on the
@@ -14,6 +15,10 @@
  * goes on showing what that release looked like after the next one changes
  * it. The pictures are of the stand, which is drawn on an invented world -
  * nothing in a release note is anybody's.
+ *
+ * Before them stands the part a project acts on: the copies this release
+ * changed, by name, and the two commands that bring them over. A name there
+ * is read from the same file `dowel outdated` answers from.
  *
  * Appended to git-cliff's notes by `.github/workflows/release.yml`:
  *
@@ -34,11 +39,43 @@ const BASELINES = 'tests/visual/stand.spec.ts-snapshots'
  * test or a comment changes nobody's picture. */
 const LOOKS = new Set(['feat', 'fix', 'perf', 'style'])
 
+/** The kinds of item a project holds a copy of. */
+const COPIED = new Set(['registry:ui', 'registry:block'])
+
 /** At most this many pictures; past it, a note is a scroll nobody finishes. */
 export const LIMIT = 12
 
+const entryOf = (releases, version) => releases.find((entry) => entry.version === version)
+
+/** New when the release is the oldest the item has. */
+const isNew = (releases, version) => releases.at(-1).version === version
+
 /**
- * The section, as Markdown - or an empty string when the release changed the
+ * What a project that copies components does about the release. `copied` holds
+ * the items it takes as files of its own: the theme comes with the package, and
+ * `dowel update` looks after no other kind.
+ */
+export function copiesSection({ tag, history, copied }) {
+  const version = tag.replace(/^v/, '')
+  const touched = Object.keys(history)
+    .filter((name) => copied.has(name) && entryOf(history[name], version))
+    .sort()
+  const named = (names) => names.map((name) => `\`${name}\``).join(', ')
+  const added = named(touched.filter((name) => isNew(history[name], version)))
+  const changed = named(touched.filter((name) => !isNew(history[name], version)))
+
+  const lines = ['### In a project', '', '```console', `$ npm install dowel-ui@${version}`]
+  if (changed) lines.push('$ npx dowel update --write')
+  lines.push('```', '')
+  if (changed) lines.push('The second command replaces the copies nobody edited, and names the others.', '')
+  else lines.push('No copied component changed.', '')
+  if (changed) lines.push(`Changed: ${changed}.`, '')
+  if (added) lines.push(`New: ${added}.`, '')
+  return lines.join('\n')
+}
+
+/**
+ * The pictures, as Markdown - or an empty string when the release changed the
  * look of nothing the stand draws.
  *
  * `history` is `registry/history.json`; `titles` maps an item to the name
@@ -49,13 +86,11 @@ export function screensSection({ tag, history, titles, baselines, limit = LIMIT 
   const shown = []
 
   for (const [name, releases] of Object.entries(history)) {
-    const release = releases.find((entry) => entry.version === version)
+    const release = entryOf(releases, version)
     if (!release || !release.changes.some((change) => LOOKS.has(change.type))) continue
     const picture = `${name}-dark-chromium-linux.png`
     if (!baselines.has(picture)) continue
-    // New when this release is the oldest the item has.
-    const isNew = releases.at(-1).version === version
-    shown.push({ name, picture, isNew, title: titles.get(name) ?? name })
+    shown.push({ name, picture, isNew: isNew(releases, version), title: titles.get(name) ?? name })
   }
   if (shown.length === 0) return ''
 
@@ -80,14 +115,15 @@ export function screensSection({ tag, history, titles, baselines, limit = LIMIT 
   return lines.join('\n')
 }
 
-/** Everything `screensSection` needs, read from the repository. */
+/** Everything the two sections need, read from the repository. */
 export function readInputs(root = defaultRoot) {
   const history = JSON.parse(readFileSync(resolve(root, 'registry/history.json'), 'utf8'))
   const catalogue = JSON.parse(readFileSync(resolve(root, 'docs/public/r/registry.json'), 'utf8'))
   const titles = new Map(catalogue.items.map((item) => [item.name, item.title]))
+  const copied = new Set(catalogue.items.filter(({ type }) => COPIED.has(type)).map(({ name }) => name))
   const dir = resolve(root, BASELINES)
   const baselines = new Set(existsSync(dir) ? readdirSync(dir) : [])
-  return { history, titles, baselines }
+  return { history, titles, copied, baselines }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -96,6 +132,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.error('usage: node tools/release-notes.mjs v0.36.0')
     process.exit(2)
   }
-  const section = screensSection({ tag, ...readInputs() })
-  if (section) process.stdout.write(`\n${section}`)
+  const inputs = { tag, ...readInputs() }
+  process.stdout.write(`\n${[copiesSection(inputs), screensSection(inputs)].filter(Boolean).join('\n')}`)
 }
