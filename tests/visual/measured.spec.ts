@@ -237,14 +237,20 @@ test.describe('ScrollArea', () => {
 
     // On paper everything is laid out, so the last lines are not faded away. A
     // printer lays the page out without running its script, so the mark of an
-    // overflow is still there: put back here, where the script does run.
+    // overflow is still there: put back here, where the script does run, and
+    // taken away again - a mark the component did not make is one it never
+    // removes.
     await page.emulateMedia({ media: 'print' })
     const printed = await viewport.evaluate((element) => {
+      const own = element.hasAttribute('data-has-overflow-y')
       element.setAttribute('data-has-overflow-y', '')
-      return getComputedStyle(element).maskImage
+      const mask = getComputedStyle(element).maskImage
+      if (!own) element.removeAttribute('data-has-overflow-y')
+      return mask
     })
     expect(printed).toBe('none')
     await page.emulateMedia({ media: 'screen' })
+    await expect.poll(state).toEqual({ mask: true, closed: true })
 
     await viewport.evaluate((element) => element.querySelectorAll('li:not(:first-child)').forEach((row) => row.remove()))
     await expect.poll(state).toEqual({ mask: false, closed: false })
