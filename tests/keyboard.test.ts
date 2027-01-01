@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { surfaces } from './ceilings'
-import { SECTIONS } from './visual/sections'
+import { SECTION_IDS } from '../stand/src/section-ids'
 
 /*
  * Every overlay and menu is driven by the keyboard in a real browser.
@@ -55,6 +55,6 @@ describe('the keyboard contract', () => {
   })
 
   it('names only sections the stand has', () => {
-    expect([...driven].filter((name) => !(SECTIONS as readonly string[]).includes(name))).toEqual([])
+    expect([...driven].filter((name) => !(SECTION_IDS as readonly string[]).includes(name))).toEqual([])
   })
 })

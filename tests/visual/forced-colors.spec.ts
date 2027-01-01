@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { SECTIONS } from './sections'
+import { SECTION_IDS } from '../../stand/src/section-ids'
 
 /*
  * The stand under Windows' contrast themes - `forced-colors: active`.
@@ -314,7 +314,7 @@ function tally(found: string[]): string[] {
  * has fewer. A walk that reaches it is a trap, not a long section. */
 const MAX_STOPS = 80
 
-for (const id of SECTIONS) {
+for (const id of SECTION_IDS) {
   test(`${id} is still seen under forced colours`, async ({ page }) => {
     test.setTimeout(90_000)
     await page.clock.setFixedTime(MOMENT)

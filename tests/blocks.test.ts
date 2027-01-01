@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { findArbitraryScale } from '../packages/dowel/src/eslint/no-arbitrary-scale'
+import { SECTION_IDS } from '../stand/src/section-ids'
 
 /*
  * What a block is held to.
@@ -117,15 +118,14 @@ describe.each(named)('%s', (name, { source }) => {
       // The link back to its page is checked as the stand draws it, for every
       // section at once, in `stand/src/shell.test.tsx`.
       const stand = readFileSync(resolve(root, 'stand/src/catalogue.tsx'), 'utf8')
-      const entry = stand.match(new RegExp(String.raw`\{\s*id: '${name}',[\s\S]*?\}`))?.[0]
+      const entry = stand.match(new RegExp(String.raw`'${name}': \{[\s\S]*?\}`))?.[0]
       expect(entry, `the stand has no \`${name}\``).toBeDefined()
       expect(entry).toContain("kind: 'block'")
     })
 
     it('is photographed', () => {
       // The pictures and the accessibility report walk one list of sections.
-      const sections = readFileSync(resolve(root, 'tests/visual/sections.ts'), 'utf8')
-      expect(sections).toContain(`  '${name}',`)
+      expect(SECTION_IDS).toContain(name)
     })
   })
 

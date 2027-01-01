@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { SECTIONS } from './sections'
+import { SECTION_IDS } from '../../stand/src/section-ids'
 
 /*
  * One picture per component, per theme.
@@ -51,7 +51,7 @@ for (const theme of ['dark', 'light'] as const) {
        * to explain. */
     })
 
-    for (const id of SECTIONS) {
+    for (const id of SECTION_IDS) {
       test(`${id} looks the way it looked`, async ({ page }) => {
         await page.goto(`./${id}`)
         await page.waitForLoadState('networkidle')
@@ -66,18 +66,3 @@ for (const theme of ['dark', 'light'] as const) {
     }
   })
 }
-
-test('every component on the stand is photographed', async ({ page }) => {
-  // A component can be added to the stand and forgotten here, and the gate
-  // would go on passing while covering nine of ten. This is the check that
-  // makes the list above honest.
-  //
-  // The navigation is the stand's own list of components, so it is what gets
-  // compared - counting sections on one page stopped being possible when each
-  // component got a page of its own.
-  await page.goto('./')
-  const ids = await page
-    .locator('nav[aria-label="Components"] a')
-    .evaluateAll((nodes) => nodes.map((n) => new URL((n as HTMLAnchorElement).href).pathname.replace(/.*\//, '')))
-  expect(ids.sort()).toEqual([...SECTIONS].sort())
-})

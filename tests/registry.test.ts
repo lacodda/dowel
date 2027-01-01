@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import ts from 'typescript'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { lineProducts } from '../packages/dowel/src/line'
+import { SECTION_IDS } from '../stand/src/section-ids'
 
 /*
  * The registry, as a consumer's CLI reads it.
@@ -407,9 +408,9 @@ describe('every component is four files', () => {
 
   it.each(components)('%s has a section on the stand', (name) => {
     // The link goes to an anchor, and an anchor that does not exist is a link
-    // to the top of the page pretending to be a link to the component.
-    const stand = readFileSync(resolve(root, 'stand/src/catalogue.tsx'), 'utf8')
-    expect(stand, `the stand has no \`${name}\` section`).toContain(`id: '${name}'`)
+    // to the top of the page pretending to be a link to the component. What the
+    // list names, the catalogue draws: it is typed by the list.
+    expect(SECTION_IDS, `the stand has no \`${name}\` section`).toContain(name)
   })
 
   it.each(components)('%s is in the registry', (name) => {

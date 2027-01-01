@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { SECTIONS } from './visual/sections'
+import { SECTION_IDS } from '../stand/src/section-ids'
 import { KNOWN, PAGE_RULES, REPORT_DIR, criteriaOf, type ItemReport } from '../tools/accessibility-report'
 
 /*
@@ -34,7 +34,7 @@ const both = (report: ItemReport) => [report.dark, report.light]
 
 describe('the accessibility report', () => {
   it('has an item for every section of the stand, and none for anything else', () => {
-    expect([...reports.keys()].sort()).toEqual([...SECTIONS].sort())
+    expect([...reports.keys()].sort()).toEqual([...SECTION_IDS].sort())
   })
 
   it('was written by the axe this repository has', () => {
@@ -83,7 +83,7 @@ describe('the accessibility report', () => {
   it('names a reason for every debt, and only items of the stand', () => {
     for (const debt of KNOWN) {
       expect(debt.reason.length, debt.rule).toBeGreaterThan(40)
-      for (const id of debt.items) expect(SECTIONS, `${debt.rule}: ${id}`).toContain(id)
+      for (const id of debt.items) expect(SECTION_IDS, `${debt.rule}: ${id}`).toContain(id)
     }
   })
 

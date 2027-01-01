@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SECTION_IDS, type SectionId } from './section-ids'
 import { ButtonSection } from './sections/button'
 import { InputSection } from './sections/input'
 import { TextareaSection } from './sections/textarea'
@@ -137,7 +138,7 @@ import { EmptyDashboardScreenSection } from './sections/empty-dashboard-screen'
 /** One section of the stand, and one page of it. */
 export interface Section {
   /** The path the section is at, and the name of its page in the documentation. */
-  id: string
+  id: SectionId
   title: string
   /** Not a component: code with no markup, or a screen made of components. */
   kind?: 'utility' | 'block'
@@ -150,8 +151,8 @@ export function docsOf(section: Section): string {
   return `/dowel/${section.kind === 'block' ? 'blocks' : 'components'}/${section.id}/`
 }
 
-/* The sections of the stand: one per component, in the order a screen is
- * built. Each new component adds an entry here.
+/* The sections of the stand: one per component. Each new component adds its id
+ * to `section-ids.ts`, which says the order, and its entry here.
  *
  * Some of them are not components at all - `calendar-math` is pure date
  * arithmetic with no React in it, `Shortcut` is a notation and `Commands` a
@@ -160,42 +161,42 @@ export function docsOf(section: Section): string {
  * into the same list under names in two different styles, which left a reader
  * to guess why one entry was lowercase; the answer was never "for no reason",
  * but the list gave no way to tell. */
-export const sections: Section[] = [
-  { id: 'button', title: 'Button', render: () => <ButtonSection /> },
-  { id: 'input', title: 'Input', render: () => <InputSection /> },
-  { id: 'textarea', title: 'Textarea', render: () => <TextareaSection /> },
-  { id: 'marked-text', title: 'MarkedText', render: () => <MarkedTextSection /> },
-  { id: 'field', title: 'Field', render: () => <FieldSection /> },
-  { id: 'inline-field', title: 'InlineField', render: () => <InlineFieldSection /> },
-  { id: 'field-draft', title: 'useFieldDraft', kind: 'utility', render: () => <FieldDraftSection /> },
-  { id: 'schema-fields', title: 'SchemaFields', render: () => <SchemaFieldsSection /> },
-  { id: 'schema-shape', title: 'schema-shape', kind: 'utility', render: () => <SchemaShapeSection /> },
-  { id: 'schema-check', title: 'schema-check', kind: 'utility', render: () => <SchemaCheckSection /> },
-  { id: 'checkbox', title: 'Checkbox', render: () => <CheckboxSection /> },
-  { id: 'radio-group', title: 'RadioGroup', render: () => <RadioGroupSection /> },
-  { id: 'switch', title: 'Switch', render: () => <SwitchSection /> },
-  { id: 'number-field', title: 'NumberField', render: () => <NumberFieldSection /> },
-  { id: 'slider', title: 'Slider', render: () => <SliderSection /> },
-  { id: 'rating-scale', title: 'RatingScale', render: () => <RatingScaleSection /> },
-  { id: 'duration-field', title: 'DurationField', render: () => <DurationFieldSection /> },
-  { id: 'password-field', title: 'PasswordField', render: () => <PasswordFieldSection /> },
-  { id: 'calendar-math', title: 'calendar-math', kind: 'utility', render: () => <CalendarMathSection /> },
-  { id: 'calendar', title: 'Calendar', render: () => <CalendarSection /> },
-  { id: 'calendar-months', title: 'CalendarMonths', render: () => <CalendarMonthsSection /> },
-  { id: 'calendar-popover', title: 'CalendarPopover', render: () => <CalendarPopoverSection /> },
-  { id: 'date-picker', title: 'DatePicker', render: () => <DatePickerSection /> },
-  { id: 'date-range-picker', title: 'DateRangePicker', render: () => <DateRangePickerSection /> },
-  { id: 'time-field', title: 'TimeField', render: () => <TimeFieldSection /> },
-  { id: 'big-calendar', title: 'BigCalendar', render: () => <BigCalendarSection /> },
-  { id: 'big-calendar-item', title: 'BigCalendarItem', render: () => <BigCalendarItemSection /> },
-  { id: 'panel', title: 'Panel', render: () => <PanelSection /> },
-  { id: 'badge', title: 'Badge', render: () => <BadgeSection /> },
-  { id: 'chip', title: 'Chip', render: () => <ChipSection /> },
-  { id: 'segmented-control', title: 'SegmentedControl', render: () => <SegmentedControlSection /> },
-  { id: 'kbd', title: 'Kbd', render: () => <KbdSection /> },
-  { id: 'spinner', title: 'Spinner', render: () => <SpinnerSection /> },
-  { id: 'truncate', title: 'Truncate', render: () => <TruncateSection /> },
-  { id: 'copyable', title: 'Copyable', render: () => <CopyableSection /> },
+const SECTIONS: Record<SectionId, Omit<Section, 'id'>> = {
+  button: { title: 'Button', render: () => <ButtonSection /> },
+  input: { title: 'Input', render: () => <InputSection /> },
+  textarea: { title: 'Textarea', render: () => <TextareaSection /> },
+  'marked-text': { title: 'MarkedText', render: () => <MarkedTextSection /> },
+  field: { title: 'Field', render: () => <FieldSection /> },
+  'inline-field': { title: 'InlineField', render: () => <InlineFieldSection /> },
+  'field-draft': { title: 'useFieldDraft', kind: 'utility', render: () => <FieldDraftSection /> },
+  'schema-fields': { title: 'SchemaFields', render: () => <SchemaFieldsSection /> },
+  'schema-shape': { title: 'schema-shape', kind: 'utility', render: () => <SchemaShapeSection /> },
+  'schema-check': { title: 'schema-check', kind: 'utility', render: () => <SchemaCheckSection /> },
+  checkbox: { title: 'Checkbox', render: () => <CheckboxSection /> },
+  'radio-group': { title: 'RadioGroup', render: () => <RadioGroupSection /> },
+  switch: { title: 'Switch', render: () => <SwitchSection /> },
+  'number-field': { title: 'NumberField', render: () => <NumberFieldSection /> },
+  slider: { title: 'Slider', render: () => <SliderSection /> },
+  'rating-scale': { title: 'RatingScale', render: () => <RatingScaleSection /> },
+  'duration-field': { title: 'DurationField', render: () => <DurationFieldSection /> },
+  'password-field': { title: 'PasswordField', render: () => <PasswordFieldSection /> },
+  'calendar-math': { title: 'calendar-math', kind: 'utility', render: () => <CalendarMathSection /> },
+  calendar: { title: 'Calendar', render: () => <CalendarSection /> },
+  'calendar-months': { title: 'CalendarMonths', render: () => <CalendarMonthsSection /> },
+  'calendar-popover': { title: 'CalendarPopover', render: () => <CalendarPopoverSection /> },
+  'date-picker': { title: 'DatePicker', render: () => <DatePickerSection /> },
+  'date-range-picker': { title: 'DateRangePicker', render: () => <DateRangePickerSection /> },
+  'time-field': { title: 'TimeField', render: () => <TimeFieldSection /> },
+  'big-calendar': { title: 'BigCalendar', render: () => <BigCalendarSection /> },
+  'big-calendar-item': { title: 'BigCalendarItem', render: () => <BigCalendarItemSection /> },
+  panel: { title: 'Panel', render: () => <PanelSection /> },
+  badge: { title: 'Badge', render: () => <BadgeSection /> },
+  chip: { title: 'Chip', render: () => <ChipSection /> },
+  'segmented-control': { title: 'SegmentedControl', render: () => <SegmentedControlSection /> },
+  kbd: { title: 'Kbd', render: () => <KbdSection /> },
+  spinner: { title: 'Spinner', render: () => <SpinnerSection /> },
+  truncate: { title: 'Truncate', render: () => <TruncateSection /> },
+  copyable: { title: 'Copyable', render: () => <CopyableSection /> },
   /*
    * The overlays.
    *
@@ -211,13 +212,13 @@ export const sections: Section[] = [
    * Escape, the name a screen reader reads. Clicking a trigger here shows the
    * real thing, in the real place, with the real scrim.
    */
-  { id: 'dialog', title: 'Dialog', render: () => <DialogSection /> },
-  { id: 'confirm-dialog', title: 'ConfirmDialog', render: () => <ConfirmDialogSection /> },
-  { id: 'drawer', title: 'Drawer', render: () => <DrawerSection /> },
-  { id: 'layer', title: 'Layer', render: () => <LayerSection /> },
-  { id: 'popover', title: 'Popover', render: () => <PopoverSection /> },
-  { id: 'preview-card', title: 'PreviewCard', render: () => <PreviewCardSection /> },
-  { id: 'tooltip', title: 'Tooltip', render: () => <TooltipSection /> },
+  dialog: { title: 'Dialog', render: () => <DialogSection /> },
+  'confirm-dialog': { title: 'ConfirmDialog', render: () => <ConfirmDialogSection /> },
+  drawer: { title: 'Drawer', render: () => <DrawerSection /> },
+  layer: { title: 'Layer', render: () => <LayerSection /> },
+  popover: { title: 'Popover', render: () => <PopoverSection /> },
+  'preview-card': { title: 'PreviewCard', render: () => <PreviewCardSection /> },
+  tooltip: { title: 'Tooltip', render: () => <TooltipSection /> },
   /*
    * Menus and choosing.
    *
@@ -225,10 +226,10 @@ export const sections: Section[] = [
    * what matters about a menu is the keyboard, and a picture cannot show that.
    * The tests hold the behaviour; these are here to be clicked.
    */
-  { id: 'menu', title: 'Menu', render: () => <MenuSection /> },
-  { id: 'context-menu', title: 'ContextMenu', render: () => <ContextMenuSection /> },
-  { id: 'select', title: 'Select', render: () => <SelectSection /> },
-  { id: 'combobox', title: 'Combobox', render: () => <ComboboxSection /> },
+  menu: { title: 'Menu', render: () => <MenuSection /> },
+  'context-menu': { title: 'ContextMenu', render: () => <ContextMenuSection /> },
+  select: { title: 'Select', render: () => <SelectSection /> },
+  combobox: { title: 'Combobox', render: () => <ComboboxSection /> },
   /*
    * Searching, and the shortcut that gets you there.
    *
@@ -237,11 +238,11 @@ export const sections: Section[] = [
    * the commands and the sheet of shortcuts have sections of their own under
    * sections/.
    */
-  { id: 'search-field', title: 'SearchField', render: () => <SearchFieldSection /> },
-  { id: 'command-palette', title: 'CommandPalette', render: () => <CommandPaletteSection /> },
-  { id: 'shortcuts-dialog', title: 'ShortcutsDialog', render: () => <ShortcutsDialogSection /> },
-  { id: 'commands', title: 'Commands', kind: 'utility', render: () => <CommandsSection /> },
-  { id: 'shortcut', title: 'Shortcut', kind: 'utility', render: () => <ShortcutSection /> },
+  'search-field': { title: 'SearchField', render: () => <SearchFieldSection /> },
+  'command-palette': { title: 'CommandPalette', render: () => <CommandPaletteSection /> },
+  'shortcuts-dialog': { title: 'ShortcutsDialog', render: () => <ShortcutsDialogSection /> },
+  commands: { title: 'Commands', kind: 'utility', render: () => <CommandsSection /> },
+  shortcut: { title: 'Shortcut', kind: 'utility', render: () => <ShortcutSection /> },
   /*
    * Saying that something happened.
    *
@@ -249,56 +250,56 @@ export const sections: Section[] = [
    * to each other: a toast goes away, an alert is still true after a reload, and
    * a banner is true on every screen. Anything that needs an answer is a Dialog.
    */
-  { id: 'toast', title: 'Toast', render: () => <ToastSection /> },
-  { id: 'alert', title: 'Alert', render: () => <AlertSection /> },
-  { id: 'banner', title: 'Banner', render: () => <BannerSection /> },
-  { id: 'tag-input', title: 'TagInput', render: () => <TagInputSection /> },
-  { id: 'file-drop', title: 'FileDrop', render: () => <FileDropSection /> },
-  { id: 'window-drop', title: 'window-drop', kind: 'utility', render: () => <WindowDropSection /> },
-  { id: 'desktop-drop', title: 'desktop-drop', kind: 'utility', render: () => <DesktopDropSection /> },
-  { id: 'color-field', title: 'ColorField', render: () => <ColorFieldSection /> },
-  { id: 'action-bar', title: 'ActionBar', render: () => <ActionBarSection /> },
-  { id: 'save-state', title: 'SaveState', render: () => <SaveStateSection /> },
-  { id: 'table-sort', title: 'table-sort', kind: 'utility', render: () => <TableSortSection /> },
-  { id: 'table', title: 'Table', render: () => <TableSection /> },
+  toast: { title: 'Toast', render: () => <ToastSection /> },
+  alert: { title: 'Alert', render: () => <AlertSection /> },
+  banner: { title: 'Banner', render: () => <BannerSection /> },
+  'tag-input': { title: 'TagInput', render: () => <TagInputSection /> },
+  'file-drop': { title: 'FileDrop', render: () => <FileDropSection /> },
+  'window-drop': { title: 'window-drop', kind: 'utility', render: () => <WindowDropSection /> },
+  'desktop-drop': { title: 'desktop-drop', kind: 'utility', render: () => <DesktopDropSection /> },
+  'color-field': { title: 'ColorField', render: () => <ColorFieldSection /> },
+  'action-bar': { title: 'ActionBar', render: () => <ActionBarSection /> },
+  'save-state': { title: 'SaveState', render: () => <SaveStateSection /> },
+  'table-sort': { title: 'table-sort', kind: 'utility', render: () => <TableSortSection /> },
+  table: { title: 'Table', render: () => <TableSection /> },
   /* The catalogue table's three abilities: a column sized by its edge, rows
    * that drag, and a funnel in a heading. */
-  { id: 'column-resize-handle', title: 'ColumnResizeHandle', render: () => <ColumnResizeHandleSection /> },
-  { id: 'reorderable-list', title: 'ReorderableList', render: () => <ReorderableListSection /> },
-  { id: 'filter-popover', title: 'FilterPopover', render: () => <FilterPopoverSection /> },
-  { id: 'pagination', title: 'Pagination', render: () => <PaginationSection /> },
-  { id: 'page-size', title: 'PageSize', render: () => <PageSizeSection /> },
-  { id: 'number-format', title: 'NumberFormat', render: () => <NumberFormatSection /> },
-  { id: 'relative-time', title: 'RelativeTime', render: () => <RelativeTimeSection /> },
-  { id: 'virtual-list', title: 'VirtualList', render: () => <VirtualListSection /> },
-  { id: 'virtual-grid', title: 'VirtualGrid', render: () => <VirtualGridSection /> },
-  { id: 'tree-rows', title: 'tree-rows', kind: 'utility', render: () => <TreeRowsSection /> },
-  { id: 'tree-view', title: 'TreeView', render: () => <TreeViewSection /> },
-  { id: 'key-value', title: 'KeyValue', render: () => <KeyValueSection /> },
-  { id: 'list-row', title: 'ListRow', render: () => <ListRowSection /> },
-  { id: 'tile-button', title: 'TileButton', render: () => <TileButtonSection /> },
-  { id: 'stat-tile', title: 'StatTile', render: () => <StatTileSection /> },
-  { id: 'sparkline', title: 'Sparkline', render: () => <SparklineSection /> },
-  { id: 'track-segments', title: 'track-segments', kind: 'utility', render: () => <TrackSegmentsSection /> },
-  { id: 'track', title: 'Track', render: () => <TrackSection /> },
-  { id: 'activity-weeks', title: 'activity-weeks', kind: 'utility', render: () => <ActivityWeeksSection /> },
-  { id: 'activity-heatmap', title: 'ActivityHeatmap', render: () => <ActivityHeatmapSection /> },
-  { id: 'activity-legend', title: 'ActivityLegend', render: () => <ActivityLegendSection /> },
-  { id: 'bar-chart', title: 'BarChart', render: () => <BarChartSection /> },
-  { id: 'line-scale', title: 'line-scale', kind: 'utility', render: () => <LineScaleSection /> },
-  { id: 'line-chart', title: 'LineChart', render: () => <LineChartSection /> },
-  { id: 'prose', title: 'prose', kind: 'utility', render: () => <ProseSection /> },
-  { id: 'code-block', title: 'CodeBlock', render: () => <CodeBlockSection /> },
-  { id: 'copy-button', title: 'CopyButton', render: () => <CopyButtonSection /> },
-  { id: 'diff-lines', title: 'diff-lines', kind: 'utility', render: () => <DiffLinesSection /> },
-  { id: 'diff-view', title: 'DiffView', render: () => <DiffViewSection /> },
-  { id: 'json-rows', title: 'json-rows', kind: 'utility', render: () => <JsonRowsSection /> },
-  { id: 'json-viewer', title: 'JsonViewer', render: () => <JsonViewerSection /> },
-  { id: 'skeleton', title: 'Skeleton', render: () => <SkeletonSection /> },
-  { id: 'empty-state', title: 'EmptyState', render: () => <EmptyStateSection /> },
-  { id: 'progress', title: 'Progress', render: () => <ProgressSection /> },
-  { id: 'query-state', title: 'QueryState', render: () => <QueryStateSection /> },
-  { id: 'error-boundary', title: 'ErrorBoundary', render: () => <ErrorBoundarySection /> },
+  'column-resize-handle': { title: 'ColumnResizeHandle', render: () => <ColumnResizeHandleSection /> },
+  'reorderable-list': { title: 'ReorderableList', render: () => <ReorderableListSection /> },
+  'filter-popover': { title: 'FilterPopover', render: () => <FilterPopoverSection /> },
+  pagination: { title: 'Pagination', render: () => <PaginationSection /> },
+  'page-size': { title: 'PageSize', render: () => <PageSizeSection /> },
+  'number-format': { title: 'NumberFormat', render: () => <NumberFormatSection /> },
+  'relative-time': { title: 'RelativeTime', render: () => <RelativeTimeSection /> },
+  'virtual-list': { title: 'VirtualList', render: () => <VirtualListSection /> },
+  'virtual-grid': { title: 'VirtualGrid', render: () => <VirtualGridSection /> },
+  'tree-rows': { title: 'tree-rows', kind: 'utility', render: () => <TreeRowsSection /> },
+  'tree-view': { title: 'TreeView', render: () => <TreeViewSection /> },
+  'key-value': { title: 'KeyValue', render: () => <KeyValueSection /> },
+  'list-row': { title: 'ListRow', render: () => <ListRowSection /> },
+  'tile-button': { title: 'TileButton', render: () => <TileButtonSection /> },
+  'stat-tile': { title: 'StatTile', render: () => <StatTileSection /> },
+  sparkline: { title: 'Sparkline', render: () => <SparklineSection /> },
+  'track-segments': { title: 'track-segments', kind: 'utility', render: () => <TrackSegmentsSection /> },
+  track: { title: 'Track', render: () => <TrackSection /> },
+  'activity-weeks': { title: 'activity-weeks', kind: 'utility', render: () => <ActivityWeeksSection /> },
+  'activity-heatmap': { title: 'ActivityHeatmap', render: () => <ActivityHeatmapSection /> },
+  'activity-legend': { title: 'ActivityLegend', render: () => <ActivityLegendSection /> },
+  'bar-chart': { title: 'BarChart', render: () => <BarChartSection /> },
+  'line-scale': { title: 'line-scale', kind: 'utility', render: () => <LineScaleSection /> },
+  'line-chart': { title: 'LineChart', render: () => <LineChartSection /> },
+  prose: { title: 'prose', kind: 'utility', render: () => <ProseSection /> },
+  'code-block': { title: 'CodeBlock', render: () => <CodeBlockSection /> },
+  'copy-button': { title: 'CopyButton', render: () => <CopyButtonSection /> },
+  'diff-lines': { title: 'diff-lines', kind: 'utility', render: () => <DiffLinesSection /> },
+  'diff-view': { title: 'DiffView', render: () => <DiffViewSection /> },
+  'json-rows': { title: 'json-rows', kind: 'utility', render: () => <JsonRowsSection /> },
+  'json-viewer': { title: 'JsonViewer', render: () => <JsonViewerSection /> },
+  skeleton: { title: 'Skeleton', render: () => <SkeletonSection /> },
+  'empty-state': { title: 'EmptyState', render: () => <EmptyStateSection /> },
+  progress: { title: 'Progress', render: () => <ProgressSection /> },
+  'query-state': { title: 'QueryState', render: () => <QueryStateSection /> },
+  'error-boundary': { title: 'ErrorBoundary', render: () => <ErrorBoundarySection /> },
   /* The shell: what a desktop product of the line draws around its screens. */
   /*
    * The frame.
@@ -309,57 +310,57 @@ export const sections: Section[] = [
    * section under it. The box is the window; what is inside it is the real
    * component.
    */
-  { id: 'app-shell', title: 'AppShell', render: () => <AppShellSection /> },
-  { id: 'nav-rail', title: 'NavRail', render: () => <NavRailSection /> },
-  { id: 'page-header', title: 'PageHeader', render: () => <PageHeaderSection /> },
-  { id: 'breadcrumbs', title: 'Breadcrumbs', render: () => <BreadcrumbsSection /> },
-  { id: 'divider', title: 'Divider', render: () => <DividerSection /> },
-  { id: 'section-nav', title: 'SectionNav', render: () => <SectionNavSection /> },
-  { id: 'notification-bell', title: 'NotificationBell', render: () => <NotificationBellSection /> },
-  { id: 'tabs', title: 'Tabs', render: () => <TabsSection /> },
+  'app-shell': { title: 'AppShell', render: () => <AppShellSection /> },
+  'nav-rail': { title: 'NavRail', render: () => <NavRailSection /> },
+  'page-header': { title: 'PageHeader', render: () => <PageHeaderSection /> },
+  breadcrumbs: { title: 'Breadcrumbs', render: () => <BreadcrumbsSection /> },
+  divider: { title: 'Divider', render: () => <DividerSection /> },
+  'section-nav': { title: 'SectionNav', render: () => <SectionNavSection /> },
+  'notification-bell': { title: 'NotificationBell', render: () => <NotificationBellSection /> },
+  tabs: { title: 'Tabs', render: () => <TabsSection /> },
   /* Layout: how a screen is divided, and what scrolls. */
-  { id: 'collapsible', title: 'Collapsible', render: () => <CollapsibleSection /> },
-  { id: 'accordion', title: 'Accordion', render: () => <AccordionSection /> },
-  { id: 'scroll-area', title: 'ScrollArea', render: () => <ScrollAreaSection /> },
-  { id: 'splitter', title: 'Splitter', render: () => <SplitterSection /> },
-  { id: 'frame', title: 'Frame', render: () => <FrameSection /> },
-  { id: 'image', title: 'Image', render: () => <ImageSection /> },
-  { id: 'stepper', title: 'Stepper', render: () => <StepperSection /> },
-  { id: 'wizard', title: 'Wizard', render: () => <WizardSection /> },
+  collapsible: { title: 'Collapsible', render: () => <CollapsibleSection /> },
+  accordion: { title: 'Accordion', render: () => <AccordionSection /> },
+  'scroll-area': { title: 'ScrollArea', render: () => <ScrollAreaSection /> },
+  splitter: { title: 'Splitter', render: () => <SplitterSection /> },
+  frame: { title: 'Frame', render: () => <FrameSection /> },
+  image: { title: 'Image', render: () => <ImageSection /> },
+  stepper: { title: 'Stepper', render: () => <StepperSection /> },
+  wizard: { title: 'Wizard', render: () => <WizardSection /> },
   /* The line's own signs: the marks, the About plate, the way between products. */
-  { id: 'product-mark', title: 'ProductMark', render: () => <ProductMarkSection /> },
-  { id: 'about-plate', title: 'AboutPlate', render: () => <AboutPlateSection /> },
-  { id: 'product-switcher', title: 'ProductSwitcher', render: () => <ProductSwitcherSection /> },
-  { id: 'window-frame', title: 'WindowFrame', render: () => <WindowFrameSection /> },
-  { id: 'splash', title: 'Splash', render: () => <SplashSection /> },
+  'product-mark': { title: 'ProductMark', render: () => <ProductMarkSection /> },
+  'about-plate': { title: 'AboutPlate', render: () => <AboutPlateSection /> },
+  'product-switcher': { title: 'ProductSwitcher', render: () => <ProductSwitcherSection /> },
+  'window-frame': { title: 'WindowFrame', render: () => <WindowFrameSection /> },
+  splash: { title: 'Splash', render: () => <SplashSection /> },
   /* A newer version of the product: what it brings, where this one stands, the
    * press that puts it in, and which line of releases it comes from. */
-  { id: 'update-status', title: 'UpdateStatus', render: () => <UpdateStatusSection /> },
-  { id: 'release-notes', title: 'ReleaseNotes', render: () => <ReleaseNotesSection /> },
-  { id: 'update-dialog', title: 'UpdateDialog', render: () => <UpdateDialogSection /> },
-  { id: 'update-channel', title: 'UpdateChannel', render: () => <UpdateChannelSection /> },
-  { id: 'channel-dialog', title: 'ChannelDialog', render: () => <ChannelDialogSection /> },
-  { id: 'avatar', title: 'Avatar', render: () => <AvatarSection /> },
-  { id: 'status-dot', title: 'StatusDot', render: () => <StatusDotSection /> },
-  { id: 'tier', title: 'Tier', render: () => <TierSection /> },
-  { id: 'timeline', title: 'Timeline', render: () => <TimelineSection /> },
-  { id: 'skeleton-of', title: 'SkeletonOf', render: () => <SkeletonOfSection /> },
+  'update-status': { title: 'UpdateStatus', render: () => <UpdateStatusSection /> },
+  'release-notes': { title: 'ReleaseNotes', render: () => <ReleaseNotesSection /> },
+  'update-dialog': { title: 'UpdateDialog', render: () => <UpdateDialogSection /> },
+  'update-channel': { title: 'UpdateChannel', render: () => <UpdateChannelSection /> },
+  'channel-dialog': { title: 'ChannelDialog', render: () => <ChannelDialogSection /> },
+  avatar: { title: 'Avatar', render: () => <AvatarSection /> },
+  'status-dot': { title: 'StatusDot', render: () => <StatusDotSection /> },
+  tier: { title: 'Tier', render: () => <TierSection /> },
+  timeline: { title: 'Timeline', render: () => <TimelineSection /> },
+  'skeleton-of': { title: 'SkeletonOf', render: () => <SkeletonOfSection /> },
   /* Blocks: screens made of the components above, in a group of their own.
    * A block is a starting point a product changes rather than a copy it
    * keeps, and the list says which is which. */
-  {
-    id: 'list-detail-screen',
+  'list-detail-screen': {
     title: 'ListDetailScreen',
     kind: 'block',
     render: () => <ListDetailScreenSection />,
   },
-  { id: 'settings-screen', title: 'SettingsScreen', kind: 'block', render: () => <SettingsScreenSection /> },
-  { id: 'login-screen', title: 'LoginScreen', kind: 'block', render: () => <LoginScreenSection /> },
-  { id: 'reader-screen', title: 'ReaderScreen', kind: 'block', render: () => <ReaderScreenSection /> },
-  {
-    id: 'empty-dashboard-screen',
+  'settings-screen': { title: 'SettingsScreen', kind: 'block', render: () => <SettingsScreenSection /> },
+  'login-screen': { title: 'LoginScreen', kind: 'block', render: () => <LoginScreenSection /> },
+  'reader-screen': { title: 'ReaderScreen', kind: 'block', render: () => <ReaderScreenSection /> },
+  'empty-dashboard-screen': {
     title: 'EmptyDashboardScreen',
     kind: 'block',
     render: () => <EmptyDashboardScreenSection />,
   },
-]
+}
+
+export const sections: Section[] = SECTION_IDS.map((id) => ({ id, ...SECTIONS[id] }))

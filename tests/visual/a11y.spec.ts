@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
-import { SECTIONS } from './sections'
+import { SECTION_IDS } from '../../stand/src/section-ids'
 import { KNOWN, PAGE_RULES, REPORT_DIR, STANDARD, criteriaOf, type ItemReport, type Result } from '../../tools/accessibility-report'
 
 /*
@@ -48,7 +48,7 @@ async function check(page: Page, id: string, theme: 'dark' | 'light') {
   }, { standard: [...STANDARD], off: Object.keys(PAGE_RULES) })
 }
 
-for (const id of SECTIONS) {
+for (const id of SECTION_IDS) {
   test(`${id} passes axe in both themes, as its report says`, async ({ page }, info) => {
     test.setTimeout(90_000)
     // One moment for every page, as for the pictures: dates are drawn from it.

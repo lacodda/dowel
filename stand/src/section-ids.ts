@@ -1,13 +1,13 @@
 /*
- * The stand's sections, shared by everything that walks them: the pictures,
- * and the accessibility report the documentation draws.
+ * The stand's sections, by id, in the order a screen is built.
+ *
+ * Only the names, so that whatever walks the stand can read them: the
+ * catalogue, which draws them, and the tests that photograph each one, put it
+ * through axe and read its words - Playwright cannot import the catalogue,
+ * which imports every component there is. The catalogue's type is made of
+ * this list, so a component in one and not in the other does not compile.
  */
-
-/** The sections of the stand, in the order it draws them. Kept as a list so a
- * component added to the stand without a baseline fails the count check in
- * `stand.spec.ts` rather than being quietly unphotographed - and without an
- * entry in the accessibility report, quietly unchecked. */
-export const SECTIONS = [
+export const SECTION_IDS = [
   'button',
   'input',
   'textarea',
@@ -145,3 +145,5 @@ export const SECTIONS = [
   'reader-screen',
   'empty-dashboard-screen',
 ] as const
+
+export type SectionId = (typeof SECTION_IDS)[number]

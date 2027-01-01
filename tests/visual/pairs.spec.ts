@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { contrastPromises, promiseName } from '../../packages/dowel/src/contrast'
-import { SECTIONS } from './sections'
+import { SECTION_IDS } from '../../stand/src/section-ids'
 
 /*
  * Every word the stand draws is a pair the theme promises, at a step of the
@@ -164,7 +164,7 @@ async function open(page: Page, id: string, theme: 'dark' | 'light') {
   })
 }
 
-for (const id of SECTIONS) {
+for (const id of SECTION_IDS) {
   for (const theme of ['dark', 'light'] as const) {
     test(`${id} draws only promised pairs, ${theme}`, async ({ page }) => {
       await open(page, id, theme)
