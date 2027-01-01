@@ -16,3 +16,4 @@ Technical decisions that shape dowel, in the order they were made. Format: Conte
 | [0010](0010-contrast-is-a-promise-per-pair.md) | Contrast is a promise per pair, in two modes, and paper is the light theme | accepted |
 | [0011](0011-forced-colours-and-the-edge.md) | A boundary token for what identifies, and four utilities for forced colours | accepted |
 | [0012](0012-one-surface-for-what-floats-over-content.md) | One surface for what floats over content, held over black and over white | accepted |
+| [0013](0013-a-frozen-minor-is-read-from-its-tag.md) | A frozen minor is read from its tag | accepted |

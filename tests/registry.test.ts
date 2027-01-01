@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import ts from 'typescript'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -47,38 +47,15 @@ interface RegistryItem {
 let items: RegistryItem[]
 let catalogue: { name: string; homepage: string; items: RegistryItem[] }
 
-/** Every file the registry serves, snapshot directories included, as paths
- * relative to `docs/public/r`. Flat `readdirSync` stopped being enough when
- * the pinned snapshot arrived: it hands back the directory name and reading
- * it throws, which is a failure that says nothing about the registry. */
-function served(dir = registryDir, prefix = ''): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
-    entry.isDirectory()
-      ? served(resolve(dir, entry.name), `${prefix}${entry.name}/`)
-      : [`${prefix}${entry.name}`],
-  )
-}
+/** Every file the registry serves. */
+const served = () => readdirSync(registryDir)
 
 /** The registry as committed, before anything regenerates it. It is checked
  * in rather than built in CI - the docs workflow runs only `astro build` - so
  * what is committed is what gets deployed. */
 const committed = new Map(served().map((file) => [file, readFileSync(resolve(registryDir, file), 'utf8')]))
 
-/** The snapshot directory of the version being released: `r/v0.12`. */
-const pinned = (() => {
-  const [major, minor] = JSON.parse(readFileSync(resolve(root, 'packages/dowel/package.json'), 'utf8'))
-    .version.split('.')
-  return `v${major}.${minor}`
-})()
-
-let pinnedItems: RegistryItem[]
-
-/** When the generator was started, less a margin for the clock: a file last
- * written before it was not written by it. */
-let generatedFrom = 0
-
 beforeAll(() => {
-  generatedFrom = Date.now() - 2000
   execFileSync('node', ['tools/build-registry.mjs'], { cwd: root })
   const read = (file: string) => JSON.parse(readFileSync(resolve(registryDir, file), 'utf8'))
   catalogue = read('registry.json')
@@ -86,10 +63,8 @@ beforeAll(() => {
    * `history.json` says what each release changed in them - all served from
    * the same directory, and none is something a consumer installs. */
   const notAnItem = new Set(['registry.json', 'schema.json', 'history.json'])
-  const isItem = (file: string) => !file.includes('/') && !notAnItem.has(file)
-  items = served().filter(isItem).map(read)
-  pinnedItems = served()
-    .filter((file) => file.startsWith(`${pinned}/`) && !notAnItem.has(file.slice(pinned.length + 1)))
+  items = served()
+    .filter((file) => !notAnItem.has(file))
     .map(read)
 })
 
@@ -106,31 +81,12 @@ describe('what is deployed', () => {
     // rebuilding the registry would ship a stale theme to every consumer,
     // while every other check passed.
     const files = served()
-    // Only what the generator wrote in this run is read again. A released
-    // snapshot is left untouched by it, so a file it did not write is, by
-    // construction, the file that was committed - and the snapshots are most
-    // of the directory, growing by a hundred and fifty files a release.
-    const current = new Map(
-      files
-        .filter((file) => statSync(resolve(registryDir, file)).mtimeMs >= generatedFrom)
-        .map((file) => [file, readFileSync(resolve(registryDir, file), 'utf8')]),
-    )
-
-    expect(current.size, 'the generator wrote nothing - is the clock right?').toBeGreaterThan(0)
     expect([...files].sort(), 'the registry gained or lost an item').toEqual(
       [...committed.keys()].sort(),
     )
-    /* One assertion over the whole directory, not one per file. Every
-     * release adds a snapshot of the registry beside it - two and a half
-     * thousand files by v0.37 - and a check per file crossed the test's five
-     * seconds on a busy machine. Equal strings are compared before the line
-     * endings are normalised, so the common case costs one comparison. */
-    const stale = [...current]
-      .filter(([file, content]) => {
-        const was = committed.get(file) ?? ''
-        return was !== content && sameText(was) !== sameText(content)
-      })
-      .map(([file]) => file)
+    const stale = files.filter(
+      (file) => sameText(committed.get(file)!) !== sameText(readFileSync(resolve(registryDir, file), 'utf8')),
+    )
     expect(stale, 'stale; run `pnpm build`').toEqual([])
   })
 })
@@ -540,114 +496,6 @@ describe('the presets', () => {
         }
       }
     }
-  })
-})
-
-describe('the pinned snapshot', () => {
-  /* A registry is not a package: nothing in a consumer's lockfile records
-   * which version of a component was copied in, so "install what I installed"
-   * has no answer unless a version of the registry stays put. `/r/` is always
-   * the newest thing built; `/r/v0.12/` never changes again. */
-
-  it('serves a subset of what the registry serves, never something else', () => {
-    /* A subset rather than the same set, and the difference is the point.
-     * A snapshot is frozen at its minor: components added afterwards are
-     * legitimately absent from it, and demanding parity would force the
-     * snapshot to be rewritten - the one thing it exists not to do.
-     *
-     * This assertion used to demand equality, and it passed only because the
-     * builder did rewrite the snapshot on every build. v0.16 found that: four
-     * new components had written themselves into the already-published v0.15.
-     * What must still hold is that the snapshot invents nothing - every item
-     * in it is a real item of this registry, under its own name. */
-    const live = new Set(items.map((item) => item.name))
-    for (const item of pinnedItems) {
-      expect(live, `the snapshot serves \`${item.name}\`, which the registry does not`).toContain(item.name)
-    }
-  })
-
-  it('keeps what it shipped, even after a component changes', () => {
-    /* The snapshot is not compared against today's files, because a component
-     * edited after the release is *supposed* to differ from its pinned copy -
-     * that is what pinning bought. What has to hold is that each pinned item
-     * is a complete, installable thing on its own. */
-    for (const item of pinnedItems) {
-      if (item.type === 'registry:style' || item.type === 'registry:item') continue
-      const files = item.files ?? []
-      if (files.length === 0) continue
-      for (const file of files) {
-        expect(
-          typeof file.content === 'string' && file.content.length > 0,
-          `pinned \`${item.name}\` carries an empty \`${file.path}\`, so installing it writes nothing`,
-        ).toBe(true)
-      }
-    }
-  })
-
-  it('points inside itself, never back at the moving registry', () => {
-    // This is the whole reason the snapshot exists. A pinned Textarea whose
-    // sibling URL is unpinned installs today's Input beside a year-old
-    // Textarea - the one arrangement the snapshot was supposed to rule out.
-    for (const item of pinnedItems) {
-      for (const dependency of item.registryDependencies ?? []) {
-        expect(
-          dependency.startsWith(`https://lacodda.github.io/dowel/r/${pinned}/`),
-          `pinned \`${item.name}\` depends on \`${dependency}\`, which moves`,
-        ).toBe(true)
-      }
-    }
-  })
-
-  it('is not rewritten once it has been released', () => {
-    /* The invariant the whole snapshot rests on, and the one no assertion
-     * about file contents can reach: these tests run the generator themselves
-     * in `beforeAll`, so by the time they read the directory a rewrite has
-     * already happened and looks like the truth.
-     *
-     * git is where the answer lives. If a tag exists for this snapshot's
-     * minor, the released tree is the authority, and the working tree must
-     * still agree with it. A mutation that removed the write-once guard
-     * survived every other assertion here and is caught by this one.
-     *
-     * Before the first release of a minor there is no tag, and nothing to
-     * compare against - the snapshot is being written for the first time,
-     * which is exactly when it is allowed to change. */
-    const tags = execFileSync('git', ['tag', '--list', `${pinned}.*`], { cwd: root, encoding: 'utf8' })
-      .split('\n')
-      .filter(Boolean)
-    if (tags.length === 0) return
-
-    const released = tags.sort().at(-1)!
-    const changed = execFileSync(
-      'git',
-      ['diff', '--name-only', released, '--', `docs/public/r/${pinned}/`],
-      { cwd: root, encoding: 'utf8' },
-    ).trim()
-
-    expect(
-      changed,
-      `the ${pinned} snapshot has changed since ${released}:\n${changed}\n\n` +
-        'A published snapshot is the one thing in the registry that never moves - ' +
-        'a consumer pinned to it would silently receive something else.',
-    ).toBe('')
-
-    const untracked = execFileSync(
-      'git',
-      ['ls-files', '--others', '--exclude-standard', `docs/public/r/${pinned}/`],
-      { cwd: root, encoding: 'utf8' },
-    ).trim()
-
-    expect(
-      untracked,
-      `the ${pinned} snapshot has gained files since ${released}:\n${untracked}`,
-    ).toBe('')
-  })
-
-  it('is named for the version being released', () => {
-    // The snapshot is written once per minor, at release. A directory named
-    // for a version other than this one means the release was cut without
-    // rebuilding, and the version it claims to pin was never in it.
-    expect(existsSync(resolve(registryDir, pinned))).toBe(true)
   })
 })
 

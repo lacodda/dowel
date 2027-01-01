@@ -16927,7 +16927,8 @@ copied today should be today's component — but it means the URL in your notes
 does not describe what you installed, and a registry is not a package: nothing
 in your lockfile records which version of a Dialog was copied in.
 
-So each minor is also served frozen, at a path that never changes again:
+So each minor is also served frozen, as its first release shipped it, at a path
+that never changes again:
 
 ```console
 $ npx shadcn@latest add https://lacodda.github.io/dowel/r/v0.12/dialog.json

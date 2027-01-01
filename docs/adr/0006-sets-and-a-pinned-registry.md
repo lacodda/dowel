@@ -1,6 +1,6 @@
 # ADR 0006: Sets install in one command, and each minor is served frozen
 
-- Status: accepted
+- Status: accepted; how a snapshot is made and kept is replaced by [ADR 0013](0013-a-frozen-minor-is-read-from-its-tag.md)
 - Date: 2026-09-02
 
 ## Context

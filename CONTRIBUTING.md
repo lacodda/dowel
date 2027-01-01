@@ -88,7 +88,7 @@ source.
 6. **Mind the budget.** A component has a size ceiling and a declared list of
    what it imports (its entry in `tests/budgets.ts`). A new dependency is a cost every
    product pays; raise either one with a reason, or split the component.
-7. **`pnpm build`** regenerates the registry, its snapshot, the history and the
+7. **`pnpm build`** regenerates the registry, the history and the
    machine-readable docs. Commit them with the component.
 8. **`node tools/vocabulary.mjs --write`** records the new name. A name a product
    can write down is a promise, and the gate asks for it to be made on purpose.

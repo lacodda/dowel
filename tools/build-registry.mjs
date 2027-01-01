@@ -17,8 +17,7 @@
  * Output goes to the docs site, so the registry is served from the same place
  * as the documentation that explains it.
  */
-import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { deprecations } from '../packages/dowel/src/deprecated.ts'
@@ -524,91 +523,41 @@ const agentsItem = {
 const items = [themeItem, proseItem, ...accentItems, ...componentItems, ...blockItems, ...presetItems, agentsItem]
 
 /*
- * The registry is served twice.
+ * What is served at `/r/<name>.json`: always the newest thing built, which is
+ * what the README and the docs tell people to type, and what someone installing
+ * a component today should get. The same registry frozen at each minor is
+ * taken from the release tags when the site is built
+ * (`tools/build-snapshots.mjs`).
  *
- * `/r/<name>.json` is the unpinned path and always the newest thing built: it
- * is what the README and the docs tell people to type, and what someone
- * installing a component today should get.
- *
- * `/r/v<major>.<minor>/<name>.json` is a snapshot, written once per minor and
- * never rewritten. It exists because a registry is not a package: nothing in
- * a consumer's lockfile records which version of a component was copied in,
- * so "install what I installed" has no other answer. Inside a snapshot the
- * cross-references point into the same snapshot, so a set installed from one
- * is the set that shipped with that version, down to the sibling a component
- * pulls in.
- *
- * Snapshots are committed rather than built on deploy, like the rest of the
- * registry - the docs workflow publishes `docs/public` as it stands.
- *
- * "Written once" is enforced rather than intended. The minor comes from the
- * package version, so every build between a release and the next version bump
- * targets the snapshot that has already shipped - and the work done in that
- * window is exactly the work that must not appear in it. v0.16 caught this:
- * four new components wrote themselves into the published v0.15 snapshot,
- * which is the one thing it promises never to do. A released snapshot is now
- * left alone.
- *
- * Released, and not merely there. Between the version bump and the tag it is
- * still being made, and v1.6 went a day the other way: a build in the middle
- * of the work had written it, every later one left it alone, and it would have
- * shipped a component as it stood that morning. Until the minor has a tag it
- * is written anew, and then never.
+ * The sibling names become URLs into this registry: a bare name means shadcn's
+ * component of that name.
  */
-const [major, minor] = packageVersion.split('.')
-const snapshot = `v${major}.${minor}`
-const snapshotDir = resolve(outDir, snapshot)
-const snapshotKept = existsSync(snapshotDir) && isReleased(snapshot)
+const addressed = items.map((item) =>
+  item.registryDependencies?.length
+    ? { ...item, registryDependencies: item.registryDependencies.map((name) => `${homepage}/r/${name}.json`) }
+    : item,
+)
+mkdirSync(outDir, { recursive: true })
 
-/** Whether this minor is out. A checkout that has no tags at all, as the one
- * that publishes, cannot tell - and then what is there stays as it is. */
-function isReleased(minorVersion) {
-  try {
-    const tags = execFileSync('git', ['tag', '--list', 'v*'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean)
-    return tags.length === 0 || tags.some((tag) => tag.startsWith(`${minorVersion}.`))
-  } catch {
-    return true
-  }
+// One file per item, at the URL the CLI is given.
+for (const item of addressed) {
+  writeFileSync(resolve(outDir, `${item.name}.json`), `${JSON.stringify(item, null, 2)}\n`)
 }
 
-/** The same items with sibling names turned into URLs against one base. */
-function addressed(base) {
-  return items.map((item) => {
-    if (!item.registryDependencies?.length) return item
-    return {
-      ...item,
-      registryDependencies: item.registryDependencies.map((name) => `${base}/${name}.json`),
-    }
-  })
+// The catalogue: what `shadcn list` and a namespace registration read. The
+// per-item `$schema` is dropped here - the catalogue declares its own, and an
+// item nested inside it is not a document of its own.
+const registry = {
+  $schema: 'https://ui.shadcn.com/schema/registry.json',
+  name: 'dowel',
+  homepage,
+  items: addressed.map((item) => {
+    const entry = { ...item }
+    delete entry.$schema
+    return entry
+  }),
 }
-
-/** Everything a registry serves, written into one directory. */
-function write(dir, base) {
-  const addressedItems = addressed(base)
-  mkdirSync(dir, { recursive: true })
-
-  // One file per item, at the URL the CLI is given.
-  for (const item of addressedItems) {
-    writeFileSync(resolve(dir, `${item.name}.json`), `${JSON.stringify(item, null, 2)}\n`)
-  }
-
-  // The catalogue: what `shadcn list` and a namespace registration read. The
-  // per-item `$schema` is dropped here - the catalogue declares its own, and an
-  // item nested inside it is not a document of its own.
-  const registry = {
-    $schema: 'https://ui.shadcn.com/schema/registry.json',
-    name: 'dowel',
-    homepage,
-    items: addressedItems.map((item) => {
-      const entry = { ...item }
-      delete entry.$schema
-      return entry
-    }),
-  }
-  writeFileSync(resolve(dir, 'registry.json'), `${JSON.stringify(registry, null, 2)}\n`)
-}
-
-write(outDir, `${homepage}/r`)
+writeFileSync(resolve(outDir, 'registry.json'), `${JSON.stringify(registry, null, 2)}\n`)
 
 /* The old address of an item the registry has renamed still answers, until the
  * next major. Beside the catalogue rather than in it: `shadcn list` should not
@@ -617,19 +566,6 @@ write(outDir, `${homepage}/r`)
 for (const row of itemRows(deprecations)) {
   const item = aliasItem(row, `${homepage}/r`)
   writeFileSync(resolve(outDir, `${item.name}.json`), `${JSON.stringify(item, null, 2)}\n`)
-}
-
-/* The snapshot is written until this minor is released and never again.
- * Re-running the build after a release must not touch what that release
- * served, and the check is the tag rather than a comparison: a snapshot that
- * differs from what shipped is not a snapshot to reconcile, it is one that
- * should never have been rewritten. */
-if (snapshotKept) {
-  console.log(`registry: ${snapshot} snapshot is released, left untouched`)
-} else {
-  // From nothing, so an item renamed on the way to the release leaves no file.
-  rmSync(snapshotDir, { recursive: true, force: true })
-  write(snapshotDir, `${homepage}/r/${snapshot}`)
 }
 
 /*
@@ -658,4 +594,4 @@ writeFileSync(resolve(root, 'packages/dowel/dist/history.json'), history)
  * one changed is the one thing the installed package cannot know. */
 writeFileSync(resolve(outDir, 'history.json'), history)
 
-console.log(`registry: ${items.length} items, ${snapshotKept ? `${snapshot} snapshot kept` : `plus the ${snapshot} snapshot`}`)
+console.log(`registry: ${items.length} items`)
