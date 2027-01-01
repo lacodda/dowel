@@ -86,7 +86,7 @@ source.
    accessibility report all walk, and an entry in `stand/src/catalogue.tsx`.
    The type checker says when one of the two is missing.
 6. **Mind the budget.** A component has a size ceiling and a declared list of
-   what it imports (`tests/budget.test.ts`). A new dependency is a cost every
+   what it imports (its entry in `tests/budgets.ts`). A new dependency is a cost every
    product pays; raise either one with a reason, or split the component.
 7. **`pnpm build`** regenerates the registry, its snapshot, the history and the
    machine-readable docs. Commit them with the component.

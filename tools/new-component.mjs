@@ -156,6 +156,6 @@ ${Pascal} is three files, plus a section on the stand. Next:
   3. Give it a file in stand/src/sections/, its id in stand/src/section-ids.ts
      and an entry in stand/src/catalogue.tsx - that is where it is seen,
      photographed and put through axe.
-  4. Declare what it imports in tests/budget.test.ts.
+  4. Declare what it imports in tests/budgets.ts.
   5. \`pnpm build\` to put it in the registry, then install it somewhere real.
 CONTRIBUTING.md has the rest.`)
