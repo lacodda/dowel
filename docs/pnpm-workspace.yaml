@@ -1,2 +1,15 @@
 # The docs site is its own package, isolated from the workspace above it.
 packages: []
+
+# Before a script runs, pnpm holds node_modules to the lockfile and installs
+# what has fallen behind it: a gate run against older packages than the lock
+# names passes for something other than what ships.
+verifyDepsBeforeRun: install
+
+# svgo 4.1 - astro's, for the site's icons - still asks for css-what 7 and
+# css-select 6, which brings domutils 3: nine advisories between them, the
+# first fixed in css-what 8.1 and the rest in domutils 4.1. Both have the same
+# API. Drop this once svgo asks for the new majors itself.
+overrides:
+  css-what: ^8.1.0
+  domutils: ^4.1.0
