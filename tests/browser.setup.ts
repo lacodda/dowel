@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import ts from 'typescript'
 import type { TestProject } from 'vitest/node'
 import { lineProducts } from '../packages/dowel/src/line'
 import { withAliases } from '../tools/build-aliases.mjs'
@@ -55,6 +56,12 @@ async function paint(dir: string): Promise<Painted> {
   const { chromium } = await import('@playwright/test')
   const theme = readFileSync(resolve(root, 'packages/dowel/src/theme.css'), 'utf8')
   const written = new Set(readdirSync(dir))
+  // The colours are read the way a product drawing on a canvas is told to, so
+  // what the package says of itself is measured with the palettes.
+  const source = readFileSync(resolve(root, 'packages/dowel/src/resolve-color.ts'), 'utf8')
+  const resolveColor = ts
+    .transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } })
+    .outputText.replace(/^export /gm, '')
   const browser = await chromium.launch()
   const painted: Painted = {}
   try {
@@ -70,22 +77,22 @@ async function paint(dir: string): Promise<Painted> {
         await page.setContent(
           `<html class="${mode}"><head><style>${theme}</style><style>:root{--accent-base:${accent}}</style></head><body></body></html>`,
         )
+        await page.addScriptTag({ content: resolveColor })
         const colours: Record<string, { $value: string }> = palette.color[mode]
         const opaque = Object.keys(colours).filter((token) => colours[token]!.$value.length === 7)
         painted[name][mode] = await page.evaluate((tokens) => {
           const canvas = document.createElement('canvas')
           canvas.width = canvas.height = 1
           const context = canvas.getContext('2d')!
-          const probe = document.body.appendChild(document.createElement('i'))
+          const { resolveColor } = window as unknown as { resolveColor: (token: string) => string }
           return Object.fromEntries(
             tokens.map((token) => {
               // The computed colour, in whatever space the browser keeps it,
               // goes to the canvas; the canvas does its own conversion to the
               // sRGB pixel. A value the canvas refuses is assigned silently
               // and leaves the sentinel in place - reported, not passed.
-              probe.style.color = `var(--${token})`
               context.fillStyle = '#010203'
-              context.fillStyle = getComputedStyle(probe).color
+              context.fillStyle = resolveColor(token)
               if (context.fillStyle === '#010203') return [token, [-1, -1, -1]]
               context.clearRect(0, 0, 1, 1)
               context.fillRect(0, 0, 1, 1)

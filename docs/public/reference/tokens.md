@@ -293,6 +293,27 @@ Outside Tailwind they are ordinary custom properties:
 }
 ```
 
+### On a canvas
+
+A canvas takes a colour, not a `var()` - and reading the property does not get
+around it. `--on-accent` and the other `on-*` inks are worked out by the browser
+(`contrast-color(...)`), and the soft fills are mixes; `getPropertyValue` hands
+back that text as it was written. A canvas refuses it in silence and goes on
+with the colour it had. Ask for the colour instead:
+
+```ts
+import { resolveColor } from 'dowel-ui'
+
+context.fillStyle = resolveColor('accent')
+context.fillRect(x, y, width, height)
+context.fillStyle = resolveColor('on-accent')
+context.fillText(label, x + 8, y + 20)
+```
+
+It answers for the page, or for an element given as the second argument, where
+the theme or the accent is set on a part of the page. Read the colours once for
+a drawing, and again when the theme changes.
+
 ## More contrast, and paper
 
 Two modes change the values above without changing a name. Under
