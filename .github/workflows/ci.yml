@@ -50,6 +50,31 @@ jobs:
       - name: Build
         run: pnpm build
 
+  consumers:
+    name: lyrn's forms
+    # The set in somebody else's project: each form lyrn makes that stands on
+    # dowel, given this commit's package and copies, and put through the linter,
+    # the type checker, the tests and the build it ships with. Linux alone: what
+    # is tried is the text of the copies, which is the same everywhere.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          # The runner caches an older 22.x; Astro raises its Node floor by patch releases.
+          check-latest: true
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install the browser the palettes are resolved in
+        run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      - run: npm install -g lyrn
+      - name: Try the forms on this commit
+        run: node tools/try-forms.mjs
+
   visual:
     name: stand snapshots
     # Linux only, and deliberately: the theme asks for the operating system's
