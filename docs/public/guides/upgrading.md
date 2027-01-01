@@ -8,6 +8,38 @@ and upgrading it moves it. The **components** were copied in by the registry
 and are the product's own files: nothing upstream reaches into them, so an
 upgrade leaves them as they are until you decide otherwise.
 
+The whole of it, most of the time:
+
+```console
+$ npx dowel outdated           # is there anything to take
+$ npm install dowel-ui@latest
+$ npx dowel update             # read the plan
+$ npx dowel update --write
+```
+
+## Whether there is anything to take
+
+```console
+$ npx dowel outdated
+dowel-ui 1.6.1 is out, and 1.5.0 is installed here.
+
+Changed since - 4 of the 29 copies here:
+  action-bar 1.6.0
+  button 1.6.0
+  scroll-area 1.6.1
+  splash 1.6.0
+
+Then
+  pnpm add dowel-ui@latest
+  npx dowel update
+```
+
+It names the copies *you have* that changed, so a release that only touched a
+calendar you never took is one you can read as quiet. It exits with 1 when
+there is something newer, as `npm outdated` does, and it is the only command
+here that asks the network: npm for the version, this site for what each
+release changed.
+
 ## The package
 
 ```console
@@ -26,23 +58,48 @@ When the upgrade brings a new Base UI, or dowel has renamed something,
 ## The components you copied
 
 ```console
-$ npx dowel diff
+$ npx dowel update
+46 copies against dowel-ui 1.6.1: 34 current, 11 behind, 1 edited here.
+
+Replace - nobody here has changed these
+  action-bar         as of 1.3.0
+  button             as of 1.5.0
+  calendar           as of 1.3.0
+  ...
+
+Add - what the new texts import
+  calendar-months    for calendar: src/components/ui/calendar-months.tsx
+
+Left alone - yours, with changes of your own: dowel diff <name>
+  field              +6 -2
+
+What changed
+  1.6.0  feat: rows for icon buttons and for fields that grow (button, combobox, tag-input)
+  1.6.0  feat: months and years behind the title, and what a day holds (calendar, date-picker)
+  1.6.1  fix: mask only what overflows and close the glass under it (scroll-area)
+  ...
+
+Nothing was written. Run again with --write.
 ```
 
-[`diff`](/dowel/guides/migration/#what-you-changed-since) compares every copy in
-the project with the catalogue of the version just installed, and splits them
-in two:
+The package carries the history of every component with a mark of each text it
+has had, so a copy can be told apart without asking anyone:
 
-- **Copies you never changed** are behind, not edited. Add them again and they
-  are current:
+- **Behind** - word for word a text the registry once served. Nobody here has
+  changed it, so nothing is lost by taking it again, and `--write` does.
+- **Edited** - a text the registry never served. It is yours to merge, and
+  `update` does not touch it: [`npx dowel diff <name>`](/dowel/guides/migration/#what-you-changed-since)
+  shows where the two part, and each component's page ends with its history, so
+  the merge starts from what changed upstream.
 
-  ```console
-  $ npx shadcn add https://lacodda.github.io/dowel/r/date-picker.json --overwrite
-  ```
+With the copies comes what they need. A new text may import a sibling the
+project never had: it is written beside the others. It may import a package, or
+want a newer Base UI than the one installed: the command to add it is printed
+at the end, under *Then*, along with `npx dowel codemod --write` if the upgrade
+moved a name your own code uses.
 
-- **Copies you changed** are yours to merge. Each component's page ends with
-  its history - every release that touched the file, and how - so the merge
-  starts from what changed upstream rather than from a diff of two strangers.
+Named, `npx dowel update dialog` takes one component and what it stands on. `--json`
+carries the whole plan for a script.
 
 Then `npx dowel check`, the type checker and the linter: a break below is
 almost always a type error or a lint error first.
@@ -57,8 +114,8 @@ compared with the version you land on, not the ones between.
    own code does that it names.
 2. **Install, and take the rewrites:** `npm install dowel-ui@latest`, then
    `npx dowel codemod`, read the plan, and again with `--write`.
-3. **Bring the copies level:** `npx dowel diff`, then add again what you never
-   changed and merge what you did.
+3. **Bring the copies level:** `npx dowel update`, then again with `--write`, and
+   merge what it left alone.
 4. **Let the tools speak:** `npx dowel doctor`, `npx dowel check`, the type checker
    and the linter, and open the screens.
 

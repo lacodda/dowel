@@ -1,6 +1,6 @@
 ---
 title: Moving from stock shadcn
-description: The four commands that read a project, rewrite the token names that can be rewritten, and say what is left.
+description: The commands that read a project, rewrite the token names that can be rewritten, and say what is left.
 ---
 
 A product arriving at dowel almost never arrives from nothing. It arrives from
@@ -16,8 +16,8 @@ spelling. That is what these tools are for.
 $ npx dowel check
 ```
 
-Four commands, and they divide along one line: `check`, `doctor` and `diff` only
-read; `codemod` writes, and only when asked twice. Everything reads the
+The commands divide along one line: `check`, `doctor` and `diff` only read;
+`codemod` writes, and only when asked twice. Everything reads the
 catalogue inside the package you installed, so none of it needs the network.
 
 ## The order to run them in
@@ -29,7 +29,9 @@ catalogue inside the package you installed, so none of it needs the network.
 4. **`dowel doctor`** — whether the installation itself is wired correctly.
 
 `dowel diff` is not part of the migration; it answers a question that comes up
-months later, and it is described [at the end](#what-you-changed-since).
+months later, and it is described [at the end](#what-you-changed-since). Nor are
+`dowel outdated` and `dowel update`, which take a project from one release of
+dowel to the next: they are in [Upgrading dowel](/dowel/guides/upgrading/).
 
 ## `check`
 
@@ -215,6 +217,12 @@ a fix you never received.
 came with your installed package. It does not merge and will not offer to: the
 file is yours, and a tool that reconciled it would be taking back what the
 registry gave.
+
+A copy that differs because the registry moved on, and not because anyone here
+touched it, is listed under *Behind* with the release it is from, and its
+difference is not printed: there is nothing of yours in it.
+[`dowel update`](/dowel/guides/upgrading/#the-components-you-copied) takes those
+again. What is printed in full is what you changed.
 
 **What counts as a copy.** A file named like a catalogue item that imports
 `dowel-ui` - or that sits in the same directory as one that does. The second

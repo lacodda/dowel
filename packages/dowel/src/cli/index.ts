@@ -7,19 +7,23 @@ import { rewriteBaseUi } from './base-ui.js'
 import { diagnose, readCatalogue, type Catalogue, type Diagnosis, type ProjectFacts } from './doctor.js'
 import { differs, diffLines, hunks } from './diff.js'
 import { snippetsFile, snippetsFor, type PropsCatalogue } from './snippets.js'
+import { readHistory, standingOf, type Standing } from './standing.js'
+import { askPublished, type Published } from './outdated.js'
+import { planUpdate, whatChanged, type Copy } from './update.js'
 
 /*
  * `dowel` - the command a product runs on itself.
  *
- * Five commands, and they divide along one line: `check`, `doctor` and `diff`
- * only read; `codemod` and `snippets` write, and only when asked twice. That division is the
- * design. A migration tool earns its place by being run early and often on a
+ * Six commands, and they divide along one line: `check`, `doctor` and `diff`
+ * only read; `update`, `codemod` and `snippets` write, and only when asked
+ * twice. That division is the design. A migration tool earns its place by being run early and often on a
  * codebase nobody is ready to change yet, and a tool that might edit is a tool
  * that gets run once, at the end, under supervision.
  *
- * Everything works offline. The catalogue a consumer needs is the one that
- * came with the package they installed, so nothing here asks the network for
- * permission to describe a project.
+ * They work offline. The catalogue a consumer needs is the one that came with
+ * the package they installed, so nothing asks the network for permission to
+ * describe a project. `outdated` is the exception, and is nothing else: it asks
+ * what has come out since.
  */
 
 /** ANSI, when the output is a terminal that wants it.
@@ -196,6 +200,30 @@ function commandCheck(options: Options): Outcome {
   return reportCheck(kept, options, findings.length - kept.length)
 }
 
+/** One file through the codemod's three tables. */
+function rewriteFile(path: string, source: string) {
+  const result = rewriteSource(source)
+  // Then what Base UI renamed, over the same text: two tables, one pass each,
+  // and neither one's names can be the other's.
+  const baseUi = rewriteBaseUi(result.source)
+  // And what dowel itself renamed. Not in a file that defines the tokens: its
+  // old names are the alias keeping every other file working.
+  const definesTheme = path.endsWith('.css') && /--accent-base\s*:/.test(source)
+  const moved = definesTheme ? { source: baseUi.source, edits: [] } : rewriteRenamed(baseUi.source)
+  return { result, baseUi, moved }
+}
+
+/** How many names in a file Base UI or dowel has moved. A stock shadcn name is
+ * not counted: that is a migration, and no upgrade brought it. */
+function renamesIn(path: string): number {
+  try {
+    const { baseUi, moved } = rewriteFile(path, readFileSync(path, 'utf8'))
+    return baseUi.edits.length + moved.edits.length
+  } catch {
+    return 0
+  }
+}
+
 function commandCodemod(options: Options): Outcome {
   if (!existsSync(options.root)) {
     process.stderr.write(`${red('No such directory')}: ${options.root}\n`)
@@ -217,17 +245,10 @@ function commandCodemod(options: Options): Outcome {
     }
 
     const name = relative(options.root, path).split(sep).join('/')
-    const result = rewriteSource(source)
+    const { result, baseUi, moved } = rewriteFile(path, source)
     for (const entry of result.skipped) {
       if (!onTheme || !isDowelsAccent(entry.name)) skipped.push({ file: name, ...entry })
     }
-    // Then what Base UI renamed, over the same text: two tables, one pass each,
-    // and neither one's names can be the other's.
-    const baseUi = rewriteBaseUi(result.source)
-    // And what dowel itself renamed. Not in a file that defines the tokens: its
-    // old names are the alias keeping every other file working.
-    const definesTheme = path.endsWith('.css') && /--accent-base\s*:/.test(source)
-    const moved = definesTheme ? { source: baseUi.source, edits: [] } : rewriteRenamed(baseUi.source)
     const changes = result.changes.length + baseUi.edits.length + moved.edits.length
     if (changes === 0) continue
 
@@ -293,6 +314,25 @@ function commandCodemod(options: Options): Outcome {
   return 0
 }
 
+/** Where the registry's own texts say the primitives are. `shadcn add` writes
+ * the project's `ui` alias in its place; a copy is compared with it put back. */
+const REGISTRY_ALIAS = '@/components/ui'
+
+function uiAlias(root: string): string {
+  try {
+    const config = JSON.parse(readFileSync(resolve(root, 'components.json'), 'utf8')) as ProjectFacts['componentsConfig']
+    return config?.aliases?.ui ?? REGISTRY_ALIAS
+  } catch {
+    return REGISTRY_ALIAS
+  }
+}
+
+/** The text the installed registry serves for an item. */
+function contentOf(catalogue: Catalogue, name: string): string | undefined {
+  const file = catalogue.items.find((item) => item.name === name)?.files?.[0]
+  return (file as { content?: string } | undefined)?.content
+}
+
 /** What has been copied in from the registry, and what sits among the copies
  * looking like one without being one.
  *
@@ -310,11 +350,12 @@ function commandCodemod(options: Options): Outcome {
  * the catalogue. kilna kept its popup layer that way, as `layer.tsx` beside
  * the copies, and seven of them were patched to import it. Such a file is
  * allowed; not being told it is there is how the copies it patched came to
- * differ from the registry with no one able to say why. */
-function findCopies(
-  root: string,
-  catalogue: Catalogue,
-): { installed: { name: string; source: string }[]; local: string[] } {
+ * differ from the registry with no one able to say why.
+ *
+ * A block is claimed more carefully. Its name is a screen's - `login-screen` -
+ * and a product writes one of its own by that name, over the same primitives:
+ * it is a copy when it imports the package, or is a released text. */
+function findCopies(root: string, catalogue: Catalogue): { installed: Copy[]; local: string[] } {
   /* A copy made under a name the registry has since moved is still a copy, of
    * the item it became. */
   const movedTo = new Map(
@@ -324,6 +365,9 @@ function findCopies(
     ...catalogue.items.filter((item) => item.type === 'registry:ui').map((item) => item.name),
     ...movedTo.keys(),
   ])
+  const blockNames = new Set(catalogue.items.filter((item) => item.type === 'registry:block').map((item) => item.name))
+  const history = readHistory(root)
+  const alias = uiAlias(root)
   const files = collectFiles(root).filter((path) => path.endsWith('.tsx'))
   const baseOf = (path: string) => path.slice(path.lastIndexOf(sep) + 1).replace(/\.tsx$/, '')
   const dirOf = (path: string) => path.slice(0, path.lastIndexOf(sep))
@@ -333,14 +377,26 @@ function findCopies(
     .map((path) => ({ path, name: baseOf(path), source: readFileSync(path, 'utf8') }))
   const copyDirs = new Set(named.filter((copy) => copy.source.includes('dowel-ui')).map((copy) => dirOf(copy.path)))
 
-  const installed = named
+  const pathOf = (path: string) => relative(root, path).split(sep).join('/')
+  const installed: Copy[] = named
     .filter((copy) => copy.source.includes('dowel-ui') || copyDirs.has(dirOf(copy.path)))
-    .map(({ name, source }) => ({ name: movedTo.get(name) ?? name, source }))
+    .map(({ name, path, source }) => ({ name: movedTo.get(name) ?? name, path: pathOf(path), source }))
+  for (const path of files) {
+    const name = baseOf(path)
+    if (!blockNames.has(name)) continue
+    const source = readFileSync(path, 'utf8').replaceAll(`'${alias}/`, `'${REGISTRY_ALIAS}/`)
+    const released = () => {
+      const text = contentOf(catalogue, name)
+      return text !== undefined && standingOf(source, text, history?.[name]).kind !== 'edited'
+    }
+    if (source.includes('dowel-ui') || released()) installed.push({ name, path: pathOf(path), source })
+  }
 
   const local = files
     .filter((path) => copyDirs.has(dirOf(path)))
-    .filter((path) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(baseOf(path)) && !componentNames.has(baseOf(path)))
-    .map((path) => relative(root, path).split(sep).join('/'))
+    .filter((path) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(baseOf(path)))
+    .filter((path) => !componentNames.has(baseOf(path)) && !blockNames.has(baseOf(path)))
+    .map(pathOf)
     .sort()
 
   return { installed, local }
@@ -434,14 +490,21 @@ function commandDiff(options: Options): Outcome {
     return 2
   }
 
-  const changed: { name: string; hunks: ReturnType<typeof hunks> }[] = []
+  const history = readHistory(root)
+  const changed: { name: string; standing?: Standing['kind']; since?: string; hunks: ReturnType<typeof hunks> }[] = []
   for (const component of targets) {
-    const item = catalogue.items.find((candidate) => candidate.name === component.name)
-    const file = item?.files?.[0]
-    const upstream = (file as { content?: string } | undefined)?.content
-    if (typeof upstream !== 'string') continue
+    const upstream = contentOf(catalogue, component.name)
+    if (upstream === undefined) continue
     if (!differs(upstream, component.source)) continue
-    changed.push({ name: component.name, hunks: hunks(diffLines(upstream, component.source)) })
+    // A package from before the texts were told apart cannot say which of the
+    // two this is, and then nothing here does.
+    const standing = history === undefined ? undefined : standingOf(component.source, upstream, history[component.name])
+    changed.push({
+      name: component.name,
+      ...(standing === undefined ? {} : { standing: standing.kind }),
+      ...(standing?.kind === 'behind' ? { since: standing.since } : {}),
+      hunks: hunks(diffLines(upstream, component.source)),
+    })
   }
 
   // Asked about one component, the answer is about that one; the files
@@ -485,8 +548,17 @@ function commandDiff(options: Options): Outcome {
     return 0
   }
 
-  for (const component of changed) {
-    process.stdout.write(`\n${bold(component.name)} ${dim('- registry above, yours below')}\n`)
+  /* A copy nobody touched has nothing of this project's in it to show: its
+   * difference is the registry's own news, and `update` is the answer to it.
+   * Asked about by name, it is printed all the same. */
+  const behind = changed.filter((component) => component.standing === 'behind')
+  const shown = wanted ? changed : changed.filter((component) => component.standing !== 'behind')
+  for (const component of shown) {
+    const note =
+      component.since === undefined
+        ? '- registry above, yours below'
+        : `- untouched since ${component.since}: registry above, yours below`
+    process.stdout.write(`\n${bold(component.name)} ${dim(note)}\n`)
     for (const hunk of component.hunks) {
       process.stdout.write(dim(`  @@ registry ${hunk.fromLine}, yours ${hunk.toLine} @@\n`))
       for (const line of hunk.lines) {
@@ -497,14 +569,230 @@ function commandDiff(options: Options): Outcome {
     }
   }
 
+  if (!wanted && behind.length > 0) {
+    process.stdout.write(`\n${cyan('Behind')} - released texts nobody here has changed:\n`)
+    for (const { name, since } of behind) process.stdout.write(`  ${bold(name)} ${dim(`untouched since ${since}`)}\n`)
+  }
+
   process.stdout.write(
     `\n${bold(String(changed.length))} of ${targets.length} ${
       targets.length === 1 ? 'component differs' : 'components differ'
-    } from the registry.\n` +
-      `${dim('That is allowed - a copied component is yours. Nothing here merges anything.')}\n`,
+    } from the registry.\n`,
   )
+  if (shown.some((component) => component.standing !== 'behind')) {
+    process.stdout.write(`${dim('That is allowed - a copied component is yours. Nothing here merges anything.')}\n`)
+  }
+  if (behind.length > 0) {
+    process.stdout.write(`${dim(`${behind.length} can be taken again as they are: dowel update`)}\n`)
+  }
   reportLocal()
   return 0
+}
+
+/** What the project would type to add a package, by the lock file it keeps -
+ * its own, or the one of the workspace it stands in. */
+function addCommand(root: string): string {
+  const locks = [
+    ['pnpm-lock.yaml', 'pnpm add'],
+    ['yarn.lock', 'yarn add'],
+    ['bun.lock', 'bun add'],
+    ['bun.lockb', 'bun add'],
+    ['package-lock.json', 'npm install'],
+  ] as const
+  for (let directory = root; ; directory = resolve(directory, '..')) {
+    const found = locks.find(([lock]) => existsSync(resolve(directory, lock)))
+    if (found) return found[1]
+    if (directory === resolve(directory, '..')) return 'npm install'
+  }
+}
+
+/** Every package the manifest lists, and the version of each that is there. */
+function packagesOf(root: string): Map<string, string | undefined> {
+  const read = (path: string) => {
+    try {
+      return JSON.parse(readFileSync(resolve(root, path), 'utf8')) as Record<string, unknown>
+    } catch {
+      return {}
+    }
+  }
+  const manifest = read('package.json')
+  const names = ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'].flatMap((kind) =>
+    Object.keys((manifest[kind] as Record<string, string> | undefined) ?? {}),
+  )
+  return new Map(names.map((name) => [name, read(`node_modules/${name}/package.json`).version as string | undefined]))
+}
+
+const counted = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`
+
+/** Bring the copies nobody changed level with the installed release, and say
+ * what comes with them. Prints the whole list; `--write` writes the files. */
+function commandUpdate(options: Options): Outcome {
+  const root = options.root
+  const catalogue = readCatalogue(root)
+  if (!catalogue) {
+    process.stderr.write(`${red('No catalogue')}: dowel-ui is not installed here, so there is nothing to update to.\n`)
+    return 2
+  }
+  const history = readHistory(root)
+  if (!history) {
+    process.stderr.write(
+      `${red('No history')}: dowel-ui 1.7 or later is not installed here, and which release a copy is from is read from it.\n`,
+    )
+    return 2
+  }
+
+  const copies = findCopies(root, catalogue).installed
+  const unknown = options.positional.filter((name) => !copies.some((copy) => copy.name === name))
+  if (unknown.length > 0) {
+    process.stderr.write(`${red('Not found')}: no component named ${unknown.map(bold).join(', ')} in this project.\n`)
+    return 2
+  }
+
+  const plan = planUpdate({ catalogue, history, copies, packages: packagesOf(root) }, options.positional)
+  // Not in the copies about to be replaced: their new texts have the new names.
+  const replaced = new Set(plan.behind.map(({ path }) => resolve(root, path)))
+  const renames = collectFiles(root)
+    .filter((path) => !replaced.has(path))
+    .reduce((count, path) => count + renamesIn(path), 0)
+  // What a reader of an upgrade acts on. A refactoring is in `--json`, and in
+  // the component's own history.
+  const changes = whatChanged(plan.behind).filter(({ type, breaking }) => breaking || ['feat', 'fix', 'perf'].includes(type))
+
+  const version = readProject(root).installedVersion
+
+  const placed = plan.added.filter((item) => item.path !== undefined)
+  if (options.write) {
+    const alias = uiAlias(root)
+    const put = (path: string, text: string) => {
+      const full = resolve(root, path)
+      const own = text.replaceAll(`'${REGISTRY_ALIAS}/`, `'${alias}/`)
+      // The endings of the file it replaces: a checkout on Windows has its own.
+      const crlf = existsSync(full) && readFileSync(full, 'utf8').includes('\r\n')
+      writeFileSync(full, crlf ? own.replace(/\n/g, '\r\n') : own)
+    }
+    for (const { path, text } of plan.behind) put(path, text)
+    for (const { path, text } of placed) put(path!, text)
+  }
+
+  if (options.json) {
+    const report = {
+      version,
+      written: options.write,
+      current: plan.current,
+      behind: plan.behind,
+      edited: plan.edited,
+      added: plan.added,
+      packages: plan.packages,
+      renames,
+      changes: whatChanged(plan.behind),
+    }
+    // Without the texts: whole files are what `--write` is for.
+    const plain = (key: string, value: unknown) => (key === 'text' ? undefined : value)
+    process.stdout.write(`${JSON.stringify(report, plain, 2)}\n`)
+    return 0
+  }
+
+  const looked = plan.current.length + plan.behind.length + plan.edited.length
+  if (looked === 0) {
+    process.stdout.write(`${dim('No dowel components in this project, so there is nothing to update.')}\n`)
+    return 0
+  }
+
+  const say = (line = '') => process.stdout.write(`${line}\n`)
+  const width = Math.max(0, ...[...plan.behind, ...plan.edited, ...plan.added].map(({ name }) => name.length))
+  const named = (name: string) => `  ${bold(name)}${' '.repeat(width - name.length)}`
+  const few = (names: readonly string[], most = 4) =>
+    names.length <= most ? names.join(', ') : `${names.slice(0, most - 1).join(', ')} and ${names.length - most + 1} more`
+
+  say(
+    `${counted(looked, 'copy', 'copies')} against dowel-ui ${version ?? ''}: ` +
+      `${plan.current.length} current, ${plan.behind.length} behind, ${plan.edited.length} edited here.`,
+  )
+
+  if (plan.behind.length > 0) {
+    say(`\n${cyan(options.write ? 'Replaced' : 'Replace')} ${dim('- nobody here has changed these')}`)
+    for (const { name, since } of plan.behind) say(`${named(name)}  ${dim(`as of ${since}`)}`)
+  }
+  if (plan.added.length > 0) {
+    say(`\n${cyan(options.write ? 'Added' : 'Add')} ${dim('- what the new texts import')}`)
+    for (const { name, path, neededBy } of plan.added) {
+      const where = path ?? 'no directory of copies to put it in: shadcn add it'
+      say(`${named(name)}  ${dim(`for ${few(neededBy)}: ${where}`)}`)
+    }
+  }
+  if (plan.edited.length > 0) {
+    say(`\n${yellow('Left alone')} ${dim('- yours, with changes of your own: dowel diff <name>')}`)
+    for (const { name, added, removed } of plan.edited) say(`${named(name)}  ${green(`+${added}`)} ${red(`-${removed}`)}`)
+  }
+  if (changes.length > 0) {
+    say(`\n${cyan('What changed')}`)
+    for (const { version, type, breaking, summary, names } of changes) {
+      say(`  ${dim(version)}  ${type}${breaking ? red('!') : ''}: ${summary} ${dim(`(${few(names)})`)}`)
+    }
+  }
+
+  const left = [
+    ...(plan.packages.length > 0 ? [`${addCommand(root)} ${plan.packages.join(' ')}`] : []),
+    ...(renames > 0 ? [`npx dowel codemod --write   ${dim(counted(renames, 'name that has moved', 'names that have moved'))}`] : []),
+  ]
+  if (left.length > 0) {
+    say(`\n${cyan('Then')}`)
+    for (const line of left) say(`  ${line}`)
+  }
+
+  const files = plan.behind.length + placed.length
+  say()
+  if (files === 0) say(green(plan.edited.length > 0 ? 'Nothing to take again: the rest are current.' : 'Every copy is current.'))
+  else if (options.write) say(`${green('Wrote')} ${counted(files, 'file')}. The type checker and the linter say what your own code makes of them.`)
+  else say(dim('Nothing was written. Run again with --write.'))
+  return 0
+}
+
+/** Whether a newer release is out, and which of this project's copies it
+ * changed. The only command that asks the network. Exits with 1 when there is
+ * something to take, as `npm outdated` does. */
+async function commandOutdated(options: Options, ask?: typeof fetch): Promise<Outcome> {
+  const catalogue = readCatalogue(options.root)
+  const installed = readProject(options.root).installedVersion
+  if (!catalogue || installed === undefined) {
+    process.stderr.write(`${red('Not installed')}: there is no dowel-ui here to compare with what is published.\n`)
+    return 2
+  }
+
+  let published: Published
+  try {
+    published = await askPublished(installed, ask)
+  } catch (error) {
+    process.stderr.write(`${red('Could not ask')}: ${error instanceof Error ? error.message : String(error)}.\n`)
+    return 2
+  }
+
+  const copies = [...new Set(findCopies(options.root, catalogue).installed.map((copy) => copy.name))].sort()
+  const changed = copies.flatMap((name) => {
+    const missed = published.since[name]
+    return missed === undefined ? [] : [{ name, missed }]
+  })
+  const newer = Object.keys(published.since).length > 0 || published.version !== installed
+  if (options.json) {
+    process.stdout.write(`${JSON.stringify({ installed, published: published.version, changed }, null, 2)}\n`)
+    return newer ? 1 : 0
+  }
+
+  if (!newer) {
+    process.stdout.write(`${green('Up to date')}: dowel-ui ${installed} is the version that is out.\n`)
+    return 0
+  }
+  process.stdout.write(`dowel-ui ${bold(published.version)} is out, and ${installed} is installed here.\n`)
+  if (changed.length === 0) {
+    process.stdout.write(`${dim(`None of the ${counted(copies.length, 'copy', 'copies')} here changed in between.`)}\n`)
+  } else {
+    process.stdout.write(`\n${cyan('Changed since')} - ${changed.length} of the ${counted(copies.length, 'copy', 'copies')} here:\n`)
+    for (const { name, missed } of changed) {
+      process.stdout.write(`  ${bold(name)} ${dim(missed.map((release) => release.version).reverse().join(', '))}\n`)
+    }
+  }
+  process.stdout.write(`\n${cyan('Then')}\n  ${addCommand(options.root)} dowel-ui@latest\n  npx dowel update\n`)
+  return 1
 }
 
 /** VS Code snippets for the components this project has copied, read from
@@ -554,16 +842,26 @@ const USAGE = `dowel - migration tools for the lacodda design system
   dowel codemod [--write]   Rewrite stock shadcn token names, and what Base UI or dowel renamed
   dowel doctor              Whether this project's dowel installation is coherent
   dowel diff [component]    How a copied component differs from the registry's
+  dowel update [component]  Bring the copies nobody changed level with this release
+  dowel outdated            Whether a newer release is out, and which copies it changed
   dowel snippets [--write]  Editor snippets for the components this project has
 
 Options
   --cwd <dir>   Look at this directory instead of the current one
   --json        Machine-readable output
-  --write       codemod and snippets: actually write the files
+  --write       update, codemod and snippets: actually write the files
 
-Everything reads the catalogue inside the installed package; nothing needs the
-network. https://lacodda.github.io/dowel/guides/migration/
+Everything reads the catalogue inside the installed package; only outdated asks
+the network. https://lacodda.github.io/dowel/guides/migration/
 `
+
+/** Any command, the one that asks the network included. What the executable
+ * runs; `run` is every command that answers from the installed package. */
+export async function main(argv: readonly string[], ask?: typeof fetch): Promise<Outcome> {
+  const command = argv.find((arg) => !arg.startsWith('-'))
+  if (command !== 'outdated') return run(argv)
+  return commandOutdated(parseOptions(argv.filter((arg) => arg !== command)), ask)
+}
 
 export function run(argv: readonly string[]): Outcome {
   const command = argv.find((arg) => !arg.startsWith('-'))
@@ -578,6 +876,8 @@ export function run(argv: readonly string[]): Outcome {
       return commandDoctor(options)
     case 'diff':
       return commandDiff(options)
+    case 'update':
+      return commandUpdate(options)
     case 'snippets':
       return commandSnippets(options)
     case 'help':

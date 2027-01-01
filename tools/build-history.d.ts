@@ -10,6 +10,8 @@ declare module '*/build-history.mjs' {
     summary: string
     date: string
     commit: string
+    /** The first twelve digits of the id git gives the file it left. */
+    text: string
   }
 
   export interface Release {
@@ -18,6 +20,8 @@ declare module '*/build-history.mjs' {
   }
 
   export type History = Record<string, Release[]>
+
+  export const TEXT_ID: number
 
   export function itemOf(path: string): string | null
   export function parseSubject(subject: string): Pick<Change, 'type' | 'scope' | 'breaking' | 'summary'>

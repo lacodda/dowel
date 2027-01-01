@@ -2,7 +2,8 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { run } from './index.js'
+import { main, run } from './index.js'
+import { textId } from './standing.js'
 
 /*
  * The commands end to end, over a real directory.
@@ -245,6 +246,347 @@ describe('diff sees the whole directory of copies', () => {
     file('src/ui/layer.tsx', 'export const layer = 1\n')
     run(['diff', 'calendar', '--cwd', directory])
     expect(printed()).not.toContain('Not from the registry')
+  })
+})
+
+/** A release that left a text, as the package's history says it. */
+const released = (version: string, text: string, summary = `release ${version}`) => ({
+  version,
+  changes: [{ type: 'feat', scope: 'ui', breaking: false, summary, date: '2027-01-01', commit: `${version}-${summary}`, text: textId(text).slice(0, 12) }],
+})
+
+describe('copies that are behind, and copies that are edited', () => {
+  const button = (step: number) => `import { cn } from 'dowel-ui'\nexport const button = ${step}\n`
+  const dialog = (step: number) => `import { cn } from 'dowel-ui'\nimport { layer } from './layer'\nexport const dialog = ${step}\n`
+  const screen = (step: number) => `import { button } from '@/components/ui/button'\nexport const screen = ${step}\n`
+  const layer = 'export const layer = 1\n'
+
+  beforeEach(() => {
+    installPackage([
+      { name: 'button', type: 'registry:ui', files: [{ path: 'ui/button.tsx', content: button(2) }] },
+      {
+        name: 'dialog',
+        type: 'registry:ui',
+        dependencies: ['dowel-ui@^0.14.0', '@base-ui/react@^1.10.0'],
+        registryDependencies: ['https://lacodda.github.io/dowel/r/layer.json'],
+        files: [{ path: 'ui/dialog.tsx', content: dialog(2) }],
+      },
+      { name: 'layer', type: 'registry:ui', files: [{ path: 'ui/layer.tsx', content: layer }] },
+      { name: 'login-screen', type: 'registry:block', files: [{ path: 'blocks/login-screen.tsx', content: screen(2) }] },
+    ])
+    file(
+      'node_modules/dowel-ui/dist/history.json',
+      JSON.stringify({
+        button: [released('0.14.0', button(2), 'a second button'), released('0.9.0', button(1))],
+        dialog: [released('0.14.0', dialog(2), 'a second dialog'), released('0.10.0', dialog(1))],
+        'login-screen': [released('0.14.0', screen(2), 'a second screen'), released('0.11.0', screen(1))],
+      }),
+    )
+  })
+  const text = (path: string) => readFileSync(resolve(directory, path), 'utf8')
+
+  it('says in diff which of them nobody changed, and folds those', () => {
+    file('src/ui/button.tsx', button(1))
+    file('src/ui/dialog.tsx', dialog(7))
+    expect(run(['diff', '--cwd', directory])).toBe(0)
+    expect(printed()).toMatch(/Behind.*\n {2}button untouched since 0\.9\.0/)
+    expect(printed()).toContain('   + export const dialog = 7')
+    expect(printed()).not.toContain('export const button')
+    expect(printed()).toContain('1 can be taken again as they are: dowel update')
+  })
+
+  it('shows one that is behind when it is asked about by name', () => {
+    file('src/ui/button.tsx', button(1))
+    run(['diff', 'button', '--cwd', directory])
+    expect(printed()).toContain('untouched since 0.9.0')
+    expect(printed()).toContain('   + export const button = 1')
+    expect(printed()).not.toContain('That is allowed')
+  })
+
+  it('writes nothing until it is asked to', () => {
+    file('package.json', JSON.stringify({ dependencies: { '@base-ui/react': '^1.9.0' } }))
+    file('node_modules/@base-ui/react/package.json', JSON.stringify({ version: '1.9.0' }))
+    file('pnpm-lock.yaml', '')
+    file('src/ui/button.tsx', button(1))
+    file('src/ui/dialog.tsx', dialog(1))
+    expect(run(['update', '--cwd', directory])).toBe(0)
+    expect(printed()).toContain('2 copies against dowel-ui 0.14.0: 0 current, 2 behind, 0 edited here.')
+    expect(printed()).toMatch(/button +as of 0\.9\.0/)
+    expect(printed()).toMatch(/layer +for dialog: src\/ui\/layer\.tsx/)
+    expect(printed()).toContain('0.14.0  feat: a second dialog (dialog)')
+    expect(printed()).toContain('pnpm add @base-ui/react@^1.10.0')
+    expect(printed()).toContain('Nothing was written')
+    expect(text('src/ui/button.tsx')).toBe(button(1))
+    expect(existsSync(resolve(directory, 'src/ui/layer.tsx'))).toBe(false)
+  })
+
+  it('writes the copies nobody changed and what they import, and no other file', () => {
+    file('src/ui/button.tsx', button(9))
+    file('src/ui/dialog.tsx', dialog(1))
+    expect(run(['update', '--write', '--cwd', directory])).toBe(0)
+    expect(text('src/ui/dialog.tsx')).toBe(dialog(2))
+    expect(text('src/ui/layer.tsx')).toBe(layer)
+    // The product's own work, and the one thing here that could be lost.
+    expect(text('src/ui/button.tsx')).toBe(button(9))
+    expect(printed()).toMatch(/Left alone.*\n {2}button +\+1 -1/)
+    expect(printed()).toContain('Wrote 2 files')
+
+    out.length = 0
+    run(['update', '--cwd', directory])
+    expect(printed()).toContain('2 current, 0 behind, 1 edited here')
+  })
+
+  it('keeps the line endings of the file it replaces', () => {
+    file('src/ui/button.tsx', button(1).replace(/\n/g, '\r\n'))
+    run(['update', '--write', '--cwd', directory])
+    expect(text('src/ui/button.tsx')).toBe(button(2).replace(/\n/g, '\r\n'))
+  })
+
+  it("brings a block level, under the project's own alias", () => {
+    file('components.json', JSON.stringify({ aliases: { ui: '~/shared/ui' } }))
+    const aliased = (source: string) => source.replace('@/components/ui', '~/shared/ui')
+    file('src/blocks/login-screen.tsx', aliased(screen(1)))
+    run(['update', '--write', '--cwd', directory])
+    expect(text('src/blocks/login-screen.tsx')).toBe(aliased(screen(2)))
+  })
+
+  it("leaves alone a screen of the product's own that only shares a block's name", () => {
+    const own = "import { button } from '@/components/ui/button'\nexport const ours = 1\n"
+    file('src/screens/login-screen.tsx', own)
+    run(['update', '--write', '--cwd', directory])
+    expect(printed()).toContain('No dowel components in this project')
+    expect(text('src/screens/login-screen.tsx')).toBe(own)
+  })
+
+  it('reads as a whole', () => {
+    // Every line a person decides by, in one picture: what is taken, what
+    // comes with it, what is left to them, why, and what to type next.
+    const names = ['alpha', 'beta', 'gamma', 'delta', 'epsilon']
+    const text = (name: string, step: number) => `import { cn } from 'dowel-ui'\nexport const ${name} = ${step}\n`
+    installPackage([
+      ...names.map((name) => ({ name, type: 'registry:ui', files: [{ path: `ui/${name}.tsx`, content: text(name, 2) }] })),
+      {
+        name: 'dialog',
+        type: 'registry:ui',
+        dependencies: ['@base-ui/react@^1.10.0', 'motion'],
+        registryDependencies: ['https://lacodda.github.io/dowel/r/layer.json'],
+        files: [{ path: 'ui/dialog.tsx', content: dialog(2) }],
+      },
+      { name: 'layer', type: 'registry:ui', files: [{ path: 'ui/layer.tsx', content: layer }] },
+    ])
+    const all = released('0.14.0', '', 'one for all')
+    const own = (version: string, text: string, rest: object) => {
+      const release = released(version, text, 'taken out')
+      return { ...release, changes: release.changes.map((change) => ({ ...change, ...rest })) }
+    }
+    file(
+      'node_modules/dowel-ui/dist/history.json',
+      JSON.stringify({
+        ...Object.fromEntries(names.map((name) => [name, [all, released('0.9.0', text(name, 1))]])),
+        dialog: [
+          own('0.14.0', dialog(2), { type: 'refactor', breaking: true }),
+          own('0.13.0', 'x', { type: 'refactor' }),
+          released('0.10.0', dialog(1)),
+        ],
+      }),
+    )
+    for (const name of names) file(`src/ui/${name}.tsx`, text(name, name === 'beta' ? 7 : 1))
+    file('src/ui/dialog.tsx', dialog(1))
+    file('src/ui/extra.tsx', 'export const extra = 1\n')
+    file('yarn.lock', '')
+    file('package.json', JSON.stringify({ devDependencies: { '@base-ui/react': '^1.9.0' }, peerDependencies: { motion: '*' } }))
+    file('node_modules/@base-ui/react/package.json', JSON.stringify({ version: '1.9.0' }))
+    file('src/page.tsx', "import { DrawerPreview } from '@base-ui/react/drawer'\n")
+
+    run(['update', '--cwd', directory])
+    expect(printed()).toBe(`6 copies against dowel-ui 0.14.0: 0 current, 5 behind, 1 edited here.
+
+Replace - nobody here has changed these
+  alpha    as of 0.9.0
+  delta    as of 0.9.0
+  dialog   as of 0.10.0
+  epsilon  as of 0.9.0
+  gamma    as of 0.9.0
+
+Add - what the new texts import
+  layer    for dialog: src/ui/layer.tsx
+
+Left alone - yours, with changes of your own: dowel diff <name>
+  beta     +1 -1
+
+What changed
+  0.14.0  refactor!: taken out (dialog)
+  0.14.0  feat: one for all (alpha, delta, epsilon, gamma)
+
+Then
+  yarn add @base-ui/react@^1.10.0
+  npx dowel codemod --write   1 name that has moved
+
+Nothing was written. Run again with --write.
+`)
+
+    out.length = 0
+    run(['update', '--write', '--cwd', directory])
+    expect(printed()).toContain('\nReplaced - nobody here has changed these\n')
+    expect(printed()).toContain('\nAdded - what the new texts import\n')
+    expect(printed()).toContain('Wrote 6 files. The type checker and the linter say what your own code makes of them.\n')
+
+    out.length = 0
+    rmSync(resolve(directory, 'src/page.tsx'))
+    run(['update', '--cwd', directory])
+    expect(printed()).toBe(`7 copies against dowel-ui 0.14.0: 6 current, 0 behind, 1 edited here.
+
+Left alone - yours, with changes of your own: dowel diff <name>
+  beta  +1 -1
+
+Nothing to take again: the rest are current.
+`)
+  })
+
+  it('names three of many, and says how many more', () => {
+    const names = ['alpha', 'beta', 'gamma', 'delta', 'epsilon']
+    const text = (name: string, step: number) => `import { cn } from 'dowel-ui'\nexport const ${name} = ${step}\n`
+    installPackage(names.map((name) => ({ name, type: 'registry:ui', files: [{ path: `ui/${name}.tsx`, content: text(name, 2) }] })))
+    file(
+      'node_modules/dowel-ui/dist/history.json',
+      JSON.stringify(Object.fromEntries(names.map((name) => [name, [released('0.14.0', 'x', 'one for all'), released('0.9.0', text(name, 1))]]))),
+    )
+    for (const name of names) file(`src/ui/${name}.tsx`, text(name, 1))
+    run(['update', '--cwd', directory])
+    expect(printed()).toContain('feat: one for all (alpha, beta, delta and 2 more)')
+  })
+
+  it('says when there is nothing to do, and no more', () => {
+    file('src/ui/button.tsx', button(2))
+    expect(run(['update', '--cwd', directory])).toBe(0)
+    expect(printed()).toBe('1 copy against dowel-ui 0.14.0: 1 current, 0 behind, 0 edited here.\n\nEvery copy is current.\n')
+  })
+
+  it('counts no moved name in a copy it is about to replace', () => {
+    const old = "import { cn } from 'dowel-ui'\nimport { DrawerPreview } from '@base-ui/react/drawer'\n"
+    file('node_modules/dowel-ui/dist/history.json', JSON.stringify({ button: [released('0.14.0', button(2)), released('0.9.0', old)] }))
+    file('src/ui/button.tsx', old)
+    run(['update', '--cwd', directory])
+    expect(printed()).not.toContain('Then')
+  })
+
+  it('says so when there is nowhere to put a component a screen needs', () => {
+    installPackage([
+      {
+        name: 'login-screen',
+        type: 'registry:block',
+        registryDependencies: ['https://lacodda.github.io/dowel/r/button.json'],
+        files: [{ path: 'blocks/login-screen.tsx', content: screen(2) }],
+      },
+      { name: 'button', type: 'registry:ui', files: [{ path: 'ui/button.tsx', content: button(2) }] },
+    ])
+    file('src/blocks/login-screen.tsx', screen(1))
+    run(['update', '--write', '--cwd', directory])
+    expect(printed()).toContain('button        for login-screen: no directory of copies to put it in: shadcn add it')
+    expect(printed()).toContain('Wrote 1 file.')
+  })
+
+  it('reads the whole of diff, edited and behind', () => {
+    file('src/ui/button.tsx', button(1))
+    file('src/ui/dialog.tsx', dialog(7))
+    file('src/ui/layer.tsx', layer)
+    file('src/ui/own.tsx', 'export const own = 1\n')
+    run(['diff', '--cwd', directory])
+    expect(printed()).toBe(`
+dialog - registry above, yours below
+  @@ registry 1, yours 1 @@
+     import { cn } from 'dowel-ui'
+     import { layer } from './layer'
+   - export const dialog = 2
+   + export const dialog = 7
+     
+
+Behind - released texts nobody here has changed:
+  button untouched since 0.9.0
+
+2 of 3 components differ from the registry.
+That is allowed - a copied component is yours. Nothing here merges anything.
+1 can be taken again as they are: dowel update
+
+Not from the registry - named like a copy, with no twin in the catalogue:
+  src/ui/own.tsx
+Yours to keep. A copy that imports one of these differs from the registry because of it.
+`)
+  })
+
+  it('accounts for all of it to a machine', () => {
+    file('src/ui/dialog.tsx', dialog(1))
+    run(['update', '--json', '--cwd', directory])
+    expect(JSON.parse(printed())).toMatchObject({
+      version: '0.14.0',
+      written: false,
+      behind: [{ name: 'dialog', path: 'src/ui/dialog.tsx', since: '0.10.0' }],
+      added: [{ name: 'layer', neededBy: ['dialog'] }],
+      packages: ['@base-ui/react@^1.10.0'],
+      renames: 0,
+      changes: [{ version: '0.14.0', summary: 'a second dialog', names: ['dialog'] }],
+    })
+    // Whole files are what `--write` is for.
+    expect(printed()).not.toContain('"text"')
+  })
+
+  it('fails with 2 for a name the project does not have, and for a package too old to say', () => {
+    expect(run(['update', 'menu', 'tabs', '--cwd', directory])).toBe(2)
+    expect(printed()).toBe('Not found: no component named menu, tabs in this project.\n')
+    rmSync(resolve(directory, 'node_modules/dowel-ui/dist/history.json'))
+    expect(run(['update', '--cwd', directory])).toBe(2)
+    expect(printed()).toContain('No history')
+    rmSync(resolve(directory, 'node_modules/dowel-ui'), { recursive: true })
+    expect(run(['update', '--cwd', directory])).toBe(2)
+    expect(printed()).toContain('No catalogue: dowel-ui is not installed here')
+  })
+
+  it('names the copies a newer release changed, and how to take it', async () => {
+    file('src/ui/button.tsx', button(2))
+    const ask = ((address: string) =>
+      Promise.resolve(
+        Response.json(address.includes('npmjs') ? { version: '0.16.0' } : { button: [released('0.16.0', 'x'), released('0.15.0', 'y')] }),
+      )) as unknown as typeof fetch
+    expect(await main(['outdated', '--cwd', directory], ask)).toBe(1)
+    expect(printed()).toBe(`dowel-ui 0.16.0 is out, and 0.14.0 is installed here.
+
+Changed since - 1 of the 1 copy here:
+  button 0.15.0, 0.16.0
+
+Then
+  npm install dowel-ui@latest
+  npx dowel update
+`)
+
+    out.length = 0
+    expect(await main(['outdated', '--json', '--cwd', directory], ask)).toBe(1)
+    expect(JSON.parse(printed())).toMatchObject({ installed: '0.14.0', published: '0.16.0', changed: [{ name: 'button' }] })
+  })
+
+  it('says when a newer release changed none of them', async () => {
+    file('src/ui/dialog.tsx', dialog(2))
+    file('src/ui/layer.tsx', layer)
+    const ask = ((address: string) =>
+      Promise.resolve(Response.json(address.includes('npmjs') ? { version: '0.16.0' } : { button: [released('0.16.0', 'x')] }))) as unknown as typeof fetch
+    expect(await main(['outdated', '--cwd', directory], ask)).toBe(1)
+    expect(printed()).toContain('None of the 2 copies here changed in between.\n\nThen\n  npm install')
+  })
+
+  it('is 0 when nothing newer is out, and 2 when nobody answers', async () => {
+    const same = (() => Promise.resolve(Response.json({ version: '0.14.0' }))) as unknown as typeof fetch
+    expect(await main(['outdated', '--cwd', directory], same)).toBe(0)
+    expect(printed()).toBe('Up to date: dowel-ui 0.14.0 is the version that is out.\n')
+    const silent = (() => Promise.reject(new Error('offline'))) as unknown as typeof fetch
+    expect(await main(['outdated', '--cwd', directory], silent)).toBe(2)
+    expect(printed()).toContain('Could not ask: registry.npmjs.org did not answer.')
+    rmSync(resolve(directory, 'node_modules/dowel-ui'), { recursive: true })
+    expect(await main(['outdated', '--cwd', directory], same)).toBe(2)
+    expect(printed()).toContain('Not installed: there is no dowel-ui here')
+  })
+
+  it('hands every other command on', async () => {
+    expect(await main(['help'])).toBe(0)
+    expect(printed()).toContain('dowel outdated')
   })
 })
 

@@ -176,6 +176,15 @@ fixed: the hand-written theme pinned dark ink on the accent for both themes,
 which was right on gold and wrong on the darkened gold the light theme uses,
 where it measured 3.49:1. Derived, it is white there, at 6.01:1.
 
+**Bring the copies along when dowel moves.** A component is your file, and most
+of them nobody ever edits. Those are told apart from the ones you did, and
+taken again with whatever they now import:
+
+```console
+$ npm install dowel-ui@latest
+$ npx dowel update --write
+```
+
 ## Status
 
 The theme, the scales, an accent per product and a hundred and twenty-nine

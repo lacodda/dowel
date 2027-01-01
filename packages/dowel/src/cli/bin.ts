@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { run } from './index.js'
+import { main } from './index.js'
 
 /*
  * The executable. Deliberately three lines: everything worth testing lives in
@@ -7,4 +7,4 @@ import { run } from './index.js'
  * test can run a whole command without the runner exiting underneath it.
  */
 
-process.exitCode = run(process.argv.slice(2))
+process.exitCode = await main(process.argv.slice(2))

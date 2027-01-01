@@ -81,10 +81,10 @@ beforeAll(() => {
   execFileSync('node', ['tools/build-registry.mjs'], { cwd: root })
   const read = (file: string) => JSON.parse(readFileSync(resolve(registryDir, file), 'utf8'))
   catalogue = read('registry.json')
-  /* `registry.json` is the catalogue and `schema.json` describes the items
-   * rather than being one - both live in the same directory because both are
-   * served from it, and neither is something a consumer installs. */
-  const notAnItem = new Set(['registry.json', 'schema.json'])
+  /* `registry.json` is the catalogue, `schema.json` describes the items and
+   * `history.json` says what each release changed in them - all served from
+   * the same directory, and none is something a consumer installs. */
+  const notAnItem = new Set(['registry.json', 'schema.json', 'history.json'])
   const isItem = (file: string) => !file.includes('/') && !notAnItem.has(file)
   items = served().filter(isItem).map(read)
   pinnedItems = served()

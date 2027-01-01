@@ -9,7 +9,8 @@
           "breaking": false,
           "summary": "a heading stands at the level the page gives it",
           "date": "2026-10-19",
-          "commit": "101c1831f1"
+          "commit": "101c1831f1",
+          "text": "65f23ecabe88"
         }
       ]
     },
@@ -22,7 +23,8 @@
           "breaking": false,
           "summary": "the line's marks in the package, at the level their size calls for",
           "date": "2026-09-23",
-          "commit": "192bb5f0bf"
+          "commit": "192bb5f0bf",
+          "text": "eda8890f592b"
         }
       ]
     }
@@ -37,7 +39,8 @@
           "breaking": false,
           "summary": "a heading stands at the level the page gives it",
           "date": "2026-10-19",
-          "commit": "101c1831f1"
+          "commit": "101c1831f1",
+          "text": "1e9bc61aa9de"
         }
       ]
     },
@@ -50,7 +53,8 @@
           "breaking": false,
           "summary": "disclosure alone and in a set",
           "date": "2026-09-23",
-          "commit": "719b1f8d89"
+          "commit": "719b1f8d89",
+          "text": "35ee3ab79f5f"
         }
       ]
     }
@@ -65,7 +69,8 @@
           "breaking": false,
           "summary": "one surface for what floats over content",
           "date": "2026-12-30",
-          "commit": "bb36c603ec"
+          "commit": "bb36c603ec",
+          "text": "a2673dcbfeea"
         }
       ]
     },
@@ -78,7 +83,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "9fe2b10adb87"
         }
       ]
     },
@@ -91,7 +97,8 @@
           "breaking": false,
           "summary": "five components for the harder half of a form",
           "date": "2026-09-03",
-          "commit": "cfb317aafd"
+          "commit": "cfb317aafd",
+          "text": "6c44219020b1"
         }
       ]
     }
@@ -106,7 +113,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "69b9b3c8aa5d"
         }
       ]
     },
@@ -119,7 +127,8 @@
           "breaking": false,
           "summary": "let the frame go on paper, and keep a panel or a chart on one sheet",
           "date": "2026-10-23",
-          "commit": "354d583983"
+          "commit": "354d583983",
+          "text": "204d5dcd010a"
         }
       ]
     },
@@ -132,7 +141,8 @@
           "breaking": true,
           "summary": "no-raw-button and no-arbitrary-scale",
           "date": "2026-09-25",
-          "commit": "ac7a11a9cc"
+          "commit": "ac7a11a9cc",
+          "text": "b2833b69d8f6"
         }
       ]
     },
@@ -145,7 +155,8 @@
           "breaking": false,
           "summary": "measure in steps, and name the step that was missing",
           "date": "2026-09-19",
-          "commit": "8dd8a2859e"
+          "commit": "8dd8a2859e",
+          "text": "2942cde7338a"
         }
       ]
     },
@@ -158,7 +169,8 @@
           "breaking": false,
           "summary": "a year of days, where a cell has four meanings",
           "date": "2026-09-15",
-          "commit": "5254004ef2"
+          "commit": "5254004ef2",
+          "text": "b399d45fd90d"
         }
       ]
     }
@@ -173,7 +185,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "083616c3885d"
         }
       ]
     },
@@ -186,7 +199,8 @@
           "breaking": true,
           "summary": "no-raw-button and no-arbitrary-scale",
           "date": "2026-09-25",
-          "commit": "ac7a11a9cc"
+          "commit": "ac7a11a9cc",
+          "text": "f7a75b6dc76e"
         }
       ]
     },
@@ -199,7 +213,8 @@
           "breaking": false,
           "summary": "a year of days, where a cell has four meanings",
           "date": "2026-09-15",
-          "commit": "5254004ef2"
+          "commit": "5254004ef2",
+          "text": "a778d2654c02"
         }
       ]
     }
@@ -214,7 +229,8 @@
           "breaking": false,
           "summary": "keep a module's description through shadcn add",
           "date": "2026-10-01",
-          "commit": "a2182f9dfb"
+          "commit": "a2182f9dfb",
+          "text": "b6fdc25814ab"
         }
       ]
     },
@@ -227,7 +243,8 @@
           "breaking": false,
           "summary": "a year of days, where a cell has four meanings",
           "date": "2026-09-15",
-          "commit": "5254004ef2"
+          "commit": "5254004ef2",
+          "text": "a9a0c5b78680"
         }
       ]
     }
@@ -242,7 +259,8 @@
           "breaking": false,
           "summary": "one surface for what floats over content",
           "date": "2026-12-30",
-          "commit": "bb36c603ec"
+          "commit": "bb36c603ec",
+          "text": "8352401e8a71"
         }
       ]
     },
@@ -255,7 +273,8 @@
           "breaking": false,
           "summary": "blocks, the demo and the history of each file",
           "date": "2026-10-11",
-          "commit": "ea2287a555"
+          "commit": "ea2287a555",
+          "text": "573d5b07577b"
         }
       ]
     },
@@ -268,7 +287,8 @@
           "breaking": false,
           "summary": "commit the agent briefing the registry ships",
           "date": "2026-09-02",
-          "commit": "1a9fb54976"
+          "commit": "1a9fb54976",
+          "text": "54ef4345499e"
         }
       ]
     }
@@ -283,7 +303,8 @@
           "breaking": false,
           "summary": "let the frame go on paper, and keep a panel or a chart on one sheet",
           "date": "2026-10-23",
-          "commit": "354d583983"
+          "commit": "354d583983",
+          "text": "ae7993f53858"
         }
       ]
     },
@@ -296,7 +317,8 @@
           "breaking": false,
           "summary": "let an icon keep the size it is given, across the set",
           "date": "2026-09-24",
-          "commit": "217b558e9d"
+          "commit": "217b558e9d",
+          "text": "a873ba2dfd75"
         }
       ]
     },
@@ -309,7 +331,8 @@
           "breaking": false,
           "summary": "Toast, Alert and Banner",
           "date": "2026-09-01",
-          "commit": "84012111d5"
+          "commit": "84012111d5",
+          "text": "c5479842d0d0"
         }
       ]
     }
@@ -324,7 +347,8 @@
           "breaking": false,
           "summary": "hold tree-view, app-shell and table above their floors again",
           "date": "2026-12-08",
-          "commit": "c99061ba8d"
+          "commit": "c99061ba8d",
+          "text": "54e1c97ed0f8"
         },
         {
           "type": "feat",
@@ -332,7 +356,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "5340c672866b"
         }
       ]
     },
@@ -345,7 +370,8 @@
           "breaking": false,
           "summary": "let the frame go on paper, and keep a panel or a chart on one sheet",
           "date": "2026-10-23",
-          "commit": "354d583983"
+          "commit": "354d583983",
+          "text": "3ce92d38c7a2"
         }
       ]
     },
@@ -358,7 +384,8 @@
           "breaking": false,
           "summary": "the frame, with the two mistakes already made",
           "date": "2026-09-20",
-          "commit": "72958c9c72"
+          "commit": "72958c9c72",
+          "text": "fb98d8a5d2b8"
         }
       ]
     }
@@ -373,7 +400,8 @@
           "breaking": false,
           "summary": "tuck a group's tiles by a quarter of their size",
           "date": "2026-11-30",
-          "commit": "945ca0b231"
+          "commit": "945ca0b231",
+          "text": "b6adef59d0d2"
         },
         {
           "type": "feat",
@@ -381,7 +409,8 @@
           "breaking": false,
           "summary": "a group of things - an icon, a tone, a name in a tooltip",
           "date": "2026-11-30",
-          "commit": "507759eb2c"
+          "commit": "507759eb2c",
+          "text": "862131ddca7f"
         }
       ]
     },
@@ -394,7 +423,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "da45b79fe04d"
         }
       ]
     },
@@ -407,7 +437,8 @@
           "breaking": false,
           "summary": "a person in the space of a word, with the fallback as the normal case",
           "date": "2026-09-19",
-          "commit": "0582087b37"
+          "commit": "0582087b37",
+          "text": "f4f6ad645747"
         }
       ]
     }
@@ -422,7 +453,8 @@
           "breaking": false,
           "summary": "add the nine base primitives",
           "date": "2026-08-30",
-          "commit": "81a2fd944c"
+          "commit": "81a2fd944c",
+          "text": "f5274772b531"
         }
       ]
     }
@@ -437,7 +469,8 @@
           "breaking": false,
           "summary": "let an icon keep the size it is given, across the set",
           "date": "2026-09-24",
-          "commit": "217b558e9d"
+          "commit": "217b558e9d",
+          "text": "3f6cc8c5a4e7"
         }
       ]
     },
@@ -450,7 +483,8 @@
           "breaking": false,
           "summary": "Toast, Alert and Banner",
           "date": "2026-09-01",
-          "commit": "84012111d5"
+          "commit": "84012111d5",
+          "text": "ab424251bbc9"
         }
       ]
     }
@@ -465,7 +499,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "e9aaa9221d6b"
         }
       ]
     },
@@ -478,7 +513,8 @@
           "breaking": false,
           "summary": "stand the baseline on the plot, at its value",
           "date": "2026-11-13",
-          "commit": "cdcdd3ae46"
+          "commit": "cdcdd3ae46",
+          "text": "2c9fbdec04f9"
         }
       ]
     },
@@ -491,7 +527,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "3fc165a62c0e"
         }
       ]
     },
@@ -504,7 +541,8 @@
           "breaking": false,
           "summary": "let the frame go on paper, and keep a panel or a chart on one sheet",
           "date": "2026-10-23",
-          "commit": "354d583983"
+          "commit": "354d583983",
+          "text": "ca1e2d0d750c"
         }
       ]
     },
@@ -517,7 +555,8 @@
           "breaking": true,
           "summary": "no-raw-button and no-arbitrary-scale",
           "date": "2026-09-25",
-          "commit": "ac7a11a9cc"
+          "commit": "ac7a11a9cc",
+          "text": "037138dbb3b6"
         }
       ]
     },
@@ -530,7 +569,8 @@
           "breaking": false,
           "summary": "columns over a baseline, with the plot height stated",
           "date": "2026-09-15",
-          "commit": "aa695cfa9c"
+          "commit": "aa695cfa9c",
+          "text": "278a67d035c6"
         }
       ]
     }
@@ -545,7 +585,8 @@
           "breaking": false,
           "summary": "show today, a drop day and a pressed button in forced colours",
           "date": "2026-12-11",
-          "commit": "5ab50fccf4"
+          "commit": "5ab50fccf4",
+          "text": "8aca3c549344"
         }
       ]
     },
@@ -558,7 +599,8 @@
           "breaking": false,
           "summary": "keep the words of a day's lines apart in its name",
           "date": "2026-11-13",
-          "commit": "bf83e61957"
+          "commit": "bf83e61957",
+          "text": "d3752bfa7c09"
         },
         {
           "type": "feat",
@@ -566,7 +608,8 @@
           "breaking": false,
           "summary": "draw whole weeks as well as a month",
           "date": "2026-11-13",
-          "commit": "a00feeaaa4"
+          "commit": "a00feeaaa4",
+          "text": "b81fbd2a57b7"
         }
       ]
     },
@@ -579,7 +622,8 @@
           "breaking": true,
           "summary": "name a day by what it draws, and make a line a target by its size",
           "date": "2026-10-19",
-          "commit": "586fc8205a"
+          "commit": "586fc8205a",
+          "text": "bf7f6fab57db"
         }
       ]
     },
@@ -592,7 +636,8 @@
           "breaking": false,
           "summary": "what has happened stays readable, and a day says what it holds",
           "date": "2026-10-01",
-          "commit": "cae3dabce6"
+          "commit": "cae3dabce6",
+          "text": "5211942fcc25"
         },
         {
           "type": "feat",
@@ -600,7 +645,8 @@
           "breaking": false,
           "summary": "a month at a time, holding the box it is given",
           "date": "2026-10-01",
-          "commit": "36af128cb8"
+          "commit": "36af128cb8",
+          "text": "3b40a2ead2e2"
         }
       ]
     }
@@ -615,7 +661,8 @@
           "breaking": false,
           "summary": "show today, a drop day and a pressed button in forced colours",
           "date": "2026-12-11",
-          "commit": "5ab50fccf4"
+          "commit": "5ab50fccf4",
+          "text": "2016429a0cb8"
         }
       ]
     },
@@ -628,7 +675,8 @@
           "breaking": true,
           "summary": "name a day by what it draws, and make a line a target by its size",
           "date": "2026-10-19",
-          "commit": "586fc8205a"
+          "commit": "586fc8205a",
+          "text": "a4f0c53c12a7"
         }
       ]
     },
@@ -641,7 +689,8 @@
           "breaking": false,
           "summary": "what has happened stays readable, and a day says what it holds",
           "date": "2026-10-01",
-          "commit": "cae3dabce6"
+          "commit": "cae3dabce6",
+          "text": "558aa043ef26"
         },
         {
           "type": "feat",
@@ -649,7 +698,8 @@
           "breaking": false,
           "summary": "a month at a time, holding the box it is given",
           "date": "2026-10-01",
-          "commit": "36af128cb8"
+          "commit": "36af128cb8",
+          "text": "231999b146c6"
         }
       ]
     }
@@ -664,7 +714,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "74e4daf0231e"
         }
       ]
     },
@@ -677,7 +728,8 @@
           "breaking": false,
           "summary": "where you are, as a trail rather than a word",
           "date": "2026-09-20",
-          "commit": "0151aaa916"
+          "commit": "0151aaa916",
+          "text": "05435ae7b88c"
         }
       ]
     }
@@ -692,7 +744,8 @@
           "breaking": false,
           "summary": "rows for icon buttons and for fields that grow",
           "date": "2026-12-30",
-          "commit": "5a586b0706"
+          "commit": "5a586b0706",
+          "text": "220f1ddd5ae6"
         },
         {
           "type": "fix",
@@ -700,7 +753,8 @@
           "breaking": false,
           "summary": "keep a filled button a box under forced colours",
           "date": "2026-12-30",
-          "commit": "bb66804fe2"
+          "commit": "bb66804fe2",
+          "text": "f5791ba1ebc9"
         }
       ]
     },
@@ -713,7 +767,8 @@
           "breaking": false,
           "summary": "show today, a drop day and a pressed button in forced colours",
           "date": "2026-12-11",
-          "commit": "5ab50fccf4"
+          "commit": "5ab50fccf4",
+          "text": "715da0f4719d"
         }
       ]
     },
@@ -726,7 +781,8 @@
           "breaking": false,
           "summary": "a bordered danger variant to stand beside a ghost",
           "date": "2026-11-30",
-          "commit": "494a142dce"
+          "commit": "494a142dce",
+          "text": "9f98a19312a8"
         }
       ]
     },
@@ -739,7 +795,8 @@
           "breaking": false,
           "summary": "keep the type a rendered close gives itself, and take a ref",
           "date": "2026-11-23",
-          "commit": "4ecfed1f88"
+          "commit": "4ecfed1f88",
+          "text": "ac2419493859"
         }
       ]
     },
@@ -752,7 +809,8 @@
           "breaking": false,
           "summary": "a link variant, and a disabled button that says why",
           "date": "2026-09-25",
-          "commit": "8639f9b7e0"
+          "commit": "8639f9b7e0",
+          "text": "7d8ca7bb8177"
         }
       ]
     },
@@ -765,7 +823,8 @@
           "breaking": true,
           "summary": "stand on the control rows and size the icon at every size",
           "date": "2026-09-24",
-          "commit": "71ce281a81"
+          "commit": "71ce281a81",
+          "text": "0f4ed112c03f"
         }
       ]
     },
@@ -778,7 +837,8 @@
           "breaking": true,
           "summary": "compose with `render`, and drop Radix",
           "date": "2026-08-31",
-          "commit": "ef564a745e"
+          "commit": "ef564a745e",
+          "text": "688a24614591"
         }
       ]
     },
@@ -791,7 +851,8 @@
           "breaking": false,
           "summary": "add the component pipeline and Button",
           "date": "2026-08-29",
-          "commit": "cf78880999"
+          "commit": "cf78880999",
+          "text": "58a39405f3a8"
         }
       ]
     }
@@ -806,7 +867,8 @@
           "breaking": false,
           "summary": "tell the chosen day over a ground of the accent",
           "date": "2026-12-30",
-          "commit": "616ce6ff4b"
+          "commit": "616ce6ff4b",
+          "text": "8c48f272b689"
         },
         {
           "type": "feat",
@@ -814,7 +876,8 @@
           "breaking": false,
           "summary": "months and years behind the title, and what a day holds",
           "date": "2026-12-30",
-          "commit": "482156db05"
+          "commit": "482156db05",
+          "text": "fa775fd80970"
         }
       ]
     },
@@ -827,7 +890,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "451e880bf092"
         }
       ]
     },
@@ -840,7 +904,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "879a0cfc0239"
         }
       ]
     },
@@ -853,7 +918,8 @@
           "breaking": false,
           "summary": "say state on the element, and measure the palette's anchor apart",
           "date": "2026-10-25",
-          "commit": "8d9b4e1183"
+          "commit": "8d9b4e1183",
+          "text": "b7d7dc141a9b"
         },
         {
           "type": "fix",
@@ -861,7 +927,8 @@
           "breaking": false,
           "summary": "put the calendar's cursor on the focus, and open a picker on the day",
           "date": "2026-10-24",
-          "commit": "fe23f69082"
+          "commit": "fe23f69082",
+          "text": "e45bc128e104"
         }
       ]
     },
@@ -874,7 +941,8 @@
           "breaking": false,
           "summary": "the weeks a month touches, and one key map",
           "date": "2026-10-01",
-          "commit": "7658a0c13b"
+          "commit": "7658a0c13b",
+          "text": "85cc19562173"
         }
       ]
     },
@@ -887,7 +955,8 @@
           "breaking": false,
           "summary": "one caption utility and the compact rail width",
           "date": "2026-09-25",
-          "commit": "88a3fee352"
+          "commit": "88a3fee352",
+          "text": "5e4d7b34e8e0"
         }
       ]
     },
@@ -900,7 +969,8 @@
           "breaking": true,
           "summary": "dates and numbers in the application's language",
           "date": "2026-09-23",
-          "commit": "9be5f95299"
+          "commit": "9be5f95299",
+          "text": "d4b99a68a59d"
         }
       ]
     },
@@ -913,7 +983,8 @@
           "breaking": false,
           "summary": "dates, on Intl rather than on a date library",
           "date": "2026-09-02",
-          "commit": "5ec8403592"
+          "commit": "5ec8403592",
+          "text": "64a09eca89a8"
         }
       ]
     }
@@ -928,7 +999,8 @@
           "breaking": false,
           "summary": "kill the survivors of the first mutation run on the new code",
           "date": "2026-11-13",
-          "commit": "5d86cba196"
+          "commit": "5d86cba196",
+          "text": "beed34d86f2e"
         },
         {
           "type": "feat",
@@ -936,7 +1008,8 @@
           "breaking": false,
           "summary": "draw whole weeks as well as a month",
           "date": "2026-11-13",
-          "commit": "a00feeaaa4"
+          "commit": "a00feeaaa4",
+          "text": "3a95c8da96d1"
         }
       ]
     },
@@ -949,7 +1022,8 @@
           "breaking": false,
           "summary": "keep a module's description through shadcn add",
           "date": "2026-10-01",
-          "commit": "a2182f9dfb"
+          "commit": "a2182f9dfb",
+          "text": "cbf94fee8b5a"
         }
       ]
     },
@@ -962,7 +1036,8 @@
           "breaking": false,
           "summary": "the weeks a month touches, and one key map",
           "date": "2026-10-01",
-          "commit": "7658a0c13b"
+          "commit": "7658a0c13b",
+          "text": "32d911c1803b"
         },
         {
           "type": "fix",
@@ -970,7 +1045,8 @@
           "breaking": false,
           "summary": "name the weekdays in UTC",
           "date": "2026-10-01",
-          "commit": "f154bb56f2"
+          "commit": "f154bb56f2",
+          "text": "7ac2210245f6"
         }
       ]
     },
@@ -983,7 +1059,8 @@
           "breaking": true,
           "summary": "dates and numbers in the application's language",
           "date": "2026-09-23",
-          "commit": "9be5f95299"
+          "commit": "9be5f95299",
+          "text": "d895f8de2f25"
         }
       ]
     },
@@ -996,7 +1073,8 @@
           "breaking": false,
           "summary": "dates, on Intl rather than on a date library",
           "date": "2026-09-02",
-          "commit": "5ec8403592"
+          "commit": "5ec8403592",
+          "text": "082b25db263b"
         }
       ]
     }
@@ -1011,7 +1089,8 @@
           "breaking": false,
           "summary": "hold the ends of a year and which way a chevron points",
           "date": "2026-12-30",
-          "commit": "92d3d697e9"
+          "commit": "92d3d697e9",
+          "text": "c8f30441cfaa"
         },
         {
           "type": "fix",
@@ -1019,7 +1098,8 @@
           "breaking": false,
           "summary": "name a month in the order it is seen",
           "date": "2026-12-30",
-          "commit": "adaf5ebdcc"
+          "commit": "adaf5ebdcc",
+          "text": "e8faad13311e"
         },
         {
           "type": "fix",
@@ -1027,7 +1107,8 @@
           "breaking": false,
           "summary": "keep what a month holds out of its button's own text",
           "date": "2026-12-30",
-          "commit": "b6542ca441"
+          "commit": "b6542ca441",
+          "text": "a5ce47d32e81"
         },
         {
           "type": "feat",
@@ -1035,7 +1116,8 @@
           "breaking": false,
           "summary": "months and years behind the title, and what a day holds",
           "date": "2026-12-30",
-          "commit": "482156db05"
+          "commit": "482156db05",
+          "text": "ea73e64cd54b"
         }
       ]
     }
@@ -1050,7 +1132,8 @@
           "breaking": false,
           "summary": "measure a body that is a ScrollArea in its viewport",
           "date": "2026-12-08",
-          "commit": "d33233e9b4"
+          "commit": "d33233e9b4",
+          "text": "6363405f010b"
         }
       ]
     }
@@ -1065,7 +1148,8 @@
           "breaking": false,
           "summary": "the update screen - status, notes, dialog, channel",
           "date": "2026-12-30",
-          "commit": "e6e0de2b8c"
+          "commit": "e6e0de2b8c",
+          "text": "a766474f2eaa"
         }
       ]
     }
@@ -1080,7 +1164,8 @@
           "breaking": false,
           "summary": "dim a bare disabled checkbox, switch and radio",
           "date": "2026-12-11",
-          "commit": "e7debab356"
+          "commit": "e7debab356",
+          "text": "4e848648841c"
         }
       ]
     },
@@ -1093,7 +1178,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "021ea1d9f134"
         }
       ]
     },
@@ -1106,7 +1192,8 @@
           "breaking": false,
           "summary": "stand the box on the first line, and hear the press",
           "date": "2026-11-23",
-          "commit": "4da9b06d6c"
+          "commit": "4da9b06d6c",
+          "text": "9edf488ab132"
         }
       ]
     },
@@ -1119,7 +1206,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "4e1425ed1560"
         }
       ]
     },
@@ -1132,7 +1220,8 @@
           "breaking": false,
           "summary": "a field, and the three ways of choosing",
           "date": "2026-09-02",
-          "commit": "7df746d61c"
+          "commit": "7df746d61c",
+          "text": "bd2e7c9beb5d"
         }
       ]
     }
@@ -1147,7 +1236,8 @@
           "breaking": false,
           "summary": "set the count on a tinted or pressed chip in dim",
           "date": "2026-12-03",
-          "commit": "5ac529da49"
+          "commit": "5ac529da49",
+          "text": "db25cf771480"
         },
         {
           "type": "feat",
@@ -1155,7 +1245,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "7d6914f95dbe"
         }
       ]
     },
@@ -1168,7 +1259,8 @@
           "breaking": false,
           "summary": "a required group keeps one on, and the cross shows its word",
           "date": "2026-11-23",
-          "commit": "b858923898"
+          "commit": "b858923898",
+          "text": "939b0c459c85"
         }
       ]
     },
@@ -1181,7 +1273,8 @@
           "breaking": false,
           "summary": "read the count apart from the label",
           "date": "2026-11-13",
-          "commit": "780a369336"
+          "commit": "780a369336",
+          "text": "ea099cd57881"
         }
       ]
     },
@@ -1194,7 +1287,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "767bff1f8def"
         }
       ]
     },
@@ -1207,7 +1301,8 @@
           "breaking": false,
           "summary": "draw only promised inks on fills",
           "date": "2026-10-23",
-          "commit": "6ccd89f459"
+          "commit": "6ccd89f459",
+          "text": "aa8c6dbb91b1"
         }
       ]
     },
@@ -1220,7 +1315,8 @@
           "breaking": false,
           "summary": "switch alone and in a group, in the tones of Badge",
           "date": "2026-09-25",
-          "commit": "c6161b1d12"
+          "commit": "c6161b1d12",
+          "text": "772fbfceda9b"
         }
       ]
     },
@@ -1233,7 +1329,8 @@
           "breaking": false,
           "summary": "a floor for pointer targets, and a way to reach it",
           "date": "2026-09-19",
-          "commit": "2d397f5ff2"
+          "commit": "2d397f5ff2",
+          "text": "1bee9329c606"
         }
       ]
     },
@@ -1246,7 +1343,8 @@
           "breaking": false,
           "summary": "budget what a primitive costs and forbid words of its own",
           "date": "2026-08-31",
-          "commit": "8163f87d11"
+          "commit": "8163f87d11",
+          "text": "04d7b49f3306"
         }
       ]
     },
@@ -1259,7 +1357,8 @@
           "breaking": false,
           "summary": "add the nine base primitives",
           "date": "2026-08-30",
-          "commit": "81a2fd944c"
+          "commit": "81a2fd944c",
+          "text": "e7df4da57d86"
         }
       ]
     }
@@ -1274,7 +1373,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "1a51b4b35bc8"
         }
       ]
     },
@@ -1287,7 +1387,8 @@
           "breaking": false,
           "summary": "say why a copy failed, look disabled, answer to a named group",
           "date": "2026-11-23",
-          "commit": "d2d7fa219e"
+          "commit": "d2d7fa219e",
+          "text": "d9bc77c2d88d"
         }
       ]
     },
@@ -1300,7 +1401,8 @@
           "breaking": false,
           "summary": "measure syntax contrast against the surface the browser draws",
           "date": "2026-09-17",
-          "commit": "fbd3d2396c"
+          "commit": "fbd3d2396c",
+          "text": "94b90d227f7e"
         },
         {
           "type": "feat",
@@ -1308,7 +1410,8 @@
           "breaking": false,
           "summary": "markdown through one stylesheet, and code whose colours are yours",
           "date": "2026-09-17",
-          "commit": "5f27eb8428"
+          "commit": "5f27eb8428",
+          "text": "ecde3e3f6fa3"
         }
       ]
     }
@@ -1323,7 +1426,8 @@
           "breaking": false,
           "summary": "draw the focus rings outline-none was hiding",
           "date": "2026-12-03",
-          "commit": "36b2bc29c9"
+          "commit": "36b2bc29c9",
+          "text": "443c25596a22"
         }
       ]
     },
@@ -1336,7 +1440,8 @@
           "breaking": false,
           "summary": "disclosure alone and in a set",
           "date": "2026-09-23",
-          "commit": "719b1f8d89"
+          "commit": "719b1f8d89",
+          "text": "3b18f8497427"
         }
       ]
     }
@@ -1351,7 +1456,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "fd0bc8275457"
         }
       ]
     },
@@ -1364,7 +1470,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "5a57af10ce44"
         }
       ]
     },
@@ -1377,7 +1484,8 @@
           "breaking": false,
           "summary": "five components for the harder half of a form",
           "date": "2026-09-03",
-          "commit": "cfb317aafd"
+          "commit": "cfb317aafd",
+          "text": "22b83e0102ee"
         }
       ]
     }
@@ -1392,7 +1500,8 @@
           "breaking": false,
           "summary": "a header edge to drag, rows that reorder, a funnel with a panel",
           "date": "2026-09-18",
-          "commit": "8310586a41"
+          "commit": "8310586a41",
+          "text": "5260baac59ce"
         }
       ]
     }
@@ -1407,7 +1516,8 @@
           "breaking": false,
           "summary": "rows for icon buttons and for fields that grow",
           "date": "2026-12-30",
-          "commit": "5a586b0706"
+          "commit": "5a586b0706",
+          "text": "45d06832b3af"
         }
       ]
     },
@@ -1420,7 +1530,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "e4e44e6eb706"
         }
       ]
     },
@@ -1433,7 +1544,8 @@
           "breaking": false,
           "summary": "draw a field's focus ring inside its box",
           "date": "2026-11-23",
-          "commit": "901655dcb0"
+          "commit": "901655dcb0",
+          "text": "a63b572fab6c"
         }
       ]
     },
@@ -1446,7 +1558,8 @@
           "breaking": false,
           "summary": "take no room for the combobox's empty message while something matched",
           "date": "2026-10-25",
-          "commit": "24b2fcf8f3"
+          "commit": "24b2fcf8f3",
+          "text": "a057f609f04f"
         }
       ]
     },
@@ -1459,7 +1572,8 @@
           "breaking": false,
           "summary": "set typed text at 16px under a finger",
           "date": "2026-10-11",
-          "commit": "967db1d927"
+          "commit": "967db1d927",
+          "text": "cb62e5afe655"
         }
       ]
     },
@@ -1472,7 +1586,8 @@
           "breaking": false,
           "summary": "one caption utility and the compact rail width",
           "date": "2026-09-25",
-          "commit": "88a3fee352"
+          "commit": "88a3fee352",
+          "text": "dafbb1655c0f"
         }
       ]
     },
@@ -1485,7 +1600,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "f4361725ebe7"
         }
       ]
     },
@@ -1498,7 +1614,8 @@
           "breaking": true,
           "summary": "density as a property of a region",
           "date": "2026-09-19",
-          "commit": "849d783b01"
+          "commit": "849d783b01",
+          "text": "a9fc32848809"
         }
       ]
     },
@@ -1511,7 +1628,8 @@
           "breaking": false,
           "summary": "give every component a page of its own",
           "date": "2026-09-03",
-          "commit": "4fec02107b"
+          "commit": "4fec02107b",
+          "text": "21facefd191e"
         }
       ]
     },
@@ -1524,7 +1642,8 @@
           "breaking": false,
           "summary": "let a component turn off the focus ring, and dress the palette",
           "date": "2026-09-02",
-          "commit": "073966999c"
+          "commit": "073966999c",
+          "text": "07f354038f91"
         }
       ]
     },
@@ -1537,7 +1656,8 @@
           "breaking": false,
           "summary": "five defects a live run found, and none of the tests did",
           "date": "2026-09-02",
-          "commit": "863226c86f"
+          "commit": "863226c86f",
+          "text": "1c338138d53b"
         }
       ]
     },
@@ -1550,7 +1670,8 @@
           "breaking": false,
           "summary": "expose Collection and GroupLabel",
           "date": "2026-09-01",
-          "commit": "89bf69a2b3"
+          "commit": "89bf69a2b3",
+          "text": "48a12650d085"
         }
       ]
     },
@@ -1563,7 +1684,8 @@
           "breaking": false,
           "summary": "Menu, ContextMenu, Select and Combobox",
           "date": "2026-08-31",
-          "commit": "243cc12f2e"
+          "commit": "243cc12f2e",
+          "text": "f701f0ae0b82"
         }
       ]
     }
@@ -1578,7 +1700,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "b52076cc991d"
         }
       ]
     },
@@ -1591,7 +1714,8 @@
           "breaking": false,
           "summary": "say state on the element, and measure the palette's anchor apart",
           "date": "2026-10-25",
-          "commit": "8d9b4e1183"
+          "commit": "8d9b4e1183",
+          "text": "9c3e27f34f49"
         },
         {
           "type": "fix",
@@ -1599,7 +1723,8 @@
           "breaking": false,
           "summary": "hold every surface over the page to its room on both axes",
           "date": "2026-10-24",
-          "commit": "d0436a7a18"
+          "commit": "d0436a7a18",
+          "text": "755f05d6dc4b"
         }
       ]
     },
@@ -1612,7 +1737,8 @@
           "breaking": false,
           "summary": "set typed text at 16px under a finger",
           "date": "2026-10-11",
-          "commit": "967db1d927"
+          "commit": "967db1d927",
+          "text": "bdb492f60506"
         }
       ]
     },
@@ -1625,7 +1751,8 @@
           "breaking": true,
           "summary": "one list of commands for keys, palette and sheet",
           "date": "2026-10-07",
-          "commit": "dd9a125dab"
+          "commit": "dd9a125dab",
+          "text": "f07cd3fe947e"
         }
       ]
     },
@@ -1638,7 +1765,8 @@
           "breaking": true,
           "summary": "no-raw-button and no-arbitrary-scale",
           "date": "2026-09-25",
-          "commit": "ac7a11a9cc"
+          "commit": "ac7a11a9cc",
+          "text": "9deeb5c9fb86"
         }
       ]
     },
@@ -1651,7 +1779,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "be317acea9fb"
         }
       ]
     },
@@ -1664,7 +1793,8 @@
           "breaking": false,
           "summary": "let a component turn off the focus ring, and dress the palette",
           "date": "2026-09-02",
-          "commit": "073966999c"
+          "commit": "073966999c",
+          "text": "6c63bce124b6"
         }
       ]
     },
@@ -1677,7 +1807,8 @@
           "breaking": false,
           "summary": "five defects a live run found, and none of the tests did",
           "date": "2026-09-02",
-          "commit": "863226c86f"
+          "commit": "863226c86f",
+          "text": "fb5c1dc65b6f"
         }
       ]
     },
@@ -1690,7 +1821,8 @@
           "breaking": false,
           "summary": "expose Collection and GroupLabel",
           "date": "2026-09-01",
-          "commit": "89bf69a2b3"
+          "commit": "89bf69a2b3",
+          "text": "4bb428f3c7dc"
         }
       ]
     },
@@ -1703,7 +1835,8 @@
           "breaking": false,
           "summary": "CommandPalette, SearchField and the shortcut behind them",
           "date": "2026-09-01",
-          "commit": "81555615d3"
+          "commit": "81555615d3",
+          "text": "893a6a823cc1"
         }
       ]
     }
@@ -1718,7 +1851,8 @@
           "breaking": false,
           "summary": "drop the guards nothing can reach, and test the rest",
           "date": "2026-12-11",
-          "commit": "5382fcf7af"
+          "commit": "5382fcf7af",
+          "text": "d772d2a2ad81"
         }
       ]
     },
@@ -1731,7 +1865,8 @@
           "breaking": false,
           "summary": "take a key before an editor's keymap when asked",
           "date": "2026-10-19",
-          "commit": "53b2194a56"
+          "commit": "53b2194a56",
+          "text": "9bd6ae90e6d2"
         }
       ]
     },
@@ -1744,7 +1879,8 @@
           "breaking": true,
           "summary": "one list of commands for keys, palette and sheet",
           "date": "2026-10-07",
-          "commit": "dd9a125dab"
+          "commit": "dd9a125dab",
+          "text": "4fc75341dc59"
         }
       ]
     }
@@ -1759,7 +1895,8 @@
           "breaking": false,
           "summary": "kill the survivors of the first mutation run on the new code",
           "date": "2026-11-13",
-          "commit": "5d86cba196"
+          "commit": "5d86cba196",
+          "text": "b064d472ada8"
         },
         {
           "type": "fix",
@@ -1767,7 +1904,8 @@
           "breaking": false,
           "summary": "open on the body's first control, and wrap the actions",
           "date": "2026-11-13",
-          "commit": "a4358a92a0"
+          "commit": "a4358a92a0",
+          "text": "ca017be4f7e2"
         }
       ]
     },
@@ -1780,7 +1918,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "f6a35db558ca"
         }
       ]
     },
@@ -1793,7 +1932,8 @@
           "breaking": false,
           "summary": "let the scrim be turned off, and show the overlays closed",
           "date": "2026-08-31",
-          "commit": "fd27006ed7"
+          "commit": "fd27006ed7",
+          "text": "b8935ea7baae"
         },
         {
           "type": "feat",
@@ -1801,7 +1941,8 @@
           "breaking": false,
           "summary": "Dialog, ConfirmDialog, Drawer, Popover, PreviewCard, Tooltip",
           "date": "2026-08-31",
-          "commit": "5dc3c06918"
+          "commit": "5dc3c06918",
+          "text": "a267f786c0e2"
         }
       ]
     }
@@ -1816,7 +1957,8 @@
           "breaking": false,
           "summary": "let ContextMenuCheckboxItem take checked and onCheckedChange",
           "date": "2026-10-25",
-          "commit": "290b4dc10e"
+          "commit": "290b4dc10e",
+          "text": "0e3438e7bef9"
         }
       ]
     },
@@ -1829,7 +1971,8 @@
           "breaking": false,
           "summary": "one caption utility and the compact rail width",
           "date": "2026-09-25",
-          "commit": "88a3fee352"
+          "commit": "88a3fee352",
+          "text": "b5059823a30f"
         }
       ]
     },
@@ -1842,7 +1985,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "437b6df9649e"
         }
       ]
     },
@@ -1855,7 +1999,8 @@
           "breaking": false,
           "summary": "Menu, ContextMenu, Select and Combobox",
           "date": "2026-08-31",
-          "commit": "243cc12f2e"
+          "commit": "243cc12f2e",
+          "text": "94e0d038e68c"
         }
       ]
     }
@@ -1870,7 +2015,8 @@
           "breaking": false,
           "summary": "drop the guards nothing can reach, and test the rest",
           "date": "2026-12-11",
-          "commit": "5382fcf7af"
+          "commit": "5382fcf7af",
+          "text": "7f423d953cb8"
         }
       ]
     },
@@ -1883,7 +2029,8 @@
           "breaking": false,
           "summary": "say why a copy failed, look disabled, answer to a named group",
           "date": "2026-11-23",
-          "commit": "d2d7fa219e"
+          "commit": "d2d7fa219e",
+          "text": "fd1b9628891d"
         }
       ]
     },
@@ -1896,7 +2043,8 @@
           "breaking": false,
           "summary": "a floor for pointer targets, and a way to reach it",
           "date": "2026-09-19",
-          "commit": "2d397f5ff2"
+          "commit": "2d397f5ff2",
+          "text": "43413fabd8e6"
         }
       ]
     },
@@ -1909,7 +2057,8 @@
           "breaking": false,
           "summary": "markdown through one stylesheet, and code whose colours are yours",
           "date": "2026-09-17",
-          "commit": "5f27eb8428"
+          "commit": "5f27eb8428",
+          "text": "aab18d7355a2"
         }
       ]
     }
@@ -1924,7 +2073,8 @@
           "breaking": false,
           "summary": "say why a copy failed, look disabled, answer to a named group",
           "date": "2026-11-23",
-          "commit": "d2d7fa219e"
+          "commit": "d2d7fa219e",
+          "text": "82e4dfeb503a"
         }
       ]
     },
@@ -1937,7 +2087,8 @@
           "breaking": false,
           "summary": "name the button by its label and the value it shows",
           "date": "2026-10-19",
-          "commit": "04826ea298"
+          "commit": "04826ea298",
+          "text": "472ec0bd8abb"
         }
       ]
     },
@@ -1950,7 +2101,8 @@
           "breaking": false,
           "summary": "a floor for pointer targets, and a way to reach it",
           "date": "2026-09-19",
-          "commit": "2d397f5ff2"
+          "commit": "2d397f5ff2",
+          "text": "11b681972dbd"
         }
       ]
     },
@@ -1963,7 +2115,8 @@
           "breaking": false,
           "summary": "budget what a primitive costs and forbid words of its own",
           "date": "2026-08-31",
-          "commit": "8163f87d11"
+          "commit": "8163f87d11",
+          "text": "26a0786e4932"
         }
       ]
     },
@@ -1976,7 +2129,8 @@
           "breaking": false,
           "summary": "add the nine base primitives",
           "date": "2026-08-30",
-          "commit": "81a2fd944c"
+          "commit": "81a2fd944c",
+          "text": "94adbceb2119"
         }
       ]
     }
@@ -1991,7 +2145,8 @@
           "breaking": false,
           "summary": "months and years behind the title, and what a day holds",
           "date": "2026-12-30",
-          "commit": "482156db05"
+          "commit": "482156db05",
+          "text": "685167d0095d"
         }
       ]
     },
@@ -2004,7 +2159,8 @@
           "breaking": false,
           "summary": "one shell for the two date pickers",
           "date": "2026-12-08",
-          "commit": "1e918c1b8e"
+          "commit": "1e918c1b8e",
+          "text": "67b5718f51b2"
         }
       ]
     },
@@ -2017,7 +2173,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "659b46912024"
         }
       ]
     },
@@ -2030,7 +2187,8 @@
           "breaking": false,
           "summary": "say state on the element, and measure the palette's anchor apart",
           "date": "2026-10-25",
-          "commit": "8d9b4e1183"
+          "commit": "8d9b4e1183",
+          "text": "dcfcba2a92ab"
         },
         {
           "type": "fix",
@@ -2038,7 +2196,8 @@
           "breaking": false,
           "summary": "put the calendar's cursor on the focus, and open a picker on the day",
           "date": "2026-10-24",
-          "commit": "fe23f69082"
+          "commit": "fe23f69082",
+          "text": "3d51833e1ea7"
         }
       ]
     },
@@ -2051,7 +2210,8 @@
           "breaking": true,
           "summary": "take a chosen date back",
           "date": "2026-10-19",
-          "commit": "13d7dd16d7"
+          "commit": "13d7dd16d7",
+          "text": "06fec7505c82"
         }
       ]
     },
@@ -2064,7 +2224,8 @@
           "breaking": false,
           "summary": "name the trigger by its label and its date",
           "date": "2026-10-14",
-          "commit": "96662d8150"
+          "commit": "96662d8150",
+          "text": "55f26945c60e"
         }
       ]
     },
@@ -2077,7 +2238,8 @@
           "breaking": true,
           "summary": "dates and numbers in the application's language",
           "date": "2026-09-23",
-          "commit": "9be5f95299"
+          "commit": "9be5f95299",
+          "text": "e89c50933be4"
         }
       ]
     },
@@ -2090,7 +2252,8 @@
           "breaking": true,
           "summary": "density as a property of a region",
           "date": "2026-09-19",
-          "commit": "849d783b01"
+          "commit": "849d783b01",
+          "text": "547d99ac1fef"
         }
       ]
     },
@@ -2103,7 +2266,8 @@
           "breaking": false,
           "summary": "dates, on Intl rather than on a date library",
           "date": "2026-09-02",
-          "commit": "5ec8403592"
+          "commit": "5ec8403592",
+          "text": "77abb2606c15"
         }
       ]
     }
@@ -2118,7 +2282,8 @@
           "breaking": false,
           "summary": "months and years behind the title, and what a day holds",
           "date": "2026-12-30",
-          "commit": "482156db05"
+          "commit": "482156db05",
+          "text": "6c0d7cc3a96b"
         }
       ]
     },
@@ -2131,7 +2296,8 @@
           "breaking": false,
           "summary": "one shell for the two date pickers",
           "date": "2026-12-08",
-          "commit": "1e918c1b8e"
+          "commit": "1e918c1b8e",
+          "text": "2e8b92020e1d"
         }
       ]
     },
@@ -2144,7 +2310,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "de549e61390d"
         }
       ]
     },
@@ -2157,7 +2324,8 @@
           "breaking": false,
           "summary": "say state on the element, and measure the palette's anchor apart",
           "date": "2026-10-25",
-          "commit": "8d9b4e1183"
+          "commit": "8d9b4e1183",
+          "text": "a9e667563437"
         },
         {
           "type": "fix",
@@ -2165,7 +2333,8 @@
           "breaking": false,
           "summary": "put the calendar's cursor on the focus, and open a picker on the day",
           "date": "2026-10-24",
-          "commit": "fe23f69082"
+          "commit": "fe23f69082",
+          "text": "c95cb1da74c2"
         }
       ]
     },
@@ -2178,7 +2347,8 @@
           "breaking": true,
           "summary": "take a chosen date back",
           "date": "2026-10-19",
-          "commit": "13d7dd16d7"
+          "commit": "13d7dd16d7",
+          "text": "632d6d4773a2"
         }
       ]
     },
@@ -2191,7 +2361,8 @@
           "breaking": false,
           "summary": "name the trigger by its label and its date",
           "date": "2026-10-14",
-          "commit": "96662d8150"
+          "commit": "96662d8150",
+          "text": "061d9661a68b"
         }
       ]
     },
@@ -2204,7 +2375,8 @@
           "breaking": true,
           "summary": "dates and numbers in the application's language",
           "date": "2026-09-23",
-          "commit": "9be5f95299"
+          "commit": "9be5f95299",
+          "text": "962d5c6e4f8a"
         }
       ]
     },
@@ -2217,7 +2389,8 @@
           "breaking": true,
           "summary": "density as a property of a region",
           "date": "2026-09-19",
-          "commit": "849d783b01"
+          "commit": "849d783b01",
+          "text": "0502dd2da93d"
         }
       ]
     },
@@ -2230,7 +2403,8 @@
           "breaking": false,
           "summary": "dates, on Intl rather than on a date library",
           "date": "2026-09-02",
-          "commit": "5ec8403592"
+          "commit": "5ec8403592",
+          "text": "3be3339312c6"
         }
       ]
     }
@@ -2245,7 +2419,8 @@
           "breaking": false,
           "summary": "a drop from the desktop on any part of the screen",
           "date": "2026-12-30",
-          "commit": "9fcc7414f5"
+          "commit": "9fcc7414f5",
+          "text": "80fc25957ae6"
         }
       ]
     }
@@ -2260,7 +2435,8 @@
           "breaking": false,
           "summary": "a held body, for parts that fill it and scroll themselves",
           "date": "2026-12-08",
-          "commit": "dd17cf5c88"
+          "commit": "dd17cf5c88",
+          "text": "38c97f1afdab"
         },
         {
           "type": "feat",
@@ -2268,7 +2444,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "c477c294d666"
         }
       ]
     },
@@ -2281,7 +2458,8 @@
           "breaking": false,
           "summary": "leave room for a ring at the body's top and bottom",
           "date": "2026-11-23",
-          "commit": "3133f78055"
+          "commit": "3133f78055",
+          "text": "04528ee32fcb"
         }
       ]
     },
@@ -2294,7 +2472,8 @@
           "breaking": false,
           "summary": "kill the survivors of the first mutation run on the new code",
           "date": "2026-11-13",
-          "commit": "5d86cba196"
+          "commit": "5d86cba196",
+          "text": "b664df27cd73"
         },
         {
           "type": "fix",
@@ -2302,7 +2481,8 @@
           "breaking": false,
           "summary": "open on the body's first control, and wrap the actions",
           "date": "2026-11-13",
-          "commit": "a4358a92a0"
+          "commit": "a4358a92a0",
+          "text": "54abf5e8f2ca"
         }
       ]
     },
@@ -2315,7 +2495,8 @@
           "breaking": true,
           "summary": "one list of commands for keys, palette and sheet",
           "date": "2026-10-07",
-          "commit": "dd9a125dab"
+          "commit": "dd9a125dab",
+          "text": "2189a33a6037"
         }
       ]
     },
@@ -2328,7 +2509,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "ad509afb6581"
         }
       ]
     },
@@ -2341,7 +2523,8 @@
           "breaking": false,
           "summary": "never grow taller than the window",
           "date": "2026-09-02",
-          "commit": "c19c4751be"
+          "commit": "c19c4751be",
+          "text": "695ae2dc9971"
         }
       ]
     },
@@ -2354,7 +2537,8 @@
           "breaking": false,
           "summary": "let the scrim be turned off, and show the overlays closed",
           "date": "2026-08-31",
-          "commit": "fd27006ed7"
+          "commit": "fd27006ed7",
+          "text": "4e8a1c91c694"
         },
         {
           "type": "feat",
@@ -2362,7 +2546,8 @@
           "breaking": false,
           "summary": "Dialog, ConfirmDialog, Drawer, Popover, PreviewCard, Tooltip",
           "date": "2026-08-31",
-          "commit": "5dc3c06918"
+          "commit": "5dc3c06918",
+          "text": "706191be9af9"
         }
       ]
     }
@@ -2377,7 +2562,8 @@
           "breaking": false,
           "summary": "keep a module's description through shadcn add",
           "date": "2026-10-01",
-          "commit": "a2182f9dfb"
+          "commit": "a2182f9dfb",
+          "text": "c7a354698cef"
         }
       ]
     },
@@ -2390,7 +2576,8 @@
           "breaking": false,
           "summary": "markdown through one stylesheet, and code whose colours are yours",
           "date": "2026-09-17",
-          "commit": "5f27eb8428"
+          "commit": "5f27eb8428",
+          "text": "516d749d94bb"
         }
       ]
     }
@@ -2405,7 +2592,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "b2addecec418"
         }
       ]
     },
@@ -2418,7 +2606,8 @@
           "breaking": false,
           "summary": "say why a copy failed, look disabled, answer to a named group",
           "date": "2026-11-23",
-          "commit": "d2d7fa219e"
+          "commit": "d2d7fa219e",
+          "text": "56852ed77c3f"
         }
       ]
     },
@@ -2431,7 +2620,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "8ed9b4c3d4e1"
         }
       ]
     },
@@ -2444,7 +2634,8 @@
           "breaking": false,
           "summary": "stack the comparison when narrow, instead of dropping half of it",
           "date": "2026-09-17",
-          "commit": "85d16bbc74"
+          "commit": "85d16bbc74",
+          "text": "86d3fb7d2ce4"
         },
         {
           "type": "feat",
@@ -2452,7 +2643,8 @@
           "breaking": false,
           "summary": "markdown through one stylesheet, and code whose colours are yours",
           "date": "2026-09-17",
-          "commit": "5f27eb8428"
+          "commit": "5f27eb8428",
+          "text": "ac356e77c942"
         }
       ]
     }
@@ -2467,7 +2659,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "0b441030cdff"
         }
       ]
     },
@@ -2480,7 +2673,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "1782ab92a54c"
         }
       ]
     },
@@ -2493,7 +2687,8 @@
           "breaking": false,
           "summary": "a heading stands at the level the page gives it",
           "date": "2026-10-19",
-          "commit": "101c1831f1"
+          "commit": "101c1831f1",
+          "text": "03d1c5b47298"
         }
       ]
     },
@@ -2506,7 +2701,8 @@
           "breaking": false,
           "summary": "one caption utility and the compact rail width",
           "date": "2026-09-25",
-          "commit": "88a3fee352"
+          "commit": "88a3fee352",
+          "text": "51404b7ef165"
         }
       ]
     },
@@ -2519,7 +2715,8 @@
           "breaking": false,
           "summary": "a rule that says whether it means anything",
           "date": "2026-09-20",
-          "commit": "6494aa8712"
+          "commit": "6494aa8712",
+          "text": "d0c052ee05e6"
         }
       ]
     }
@@ -2534,7 +2731,8 @@
           "breaking": false,
           "summary": "tell the panel's shapes apart by yes and no",
           "date": "2026-12-30",
-          "commit": "7412a0c824"
+          "commit": "7412a0c824",
+          "text": "50b05dfdc3bd"
         },
         {
           "type": "refactor",
@@ -2542,7 +2740,8 @@
           "breaking": false,
           "summary": "name the drawer's shapes where the gates read them",
           "date": "2026-12-30",
-          "commit": "f10010683f"
+          "commit": "f10010683f",
+          "text": "8a03f705698d"
         },
         {
           "type": "feat",
@@ -2550,7 +2749,8 @@
           "breaking": false,
           "summary": "a sheet over a page that goes on",
           "date": "2026-12-30",
-          "commit": "f67da2ab65"
+          "commit": "f67da2ab65",
+          "text": "bf9e1d6179f2"
         }
       ]
     },
@@ -2563,7 +2763,8 @@
           "breaking": false,
           "summary": "let a mouse select text instead of swiping it shut",
           "date": "2026-12-11",
-          "commit": "889a621565"
+          "commit": "889a621565",
+          "text": "8c042ac78bea"
         }
       ]
     },
@@ -2576,7 +2777,8 @@
           "breaking": false,
           "summary": "open on the body's first control, and wrap the actions",
           "date": "2026-11-13",
-          "commit": "a4358a92a0"
+          "commit": "a4358a92a0",
+          "text": "d75fd3321d2b"
         }
       ]
     },
@@ -2589,7 +2791,8 @@
           "breaking": false,
           "summary": "open a right-hand drawer at the right-hand edge",
           "date": "2026-10-25",
-          "commit": "c851eb4a5a"
+          "commit": "c851eb4a5a",
+          "text": "34ec1bc225c9"
         }
       ]
     },
@@ -2602,7 +2805,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "6e19df778e73"
         }
       ]
     },
@@ -2615,7 +2819,8 @@
           "breaking": false,
           "summary": "let the scrim be turned off, and show the overlays closed",
           "date": "2026-08-31",
-          "commit": "fd27006ed7"
+          "commit": "fd27006ed7",
+          "text": "a8df4ef1eb7b"
         },
         {
           "type": "feat",
@@ -2623,7 +2828,8 @@
           "breaking": false,
           "summary": "Dialog, ConfirmDialog, Drawer, Popover, PreviewCard, Tooltip",
           "date": "2026-08-31",
-          "commit": "5dc3c06918"
+          "commit": "5dc3c06918",
+          "text": "28b1cbe682f5"
         }
       ]
     }
@@ -2638,7 +2844,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "9cf26fac1c02"
         }
       ]
     },
@@ -2651,7 +2858,8 @@
           "breaking": true,
           "summary": "density as a property of a region",
           "date": "2026-09-19",
-          "commit": "849d783b01"
+          "commit": "849d783b01",
+          "text": "7a67d38474f4"
         }
       ]
     },
@@ -2664,7 +2872,8 @@
           "breaking": false,
           "summary": "numbers, scales, and the two fields with no foundation",
           "date": "2026-09-02",
-          "commit": "ead7461190"
+          "commit": "ead7461190",
+          "text": "7ae1f18518ba"
         }
       ]
     }
@@ -2679,7 +2888,8 @@
           "breaking": false,
           "summary": "show a chosen row and a drop zone in forced colours",
           "date": "2026-12-11",
-          "commit": "3c44976346"
+          "commit": "3c44976346",
+          "text": "4ada88894851"
         }
       ]
     },
@@ -2692,7 +2902,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "f8dbf6be202b"
         }
       ]
     },
@@ -2705,7 +2916,8 @@
           "breaking": false,
           "summary": "SettingsScreen, LoginScreen and EmptyDashboardScreen",
           "date": "2026-10-11",
-          "commit": "319624041c"
+          "commit": "319624041c",
+          "text": "f9e5a1549d56"
         }
       ]
     }
@@ -2720,7 +2932,8 @@
           "breaking": false,
           "summary": "plain empty states and a retry for a failed load",
           "date": "2026-09-25",
-          "commit": "ce765d42c7"
+          "commit": "ce765d42c7",
+          "text": "9782c7366fad"
         }
       ]
     },
@@ -2733,7 +2946,8 @@
           "breaking": false,
           "summary": "the screens between asking for data and showing it",
           "date": "2026-09-09",
-          "commit": "bc3f636934"
+          "commit": "bc3f636934",
+          "text": "6593f67147ec"
         }
       ]
     }
@@ -2748,7 +2962,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "969b3b99473e"
         }
       ]
     },
@@ -2761,7 +2976,8 @@
           "breaking": false,
           "summary": "the screens between asking for data and showing it",
           "date": "2026-09-09",
-          "commit": "bc3f636934"
+          "commit": "bc3f636934",
+          "text": "eedb80dbbc4c"
         }
       ]
     }
@@ -2776,7 +2992,8 @@
           "breaking": false,
           "summary": "dim a bare disabled checkbox, switch and radio",
           "date": "2026-12-11",
-          "commit": "e7debab356"
+          "commit": "e7debab356",
+          "text": "d36ca2fabcc1"
         }
       ]
     },
@@ -2789,7 +3006,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "c3a5ba45f70c"
         }
       ]
     },
@@ -2802,7 +3020,8 @@
           "breaking": false,
           "summary": "draw a switch or a checkbox beside its name",
           "date": "2026-10-14",
-          "commit": "f85fa7cd64"
+          "commit": "f85fa7cd64",
+          "text": "9c0e622bcf09"
         }
       ]
     },
@@ -2815,7 +3034,8 @@
           "breaking": false,
           "summary": "a group of controls named by one caption",
           "date": "2026-09-25",
-          "commit": "b5ed83775f"
+          "commit": "b5ed83775f",
+          "text": "684d921bfa36"
         }
       ]
     },
@@ -2828,7 +3048,8 @@
           "breaking": false,
           "summary": "a field, and the three ways of choosing",
           "date": "2026-09-02",
-          "commit": "7df746d61c"
+          "commit": "7df746d61c",
+          "text": "4e6ebf3d0209"
         }
       ]
     }
@@ -2843,7 +3064,8 @@
           "breaking": false,
           "summary": "send the old value typed back while a save is out",
           "date": "2026-12-30",
-          "commit": "485b458831"
+          "commit": "485b458831",
+          "text": "2dc847cc8f08"
         }
       ]
     },
@@ -2856,7 +3078,8 @@
           "breaking": false,
           "summary": "wait for an async commit and keep the words when it fails",
           "date": "2026-11-30",
-          "commit": "e9fa7caeca"
+          "commit": "e9fa7caeca",
+          "text": "7fe42abb9883"
         }
       ]
     },
@@ -2869,7 +3092,8 @@
           "breaking": false,
           "summary": "values edited where they are shown",
           "date": "2026-09-25",
-          "commit": "0f98ce85df"
+          "commit": "0f98ce85df",
+          "text": "07b5fc32a860"
         }
       ]
     }
@@ -2884,7 +3108,8 @@
           "breaking": false,
           "summary": "name the zone by the words on it as well",
           "date": "2026-12-30",
-          "commit": "ea642a36b8"
+          "commit": "ea642a36b8",
+          "text": "b902eb1fbcd2"
         },
         {
           "type": "feat",
@@ -2892,7 +3117,8 @@
           "breaking": false,
           "summary": "a drop from the desktop on any part of the screen",
           "date": "2026-12-30",
-          "commit": "9fcc7414f5"
+          "commit": "9fcc7414f5",
+          "text": "cc430958e1e3"
         }
       ]
     },
@@ -2905,7 +3131,8 @@
           "breaking": false,
           "summary": "show a chosen row and a drop zone in forced colours",
           "date": "2026-12-11",
-          "commit": "3c44976346"
+          "commit": "3c44976346",
+          "text": "63349403b75f"
         }
       ]
     },
@@ -2918,7 +3145,8 @@
           "breaking": false,
           "summary": "draw the focus rings outline-none was hiding",
           "date": "2026-12-03",
-          "commit": "36b2bc29c9"
+          "commit": "36b2bc29c9",
+          "text": "7e32977bb8f4"
         }
       ]
     },
@@ -2931,7 +3159,8 @@
           "breaking": false,
           "summary": "take drops from a Tauri window, through window-drop",
           "date": "2026-11-30",
-          "commit": "6cdf97ff5d"
+          "commit": "6cdf97ff5d",
+          "text": "9d5b92c779b3"
         }
       ]
     },
@@ -2944,7 +3173,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "f6e4589527d8"
         }
       ]
     },
@@ -2957,7 +3187,8 @@
           "breaking": false,
           "summary": "five components for the harder half of a form",
           "date": "2026-09-03",
-          "commit": "cfb317aafd"
+          "commit": "cfb317aafd",
+          "text": "07bead8fd7ba"
         }
       ]
     }
@@ -2972,7 +3203,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "083f58e5b831"
         }
       ]
     },
@@ -2985,7 +3217,8 @@
           "breaking": false,
           "summary": "say state on the element, and measure the palette's anchor apart",
           "date": "2026-10-25",
-          "commit": "8d9b4e1183"
+          "commit": "8d9b4e1183",
+          "text": "d25b86c2e3a7"
         }
       ]
     },
@@ -2998,7 +3231,8 @@
           "breaking": false,
           "summary": "a header edge to drag, rows that reorder, a funnel with a panel",
           "date": "2026-09-18",
-          "commit": "8310586a41"
+          "commit": "8310586a41",
+          "text": "f5e251a56006"
         }
       ]
     }
@@ -3013,7 +3247,8 @@
           "breaking": false,
           "summary": "fold a bar whose parts all draw nothing",
           "date": "2026-11-13",
-          "commit": "76899dbe98"
+          "commit": "76899dbe98",
+          "text": "be76edd225da"
         }
       ]
     },
@@ -3026,7 +3261,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "6cd6246aa8a7"
         }
       ]
     },
@@ -3039,7 +3275,8 @@
           "breaking": false,
           "summary": "photograph print and more contrast, and fail a frame that clips on paper",
           "date": "2026-10-23",
-          "commit": "abacafc65c"
+          "commit": "abacafc65c",
+          "text": "11dd4ee873ba"
         }
       ]
     },
@@ -3052,7 +3289,8 @@
           "breaking": false,
           "summary": "blocks in the registry, and ListDetailScreen",
           "date": "2026-10-11",
-          "commit": "26752a172c"
+          "commit": "26752a172c",
+          "text": "f5795d8ca950"
         },
         {
           "type": "feat",
@@ -3060,7 +3298,8 @@
           "breaking": false,
           "summary": "a column that never scrolls, panes, and a list beside its detail",
           "date": "2026-10-11",
-          "commit": "32e8d6dc63"
+          "commit": "32e8d6dc63",
+          "text": "a143877b1b5e"
         }
       ]
     }
@@ -3075,7 +3314,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "911095455ddd"
         }
       ]
     },
@@ -3088,7 +3328,8 @@
           "breaking": false,
           "summary": "give every loop a rest of its own under reduced motion",
           "date": "2026-10-14",
-          "commit": "18511f0115"
+          "commit": "18511f0115",
+          "text": "0cb64c164c11"
         }
       ]
     },
@@ -3101,7 +3342,8 @@
           "breaking": false,
           "summary": "a picture that holds its box before it arrives",
           "date": "2026-09-23",
-          "commit": "3114a6e7ad"
+          "commit": "3114a6e7ad",
+          "text": "b38f03425a4f"
         }
       ]
     }
@@ -3116,7 +3358,8 @@
           "breaking": false,
           "summary": "wait for an async commit and keep the words when it fails",
           "date": "2026-11-30",
-          "commit": "e9fa7caeca"
+          "commit": "e9fa7caeca",
+          "text": "1996f86acd1f"
         }
       ]
     },
@@ -3129,7 +3372,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "d7e05345b84e"
         }
       ]
     },
@@ -3142,7 +3386,8 @@
           "breaking": false,
           "summary": "set typed text at 16px under a finger",
           "date": "2026-10-11",
-          "commit": "967db1d927"
+          "commit": "967db1d927",
+          "text": "140f14e4692a"
         }
       ]
     },
@@ -3155,7 +3400,8 @@
           "breaking": false,
           "summary": "values edited where they are shown",
           "date": "2026-09-25",
-          "commit": "0f98ce85df"
+          "commit": "0f98ce85df",
+          "text": "e8b2e6811073"
         }
       ]
     }
@@ -3170,7 +3416,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "cd8841b2b1bf"
         }
       ]
     },
@@ -3183,7 +3430,8 @@
           "breaking": false,
           "summary": "draw a field's focus ring inside its box",
           "date": "2026-11-23",
-          "commit": "901655dcb0"
+          "commit": "901655dcb0",
+          "text": "af25f63458d3"
         }
       ]
     },
@@ -3196,7 +3444,8 @@
           "breaking": false,
           "summary": "set typed text at 16px under a finger",
           "date": "2026-10-11",
-          "commit": "967db1d927"
+          "commit": "967db1d927",
+          "text": "d8be485462c7"
         }
       ]
     },
@@ -3209,7 +3458,8 @@
           "breaking": true,
           "summary": "density as a property of a region",
           "date": "2026-09-19",
-          "commit": "849d783b01"
+          "commit": "849d783b01",
+          "text": "d576366fafc1"
         }
       ]
     },
@@ -3222,7 +3472,8 @@
           "breaking": false,
           "summary": "add the nine base primitives",
           "date": "2026-08-30",
-          "commit": "81a2fd944c"
+          "commit": "81a2fd944c",
+          "text": "3aac3ca1a7ab"
         }
       ]
     }
@@ -3237,7 +3488,8 @@
           "breaking": false,
           "summary": "keep a module's description through shadcn add",
           "date": "2026-10-01",
-          "commit": "a2182f9dfb"
+          "commit": "a2182f9dfb",
+          "text": "53e9934a83fc"
         }
       ]
     },
@@ -3250,7 +3502,8 @@
           "breaking": false,
           "summary": "markdown through one stylesheet, and code whose colours are yours",
           "date": "2026-09-17",
-          "commit": "5f27eb8428"
+          "commit": "5f27eb8428",
+          "text": "0b4290337604"
         }
       ]
     }
@@ -3265,7 +3518,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "a1e3f92171fc"
         }
       ]
     },
@@ -3278,7 +3532,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "3d97b271c543"
         }
       ]
     },
@@ -3291,7 +3546,8 @@
           "breaking": false,
           "summary": "draw only promised inks on fills",
           "date": "2026-10-23",
-          "commit": "6ccd89f459"
+          "commit": "6ccd89f459",
+          "text": "8a4c89ffcf18"
         }
       ]
     },
@@ -3304,7 +3560,8 @@
           "breaking": false,
           "summary": "markdown through one stylesheet, and code whose colours are yours",
           "date": "2026-09-17",
-          "commit": "5f27eb8428"
+          "commit": "5f27eb8428",
+          "text": "346d31b96057"
         }
       ]
     }
@@ -3319,7 +3576,8 @@
           "breaking": false,
           "summary": "keep the names of the keys with the notation",
           "date": "2026-10-19",
-          "commit": "b03f814eb5"
+          "commit": "b03f814eb5",
+          "text": "1684eb0bb695"
         }
       ]
     },
@@ -3332,7 +3590,8 @@
           "breaking": true,
           "summary": "one list of commands for keys, palette and sheet",
           "date": "2026-10-07",
-          "commit": "dd9a125dab"
+          "commit": "dd9a125dab",
+          "text": "43e551fc4cd9"
         }
       ]
     },
@@ -3345,7 +3604,8 @@
           "breaking": false,
           "summary": "add the nine base primitives",
           "date": "2026-08-30",
-          "commit": "81a2fd944c"
+          "commit": "81a2fd944c",
+          "text": "0de09f05b04a"
         }
       ]
     }
@@ -3360,7 +3620,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "9473b7b69a43"
         }
       ]
     },
@@ -3373,7 +3634,8 @@
           "breaking": false,
           "summary": "a long list, a deep one, and the facts beside them",
           "date": "2026-09-09",
-          "commit": "4cbd42ec00"
+          "commit": "4cbd42ec00",
+          "text": "904115d00e6b"
         }
       ]
     }
@@ -3388,7 +3650,8 @@
           "breaking": false,
           "summary": "drop the guards nothing can reach, and test the rest",
           "date": "2026-12-11",
-          "commit": "5382fcf7af"
+          "commit": "5382fcf7af",
+          "text": "b62daf8b05e3"
         }
       ]
     },
@@ -3401,7 +3664,8 @@
           "breaking": false,
           "summary": "hold every surface over the page to its room on both axes",
           "date": "2026-10-24",
-          "commit": "d0436a7a18"
+          "commit": "d0436a7a18",
+          "text": "45938672ec9f"
         }
       ]
     },
@@ -3414,7 +3678,8 @@
           "breaking": false,
           "summary": "make the host once without reading a ref during render",
           "date": "2026-09-24",
-          "commit": "eab2935c42"
+          "commit": "eab2935c42",
+          "text": "987cdf3791c6"
         },
         {
           "type": "feat",
@@ -3422,7 +3687,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "04c03e8e48c7"
         }
       ]
     }
@@ -3437,7 +3703,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "238118539894"
         }
       ]
     },
@@ -3450,7 +3717,8 @@
           "breaking": false,
           "summary": "let the frame go on paper, and keep a panel or a chart on one sheet",
           "date": "2026-10-23",
-          "commit": "354d583983"
+          "commit": "354d583983",
+          "text": "8bab724c7a9a"
         }
       ]
     },
@@ -3463,7 +3731,8 @@
           "breaking": true,
           "summary": "no-raw-button and no-arbitrary-scale",
           "date": "2026-09-25",
-          "commit": "ac7a11a9cc"
+          "commit": "ac7a11a9cc",
+          "text": "107a484f7d56"
         }
       ]
     },
@@ -3476,7 +3745,8 @@
           "breaking": false,
           "summary": "a level between the readings, with a hole drawn as a hole",
           "date": "2026-09-15",
-          "commit": "24fee8fb2a"
+          "commit": "24fee8fb2a",
+          "text": "752b79aa1bee"
         }
       ]
     }
@@ -3491,7 +3761,8 @@
           "breaking": false,
           "summary": "keep a module's description through shadcn add",
           "date": "2026-10-01",
-          "commit": "a2182f9dfb"
+          "commit": "a2182f9dfb",
+          "text": "82db4037213f"
         }
       ]
     },
@@ -3504,7 +3775,8 @@
           "breaking": false,
           "summary": "a level between the readings, with a hole drawn as a hole",
           "date": "2026-09-15",
-          "commit": "24fee8fb2a"
+          "commit": "24fee8fb2a",
+          "text": "16a2252ac1cc"
         }
       ]
     }
@@ -3519,7 +3791,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "3b9daf5b7199"
         }
       ]
     },
@@ -3532,7 +3805,8 @@
           "breaking": false,
           "summary": "blocks in the registry, and ListDetailScreen",
           "date": "2026-10-11",
-          "commit": "26752a172c"
+          "commit": "26752a172c",
+          "text": "eaae13c4e2f7"
         }
       ]
     }
@@ -3547,7 +3821,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "dce1dd8f537b"
         }
       ]
     },
@@ -3560,7 +3835,8 @@
           "breaking": false,
           "summary": "leave aria-current off a row that names its own state",
           "date": "2026-11-13",
-          "commit": "8a6b87e0fc"
+          "commit": "8a6b87e0fc",
+          "text": "732424ef39b8"
         }
       ]
     },
@@ -3573,7 +3849,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "c43112fa4d0d"
         }
       ]
     },
@@ -3586,7 +3863,8 @@
           "breaking": false,
           "summary": "set the notes in dim, which clears AA",
           "date": "2026-10-11",
-          "commit": "e9e9a0e8f8"
+          "commit": "e9e9a0e8f8",
+          "text": "9506c0f15235"
         }
       ]
     },
@@ -3599,7 +3877,8 @@
           "breaking": false,
           "summary": "rows that state a fact and rows that are a choice",
           "date": "2026-09-25",
-          "commit": "10d680d3e1"
+          "commit": "10d680d3e1",
+          "text": "3f05610aec14"
         }
       ]
     }
@@ -3614,7 +3893,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "5a608004424e"
         }
       ]
     },
@@ -3627,7 +3907,8 @@
           "breaking": false,
           "summary": "SettingsScreen, LoginScreen and EmptyDashboardScreen",
           "date": "2026-10-11",
-          "commit": "319624041c"
+          "commit": "319624041c",
+          "text": "1441ec359f35"
         }
       ]
     }
@@ -3642,7 +3923,8 @@
           "breaking": false,
           "summary": "draw the letters two marks share once",
           "date": "2026-12-11",
-          "commit": "fff5107e3a"
+          "commit": "fff5107e3a",
+          "text": "eec143079275"
         }
       ]
     },
@@ -3655,7 +3937,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "f510ee365cb1"
         }
       ]
     },
@@ -3668,7 +3951,8 @@
           "breaking": false,
           "summary": "set typed text at 16px under a finger",
           "date": "2026-10-11",
-          "commit": "967db1d927"
+          "commit": "967db1d927",
+          "text": "4580e1253cf9"
         }
       ]
     },
@@ -3681,7 +3965,8 @@
           "breaking": false,
           "summary": "add text with marks, to read or to type into",
           "date": "2026-09-18",
-          "commit": "f52f6e1aa3"
+          "commit": "f52f6e1aa3",
+          "text": "1505e4e49695"
         }
       ]
     }
@@ -3696,7 +3981,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "977218440f1e"
         }
       ]
     },
@@ -3709,7 +3995,8 @@
           "breaking": false,
           "summary": "hold every surface over the page to its room on both axes",
           "date": "2026-10-24",
-          "commit": "d0436a7a18"
+          "commit": "d0436a7a18",
+          "text": "cc9b8bbea3f7"
         }
       ]
     },
@@ -3722,7 +4009,8 @@
           "breaking": false,
           "summary": "one caption utility and the compact rail width",
           "date": "2026-09-25",
-          "commit": "88a3fee352"
+          "commit": "88a3fee352",
+          "text": "8498c8429ffe"
         }
       ]
     },
@@ -3735,7 +4023,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "7d21cbcd4795"
         },
         {
           "type": "fix",
@@ -3743,7 +4032,8 @@
           "breaking": false,
           "summary": "let an icon keep the size it is given, across the set",
           "date": "2026-09-24",
-          "commit": "217b558e9d"
+          "commit": "217b558e9d",
+          "text": "50e5ecf57b2e"
         }
       ]
     },
@@ -3756,7 +4046,8 @@
           "breaking": false,
           "summary": "shade a popup instead of staining the page behind it",
           "date": "2026-09-18",
-          "commit": "9c7a96b331"
+          "commit": "9c7a96b331",
+          "text": "cda1275fc8dc"
         }
       ]
     },
@@ -3769,7 +4060,8 @@
           "breaking": false,
           "summary": "Menu, ContextMenu, Select and Combobox",
           "date": "2026-08-31",
-          "commit": "243cc12f2e"
+          "commit": "243cc12f2e",
+          "text": "8a472ff2abfa"
         }
       ]
     }
@@ -3784,7 +4076,8 @@
           "breaking": false,
           "summary": "a column to assemble a rail of several runs in",
           "date": "2026-12-08",
-          "commit": "8d09d5c5bf"
+          "commit": "8d09d5c5bf",
+          "text": "969709a0dfe4"
         }
       ]
     },
@@ -3797,7 +4090,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "40db13906b1b"
         }
       ]
     },
@@ -3810,7 +4104,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "ca45d11b9910"
         }
       ]
     },
@@ -3823,7 +4118,8 @@
           "breaking": false,
           "summary": "let the frame go on paper, and keep a panel or a chart on one sheet",
           "date": "2026-10-23",
-          "commit": "354d583983"
+          "commit": "354d583983",
+          "text": "ba9444997c80"
         }
       ]
     },
@@ -3836,7 +4132,8 @@
           "breaking": false,
           "summary": "a collapsed rail, a centred title bar, described sections",
           "date": "2026-09-25",
-          "commit": "b91b8d6f3c"
+          "commit": "b91b8d6f3c",
+          "text": "e59037a12f5e"
         }
       ]
     },
@@ -3849,7 +4146,8 @@
           "breaking": false,
           "summary": "let an icon keep the size it is given, across the set",
           "date": "2026-09-24",
-          "commit": "217b558e9d"
+          "commit": "217b558e9d",
+          "text": "eac0fe6acd21"
         }
       ]
     },
@@ -3862,7 +4160,8 @@
           "breaking": false,
           "summary": "one list of destinations, in the three shapes it takes",
           "date": "2026-09-20",
-          "commit": "a58c06d96e"
+          "commit": "a58c06d96e",
+          "text": "baf97f816e45"
         }
       ]
     }
@@ -3877,7 +4176,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "d3129aec21ad"
         }
       ]
     },
@@ -3890,7 +4190,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "bbf410b5673d"
         }
       ]
     },
@@ -3903,7 +4204,8 @@
           "breaking": false,
           "summary": "name the notification bell's popup by its title",
           "date": "2026-10-24",
-          "commit": "8c1843eef6"
+          "commit": "8c1843eef6",
+          "text": "69be8b2333a6"
         }
       ]
     },
@@ -3916,7 +4218,8 @@
           "breaking": false,
           "summary": "a heading stands at the level the page gives it",
           "date": "2026-10-19",
-          "commit": "101c1831f1"
+          "commit": "101c1831f1",
+          "text": "bd8d965c2555"
         },
         {
           "type": "fix",
@@ -3924,7 +4227,8 @@
           "breaking": false,
           "summary": "name the bell by its label and its count",
           "date": "2026-10-19",
-          "commit": "a63f63602d"
+          "commit": "a63f63602d",
+          "text": "339683763319"
         }
       ]
     },
@@ -3937,7 +4241,8 @@
           "breaking": true,
           "summary": "no-raw-button and no-arbitrary-scale",
           "date": "2026-09-25",
-          "commit": "ac7a11a9cc"
+          "commit": "ac7a11a9cc",
+          "text": "227b70597b1b"
         }
       ]
     },
@@ -3950,7 +4255,8 @@
           "breaking": false,
           "summary": "add the title-bar bell",
           "date": "2026-09-18",
-          "commit": "c0f370a49c"
+          "commit": "c0f370a49c",
+          "text": "a3171b1f7cc4"
         }
       ]
     }
@@ -3965,7 +4271,8 @@
           "breaking": false,
           "summary": "leave no English name on the step buttons",
           "date": "2026-12-30",
-          "commit": "18e94e4190"
+          "commit": "18e94e4190",
+          "text": "073f1f905854"
         }
       ]
     },
@@ -3978,7 +4285,8 @@
           "breaking": false,
           "summary": "draw a field's focus ring inside its box",
           "date": "2026-11-23",
-          "commit": "901655dcb0"
+          "commit": "901655dcb0",
+          "text": "ba1a0ddb087e"
         }
       ]
     },
@@ -3991,7 +4299,8 @@
           "breaking": false,
           "summary": "let a form submit a number off the step grid",
           "date": "2026-11-13",
-          "commit": "32babc1587"
+          "commit": "32babc1587",
+          "text": "2be94216ae4d"
         }
       ]
     },
@@ -4004,7 +4313,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "1fa366004951"
         }
       ]
     },
@@ -4017,7 +4327,8 @@
           "breaking": false,
           "summary": "keep a typed number out of range when asked",
           "date": "2026-10-14",
-          "commit": "998c9b48cc"
+          "commit": "998c9b48cc",
+          "text": "72bd567b87f9"
         },
         {
           "type": "fix",
@@ -4025,7 +4336,8 @@
           "breaking": false,
           "summary": "leave a field's wiring on the input, not on the group",
           "date": "2026-10-14",
-          "commit": "562d960e40"
+          "commit": "562d960e40",
+          "text": "cdb20cefd489"
         }
       ]
     },
@@ -4038,7 +4350,8 @@
           "breaking": false,
           "summary": "set typed text at 16px under a finger",
           "date": "2026-10-11",
-          "commit": "967db1d927"
+          "commit": "967db1d927",
+          "text": "6878e3032b96"
         }
       ]
     },
@@ -4051,7 +4364,8 @@
           "breaking": true,
           "summary": "dates and numbers in the application's language",
           "date": "2026-09-23",
-          "commit": "9be5f95299"
+          "commit": "9be5f95299",
+          "text": "63780c49938c"
         }
       ]
     },
@@ -4064,7 +4378,8 @@
           "breaking": true,
           "summary": "density as a property of a region",
           "date": "2026-09-19",
-          "commit": "849d783b01"
+          "commit": "849d783b01",
+          "text": "577bbcddec88"
         }
       ]
     },
@@ -4077,7 +4392,8 @@
           "breaking": false,
           "summary": "numbers, scales, and the two fields with no foundation",
           "date": "2026-09-02",
-          "commit": "ead7461190"
+          "commit": "ead7461190",
+          "text": "17d25bd59730"
         }
       ]
     }
@@ -4092,7 +4408,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "e4ff6a8a3b0e"
         }
       ]
     },
@@ -4105,7 +4422,8 @@
           "breaking": true,
           "summary": "dates and numbers in the application's language",
           "date": "2026-09-23",
-          "commit": "9be5f95299"
+          "commit": "9be5f95299",
+          "text": "397d55f06b17"
         }
       ]
     },
@@ -4118,7 +4436,8 @@
           "breaking": false,
           "summary": "a table, its pages, and the two ways a cell is written",
           "date": "2026-09-09",
-          "commit": "32dc405cfa"
+          "commit": "32dc405cfa",
+          "text": "401657ee929c"
         }
       ]
     }
@@ -4133,7 +4452,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "a1b446f25228"
         }
       ]
     },
@@ -4146,7 +4466,8 @@
           "breaking": false,
           "summary": "a heading stands at the level the page gives it",
           "date": "2026-10-19",
-          "commit": "101c1831f1"
+          "commit": "101c1831f1",
+          "text": "a7dc5838cbe8"
         }
       ]
     },
@@ -4159,7 +4480,8 @@
           "breaking": false,
           "summary": "a screen's own heading, and the measure under it",
           "date": "2026-09-20",
-          "commit": "e214c793a1"
+          "commit": "e214c793a1",
+          "text": "229815b7c85e"
         }
       ]
     }
@@ -4174,7 +4496,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "392ffec33dcc"
         }
       ]
     },
@@ -4187,7 +4510,8 @@
           "breaking": false,
           "summary": "a table, its pages, and the two ways a cell is written",
           "date": "2026-09-09",
-          "commit": "32dc405cfa"
+          "commit": "32dc405cfa",
+          "text": "434e59fe8ac8"
         }
       ]
     }
@@ -4202,7 +4526,8 @@
           "breaking": false,
           "summary": "tell the current page apart under forced colours",
           "date": "2026-12-30",
-          "commit": "6a28b5e563"
+          "commit": "6a28b5e563",
+          "text": "b4fd4cbe47fd"
         }
       ]
     },
@@ -4215,7 +4540,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "f679522d5408"
         }
       ]
     },
@@ -4228,7 +4554,8 @@
           "breaking": false,
           "summary": "a table, its pages, and the two ways a cell is written",
           "date": "2026-09-09",
-          "commit": "32dc405cfa"
+          "commit": "32dc405cfa",
+          "text": "52285558becf"
         }
       ]
     }
@@ -4243,7 +4570,8 @@
           "breaking": false,
           "summary": "one surface for what floats over content",
           "date": "2026-12-30",
-          "commit": "bb36c603ec"
+          "commit": "bb36c603ec",
+          "text": "cc84ee2b4c4d"
         }
       ]
     },
@@ -4256,7 +4584,8 @@
           "breaking": false,
           "summary": "let the frame go on paper, and keep a panel or a chart on one sheet",
           "date": "2026-10-23",
-          "commit": "354d583983"
+          "commit": "354d583983",
+          "text": "78388047eb45"
         }
       ]
     },
@@ -4269,7 +4598,8 @@
           "breaking": false,
           "summary": "one caption utility and the compact rail width",
           "date": "2026-09-25",
-          "commit": "88a3fee352"
+          "commit": "88a3fee352",
+          "text": "23d7169b3d16"
         }
       ]
     },
@@ -4282,7 +4612,8 @@
           "breaking": false,
           "summary": "add the nine base primitives",
           "date": "2026-08-30",
-          "commit": "81a2fd944c"
+          "commit": "81a2fd944c",
+          "text": "bbdc2424b3be"
         }
       ]
     }
@@ -4297,7 +4628,8 @@
           "breaking": false,
           "summary": "carry every rule Base UI writes for itself",
           "date": "2026-12-30",
-          "commit": "38999823a2"
+          "commit": "38999823a2",
+          "text": "7364908a4ec8"
         }
       ]
     },
@@ -4310,7 +4642,8 @@
           "breaking": false,
           "summary": "draw a field's focus ring inside its box",
           "date": "2026-11-23",
-          "commit": "901655dcb0"
+          "commit": "901655dcb0",
+          "text": "1ea9f9325aa0"
         }
       ]
     },
@@ -4323,7 +4656,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "3dc31cd84711"
         }
       ]
     },
@@ -4336,7 +4670,8 @@
           "breaking": false,
           "summary": "set typed text at 16px under a finger",
           "date": "2026-10-11",
-          "commit": "967db1d927"
+          "commit": "967db1d927",
+          "text": "a5fb2bf40ad8"
         }
       ]
     },
@@ -4349,7 +4684,8 @@
           "breaking": true,
           "summary": "density as a property of a region",
           "date": "2026-09-19",
-          "commit": "849d783b01"
+          "commit": "849d783b01",
+          "text": "7beb45b86f07"
         }
       ]
     },
@@ -4362,7 +4698,8 @@
           "breaking": false,
           "summary": "numbers, scales, and the two fields with no foundation",
           "date": "2026-09-02",
-          "commit": "ead7461190"
+          "commit": "ead7461190",
+          "text": "aa7221798cee"
         }
       ]
     }
@@ -4377,7 +4714,8 @@
           "breaking": false,
           "summary": "hold every surface over the page to its room on both axes",
           "date": "2026-10-24",
-          "commit": "d0436a7a18"
+          "commit": "d0436a7a18",
+          "text": "e6846be8334a"
         }
       ]
     },
@@ -4390,7 +4728,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "302814f08994"
         }
       ]
     },
@@ -4403,7 +4742,8 @@
           "breaking": false,
           "summary": "shade a popup instead of staining the page behind it",
           "date": "2026-09-18",
-          "commit": "9c7a96b331"
+          "commit": "9c7a96b331",
+          "text": "b3cb8d28bb52"
         }
       ]
     },
@@ -4416,7 +4756,8 @@
           "breaking": false,
           "summary": "Dialog, ConfirmDialog, Drawer, Popover, PreviewCard, Tooltip",
           "date": "2026-08-31",
-          "commit": "5dc3c06918"
+          "commit": "5dc3c06918",
+          "text": "141cd432684b"
         }
       ]
     }
@@ -4431,7 +4772,8 @@
           "breaking": false,
           "summary": "hold every surface over the page to its room on both axes",
           "date": "2026-10-24",
-          "commit": "d0436a7a18"
+          "commit": "d0436a7a18",
+          "text": "df7e70342ade"
         }
       ]
     },
@@ -4444,7 +4786,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "9995228c1fe4"
         }
       ]
     },
@@ -4457,7 +4800,8 @@
           "breaking": false,
           "summary": "shade a popup instead of staining the page behind it",
           "date": "2026-09-18",
-          "commit": "9c7a96b331"
+          "commit": "9c7a96b331",
+          "text": "3d6f0d0ee6c0"
         }
       ]
     },
@@ -4470,7 +4814,8 @@
           "breaking": false,
           "summary": "Dialog, ConfirmDialog, Drawer, Popover, PreviewCard, Tooltip",
           "date": "2026-08-31",
-          "commit": "5dc3c06918"
+          "commit": "5dc3c06918",
+          "text": "498351c52cb4"
         }
       ]
     }
@@ -4485,7 +4830,8 @@
           "breaking": false,
           "summary": "the line's marks in the package, at the level their size calls for",
           "date": "2026-09-23",
-          "commit": "192bb5f0bf"
+          "commit": "192bb5f0bf",
+          "text": "39bf46642d95"
         }
       ]
     }
@@ -4500,7 +4846,8 @@
           "breaking": false,
           "summary": "the line's marks in the package, at the level their size calls for",
           "date": "2026-09-23",
-          "commit": "192bb5f0bf"
+          "commit": "192bb5f0bf",
+          "text": "89d95a43bb75"
         }
       ]
     }
@@ -4515,7 +4862,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "cd76e9071882"
         }
       ]
     },
@@ -4528,7 +4876,8 @@
           "breaking": false,
           "summary": "stripe the unknown bar, because a full one reads as done",
           "date": "2026-09-09",
-          "commit": "1eeccf2cea"
+          "commit": "1eeccf2cea",
+          "text": "e45dbd3cfabb"
         },
         {
           "type": "feat",
@@ -4536,7 +4885,8 @@
           "breaking": false,
           "summary": "the screens between asking for data and showing it",
           "date": "2026-09-09",
-          "commit": "bc3f636934"
+          "commit": "bc3f636934",
+          "text": "ff9509a801f1"
         }
       ]
     }
@@ -4551,7 +4901,8 @@
           "breaking": false,
           "summary": "set a footnote reference at the scale's smallest step",
           "date": "2026-12-03",
-          "commit": "96b23bfc69"
+          "commit": "96b23bfc69",
+          "text": "55c0f2b5a610"
         }
       ]
     },
@@ -4564,7 +4915,8 @@
           "breaking": false,
           "summary": "markdown through one stylesheet, and code whose colours are yours",
           "date": "2026-09-17",
-          "commit": "5f27eb8428"
+          "commit": "5f27eb8428",
+          "text": "5a9fc4f67fee"
         }
       ]
     }
@@ -4579,7 +4931,8 @@
           "breaking": false,
           "summary": "put the caller's classes on the box it draws",
           "date": "2026-11-23",
-          "commit": "21eb92062a"
+          "commit": "21eb92062a",
+          "text": "6f9a2d07d9d1"
         }
       ]
     },
@@ -4592,7 +4945,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "6f7cced5510d"
         }
       ]
     },
@@ -4605,7 +4959,8 @@
           "breaking": false,
           "summary": "plain empty states and a retry for a failed load",
           "date": "2026-09-25",
-          "commit": "ce765d42c7"
+          "commit": "ce765d42c7",
+          "text": "f858115420a3"
         }
       ]
     },
@@ -4618,7 +4973,8 @@
           "breaking": false,
           "summary": "the screens between asking for data and showing it",
           "date": "2026-09-09",
-          "commit": "bc3f636934"
+          "commit": "bc3f636934",
+          "text": "6ad49828dab6"
         }
       ]
     }
@@ -4633,7 +4989,8 @@
           "breaking": false,
           "summary": "RadioCard, a choice with a line under it",
           "date": "2026-12-30",
-          "commit": "c4e1d6f853"
+          "commit": "c4e1d6f853",
+          "text": "9a0a5459c6a4"
         }
       ]
     },
@@ -4646,7 +5003,8 @@
           "breaking": false,
           "summary": "dim a bare disabled checkbox, switch and radio",
           "date": "2026-12-11",
-          "commit": "e7debab356"
+          "commit": "e7debab356",
+          "text": "3caffac8d104"
         }
       ]
     },
@@ -4659,7 +5017,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "29b1cb1f6808"
         }
       ]
     },
@@ -4672,7 +5031,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "878f2d085d5b"
         }
       ]
     },
@@ -4685,7 +5045,8 @@
           "breaking": false,
           "summary": "a field, and the three ways of choosing",
           "date": "2026-09-02",
-          "commit": "7df746d61c"
+          "commit": "7df746d61c",
+          "text": "7290d466de28"
         }
       ]
     }
@@ -4700,7 +5061,8 @@
           "breaking": false,
           "summary": "drop the guards nothing can reach, and test the rest",
           "date": "2026-12-11",
-          "commit": "5382fcf7af"
+          "commit": "5382fcf7af",
+          "text": "1c86908b5fdf"
         }
       ]
     },
@@ -4713,7 +5075,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "a6b83d7ee38e"
         }
       ]
     },
@@ -4726,7 +5089,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "9a1331dbb80c"
         }
       ]
     },
@@ -4739,7 +5103,8 @@
           "breaking": false,
           "summary": "measure in steps, and name the step that was missing",
           "date": "2026-09-19",
-          "commit": "8dd8a2859e"
+          "commit": "8dd8a2859e",
+          "text": "d024cf911096"
         }
       ]
     },
@@ -4752,7 +5117,8 @@
           "breaking": false,
           "summary": "numbers, scales, and the two fields with no foundation",
           "date": "2026-09-02",
-          "commit": "ead7461190"
+          "commit": "ead7461190",
+          "text": "f31be5ada8c2"
         }
       ]
     }
@@ -4767,7 +5133,8 @@
           "breaking": false,
           "summary": "show a chosen row and a drop zone in forced colours",
           "date": "2026-12-11",
-          "commit": "3c44976346"
+          "commit": "3c44976346",
+          "text": "36d34f02df87"
         }
       ]
     },
@@ -4780,7 +5147,8 @@
           "breaking": false,
           "summary": "stand the reader's foot above a phone's safe area",
           "date": "2026-11-23",
-          "commit": "11fd4547d0"
+          "commit": "11fd4547d0",
+          "text": "bcf711130ebd"
         }
       ]
     },
@@ -4793,7 +5161,8 @@
           "breaking": false,
           "summary": "describe the reader's words, and hold its edges",
           "date": "2026-11-13",
-          "commit": "5e35e946af"
+          "commit": "5e35e946af",
+          "text": "556b2e09b3da"
         },
         {
           "type": "feat",
@@ -4801,7 +5170,8 @@
           "breaking": false,
           "summary": "a reader, a text read a paragraph at a time",
           "date": "2026-11-13",
-          "commit": "ae8db73842"
+          "commit": "ae8db73842",
+          "text": "9634165586f3"
         }
       ]
     }
@@ -4816,7 +5186,8 @@
           "breaking": true,
           "summary": "dates and numbers in the application's language",
           "date": "2026-09-23",
-          "commit": "9be5f95299"
+          "commit": "9be5f95299",
+          "text": "681709b5bb75"
         }
       ]
     },
@@ -4829,7 +5200,8 @@
           "breaking": false,
           "summary": "a table, its pages, and the two ways a cell is written",
           "date": "2026-09-09",
-          "commit": "32dc405cfa"
+          "commit": "32dc405cfa",
+          "text": "0de0daa9cd73"
         }
       ]
     }
@@ -4844,7 +5216,8 @@
           "breaking": false,
           "summary": "the update screen - status, notes, dialog, channel",
           "date": "2026-12-30",
-          "commit": "e6e0de2b8c"
+          "commit": "e6e0de2b8c",
+          "text": "f526e63148af"
         }
       ]
     }
@@ -4859,7 +5232,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "fc52b45b9e0c"
         }
       ]
     },
@@ -4872,7 +5246,8 @@
           "breaking": false,
           "summary": "let an icon keep the size it is given, across the set",
           "date": "2026-09-24",
-          "commit": "217b558e9d"
+          "commit": "217b558e9d",
+          "text": "13d444b103d1"
         }
       ]
     },
@@ -4885,7 +5260,8 @@
           "breaking": false,
           "summary": "a header edge to drag, rows that reorder, a funnel with a panel",
           "date": "2026-09-18",
-          "commit": "8310586a41"
+          "commit": "8310586a41",
+          "text": "8edca16a3331"
         }
       ]
     }
@@ -4900,7 +5276,8 @@
           "breaking": false,
           "summary": "say a failure in the region that was there before it",
           "date": "2026-12-30",
-          "commit": "49004f6d4b"
+          "commit": "49004f6d4b",
+          "text": "722088f5aafd"
         }
       ]
     },
@@ -4913,7 +5290,8 @@
           "breaking": false,
           "summary": "wait for an async commit and keep the words when it fails",
           "date": "2026-11-30",
-          "commit": "e9fa7caeca"
+          "commit": "e9fa7caeca",
+          "text": "7a3eaae0ec5b"
         }
       ]
     },
@@ -4926,7 +5304,8 @@
           "breaking": false,
           "summary": "five components for the harder half of a form",
           "date": "2026-09-03",
-          "commit": "cfb317aafd"
+          "commit": "cfb317aafd",
+          "text": "378af383de45"
         }
       ]
     }
@@ -4941,7 +5320,8 @@
           "breaking": false,
           "summary": "a form drawn and checked from a JSON Schema",
           "date": "2026-10-14",
-          "commit": "1a8d1128d5"
+          "commit": "1a8d1128d5",
+          "text": "bc2d098fd740"
         }
       ]
     }
@@ -4956,7 +5336,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "2f5ef1671a51"
         }
       ]
     },
@@ -4969,7 +5350,8 @@
           "breaking": true,
           "summary": "take a chosen date back",
           "date": "2026-10-19",
-          "commit": "13d7dd16d7"
+          "commit": "13d7dd16d7",
+          "text": "701e3a905d8b"
         }
       ]
     },
@@ -4982,7 +5364,8 @@
           "breaking": false,
           "summary": "a form drawn and checked from a JSON Schema",
           "date": "2026-10-14",
-          "commit": "1a8d1128d5"
+          "commit": "1a8d1128d5",
+          "text": "a2f30a12f162"
         }
       ]
     }
@@ -4997,7 +5380,8 @@
           "breaking": false,
           "summary": "a form drawn and checked from a JSON Schema",
           "date": "2026-10-14",
-          "commit": "1a8d1128d5"
+          "commit": "1a8d1128d5",
+          "text": "97f518336a2e"
         }
       ]
     }
@@ -5012,7 +5396,8 @@
           "breaking": false,
           "summary": "mask only what overflows and close the glass under it",
           "date": "2026-12-30",
-          "commit": "016798da05"
+          "commit": "016798da05",
+          "text": "ebad1bd12f41"
         }
       ]
     },
@@ -5025,7 +5410,8 @@
           "breaking": false,
           "summary": "draw the viewport as a landmark, and take a ceiling on the root",
           "date": "2026-12-08",
-          "commit": "ad85e0667b"
+          "commit": "ad85e0667b",
+          "text": "70183fc698ec"
         }
       ]
     },
@@ -5038,7 +5424,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "221bd66cf4c3"
         },
         {
           "type": "fix",
@@ -5046,7 +5433,8 @@
           "breaking": false,
           "summary": "draw the focus rings outline-none was hiding",
           "date": "2026-12-03",
-          "commit": "36b2bc29c9"
+          "commit": "36b2bc29c9",
+          "text": "a09cbf051ded"
         }
       ]
     },
@@ -5059,7 +5447,8 @@
           "breaking": false,
           "summary": "keep the thumb out of a drawer's swipe",
           "date": "2026-11-23",
-          "commit": "5d94408749"
+          "commit": "5d94408749",
+          "text": "316759c7676d"
         }
       ]
     },
@@ -5072,7 +5461,8 @@
           "breaking": false,
           "summary": "stand the bar above what a table pins",
           "date": "2026-11-13",
-          "commit": "d542a9ecf9"
+          "commit": "d542a9ecf9",
+          "text": "0728dc580e4a"
         }
       ]
     },
@@ -5085,7 +5475,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "5b9ded9a4aeb"
         }
       ]
     },
@@ -5098,7 +5489,8 @@
           "breaking": false,
           "summary": "let the frame go on paper, and keep a panel or a chart on one sheet",
           "date": "2026-10-23",
-          "commit": "354d583983"
+          "commit": "354d583983",
+          "text": "b42c62948003"
         }
       ]
     },
@@ -5111,7 +5503,8 @@
           "breaking": false,
           "summary": "scroll one way, so a list's rows truncate",
           "date": "2026-10-01",
-          "commit": "2a1a9d1a7f"
+          "commit": "2a1a9d1a7f",
+          "text": "cc4ad3bb1dc8"
         }
       ]
     },
@@ -5124,7 +5517,8 @@
           "breaking": false,
           "summary": "an overlay bar that takes no width",
           "date": "2026-09-23",
-          "commit": "d29932f710"
+          "commit": "d29932f710",
+          "text": "c4662122c815"
         }
       ]
     }
@@ -5139,7 +5533,8 @@
           "breaking": false,
           "summary": "drop the guards nothing can reach, and test the rest",
           "date": "2026-12-11",
-          "commit": "5382fcf7af"
+          "commit": "5382fcf7af",
+          "text": "bf497c0918ed"
         }
       ]
     },
@@ -5152,7 +5547,8 @@
           "breaking": false,
           "summary": "make room for the hint by its measured width",
           "date": "2026-11-13",
-          "commit": "45235e1ea2"
+          "commit": "45235e1ea2",
+          "text": "2a42925f0a38"
         }
       ]
     },
@@ -5165,7 +5561,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "f9da8908c7e5"
         }
       ]
     },
@@ -5178,7 +5575,8 @@
           "breaking": true,
           "summary": "one list of commands for keys, palette and sheet",
           "date": "2026-10-07",
-          "commit": "dd9a125dab"
+          "commit": "dd9a125dab",
+          "text": "4f9eb64c5f09"
         }
       ]
     },
@@ -5191,7 +5589,8 @@
           "breaking": true,
           "summary": "density as a property of a region",
           "date": "2026-09-19",
-          "commit": "849d783b01"
+          "commit": "849d783b01",
+          "text": "287e65fb3e7d"
         }
       ]
     },
@@ -5204,7 +5603,8 @@
           "breaking": false,
           "summary": "CommandPalette, SearchField and the shortcut behind them",
           "date": "2026-09-01",
-          "commit": "81555615d3"
+          "commit": "81555615d3",
+          "text": "705bd9189fc8"
         }
       ]
     }
@@ -5219,7 +5619,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "171d0f07814c"
         }
       ]
     },
@@ -5232,7 +5633,8 @@
           "breaking": false,
           "summary": "set every described name semibold, the line under it quieter",
           "date": "2026-11-30",
-          "commit": "f1a005288c"
+          "commit": "f1a005288c",
+          "text": "44e8f37b998b"
         }
       ]
     },
@@ -5245,7 +5647,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "c4cbc4783b45"
         }
       ]
     },
@@ -5258,7 +5661,8 @@
           "breaking": false,
           "summary": "a heading stands at the level the page gives it",
           "date": "2026-10-19",
-          "commit": "101c1831f1"
+          "commit": "101c1831f1",
+          "text": "bd6a9ec03b5e"
         }
       ]
     },
@@ -5271,7 +5675,8 @@
           "breaking": false,
           "summary": "set the notes in dim, which clears AA",
           "date": "2026-10-11",
-          "commit": "e9e9a0e8f8"
+          "commit": "e9e9a0e8f8",
+          "text": "4fb6be790dad"
         }
       ]
     },
@@ -5284,7 +5689,8 @@
           "breaking": false,
           "summary": "a collapsed rail, a centred title bar, described sections",
           "date": "2026-09-25",
-          "commit": "b91b8d6f3c"
+          "commit": "b91b8d6f3c",
+          "text": "b7d82757a3bf"
         }
       ]
     },
@@ -5297,7 +5703,8 @@
           "breaking": false,
           "summary": "let an icon keep the size it is given, across the set",
           "date": "2026-09-24",
-          "commit": "217b558e9d"
+          "commit": "217b558e9d",
+          "text": "79f2eae60e32"
         }
       ]
     },
@@ -5310,7 +5717,8 @@
           "breaking": false,
           "summary": "keep a long section name on one line",
           "date": "2026-09-20",
-          "commit": "5e1e695092"
+          "commit": "5e1e695092",
+          "text": "90982e2618af"
         }
       ]
     },
@@ -5323,7 +5731,8 @@
           "breaking": false,
           "summary": "add the section column and its heading",
           "date": "2026-09-18",
-          "commit": "0241e1fcc6"
+          "commit": "0241e1fcc6",
+          "text": "b03455a5c989"
         }
       ]
     }
@@ -5338,7 +5747,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "63ddebbcd4b4"
         }
       ]
     },
@@ -5351,7 +5761,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "5a0cb7c5aef2"
         }
       ]
     },
@@ -5364,7 +5775,8 @@
           "breaking": false,
           "summary": "one of a few, as a radio group",
           "date": "2026-09-25",
-          "commit": "93eec94b92"
+          "commit": "93eec94b92",
+          "text": "ea56a861294c"
         }
       ]
     }
@@ -5379,7 +5791,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "7e2ceb719e7e"
         }
       ]
     },
@@ -5392,7 +5805,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "6bf226cc7de8"
         }
       ]
     },
@@ -5405,7 +5819,8 @@
           "breaking": false,
           "summary": "hold every surface over the page to its room on both axes",
           "date": "2026-10-24",
-          "commit": "d0436a7a18"
+          "commit": "d0436a7a18",
+          "text": "a0224da9fefa"
         }
       ]
     },
@@ -5418,7 +5833,8 @@
           "breaking": false,
           "summary": "one caption utility and the compact rail width",
           "date": "2026-09-25",
-          "commit": "88a3fee352"
+          "commit": "88a3fee352",
+          "text": "84f976657e77"
         }
       ]
     },
@@ -5431,7 +5847,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "995042d487e9"
         },
         {
           "type": "fix",
@@ -5439,7 +5856,8 @@
           "breaking": false,
           "summary": "let an icon keep the size it is given, across the set",
           "date": "2026-09-24",
-          "commit": "217b558e9d"
+          "commit": "217b558e9d",
+          "text": "b18e520a6ede"
         }
       ]
     },
@@ -5452,7 +5870,8 @@
           "breaking": true,
           "summary": "density as a property of a region",
           "date": "2026-09-19",
-          "commit": "849d783b01"
+          "commit": "849d783b01",
+          "text": "77028fa8d9bc"
         }
       ]
     },
@@ -5465,7 +5884,8 @@
           "breaking": false,
           "summary": "shade a popup instead of staining the page behind it",
           "date": "2026-09-18",
-          "commit": "9c7a96b331"
+          "commit": "9c7a96b331",
+          "text": "2faf027700f9"
         }
       ]
     },
@@ -5478,7 +5898,8 @@
           "breaking": false,
           "summary": "five defects a live run found, and none of the tests did",
           "date": "2026-09-02",
-          "commit": "863226c86f"
+          "commit": "863226c86f",
+          "text": "620133ccc525"
         }
       ]
     },
@@ -5491,7 +5912,8 @@
           "breaking": false,
           "summary": "Menu, ContextMenu, Select and Combobox",
           "date": "2026-08-31",
-          "commit": "243cc12f2e"
+          "commit": "243cc12f2e",
+          "text": "4e91665d65a8"
         }
       ]
     }
@@ -5506,7 +5928,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "53a8b432858b"
         }
       ]
     },
@@ -5519,7 +5942,8 @@
           "breaking": false,
           "summary": "SettingsScreen, LoginScreen and EmptyDashboardScreen",
           "date": "2026-10-11",
-          "commit": "319624041c"
+          "commit": "319624041c",
+          "text": "bc45255008ac"
         }
       ]
     }
@@ -5534,7 +5958,8 @@
           "breaking": false,
           "summary": "hold the select under its trigger, and Shift with Space",
           "date": "2026-12-11",
-          "commit": "8a11b15526"
+          "commit": "8a11b15526",
+          "text": "5adfdc5c149f"
         },
         {
           "type": "fix",
@@ -5542,7 +5967,8 @@
           "breaking": false,
           "summary": "read nothing from a keydown with no key",
           "date": "2026-12-11",
-          "commit": "ca5fb9f380"
+          "commit": "ca5fb9f380",
+          "text": "c26c0e5561ac"
         }
       ]
     },
@@ -5555,7 +5981,8 @@
           "breaking": false,
           "summary": "keep the names of the keys with the notation",
           "date": "2026-10-19",
-          "commit": "b03f814eb5"
+          "commit": "b03f814eb5",
+          "text": "92424cb876f1"
         }
       ]
     },
@@ -5568,7 +5995,8 @@
           "breaking": true,
           "summary": "one list of commands for keys, palette and sheet",
           "date": "2026-10-07",
-          "commit": "dd9a125dab"
+          "commit": "dd9a125dab",
+          "text": "56420402a588"
         }
       ]
     },
@@ -5581,7 +6009,8 @@
           "breaking": false,
           "summary": "CommandPalette, SearchField and the shortcut behind them",
           "date": "2026-09-01",
-          "commit": "81555615d3"
+          "commit": "81555615d3",
+          "text": "b9f951c8024e"
         }
       ]
     }
@@ -5596,7 +6025,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "55296fa7654c"
         }
       ]
     },
@@ -5609,7 +6039,8 @@
           "breaking": false,
           "summary": "a heading stands at the level the page gives it",
           "date": "2026-10-19",
-          "commit": "101c1831f1"
+          "commit": "101c1831f1",
+          "text": "eb13a6570a7b"
         }
       ]
     },
@@ -5622,7 +6053,8 @@
           "breaking": true,
           "summary": "one list of commands for keys, palette and sheet",
           "date": "2026-10-07",
-          "commit": "dd9a125dab"
+          "commit": "dd9a125dab",
+          "text": "5bbe3fe23372"
         }
       ]
     }
@@ -5637,7 +6069,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "3e5252bc2ba4"
         }
       ]
     },
@@ -5650,7 +6083,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "80f2bc880ceb"
         }
       ]
     },
@@ -5663,7 +6097,8 @@
           "breaking": false,
           "summary": "give every loop a rest of its own under reduced motion",
           "date": "2026-10-14",
-          "commit": "18511f0115"
+          "commit": "18511f0115",
+          "text": "59c2a446f31b"
         }
       ]
     },
@@ -5676,7 +6111,8 @@
           "breaking": false,
           "summary": "the screens between asking for data and showing it",
           "date": "2026-09-09",
-          "commit": "bc3f636934"
+          "commit": "bc3f636934",
+          "text": "5adc5f36e7c5"
         }
       ]
     }
@@ -5691,7 +6127,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "140b1f6ada6f"
         }
       ]
     },
@@ -5704,7 +6141,8 @@
           "breaking": false,
           "summary": "give every loop a rest of its own under reduced motion",
           "date": "2026-10-14",
-          "commit": "18511f0115"
+          "commit": "18511f0115",
+          "text": "0b9bda068b4e"
         }
       ]
     },
@@ -5717,7 +6155,8 @@
           "breaking": false,
           "summary": "a placeholder that measures the content instead of guessing it",
           "date": "2026-09-19",
-          "commit": "7d1b777713"
+          "commit": "7d1b777713",
+          "text": "0fd7e8b0c34e"
         }
       ]
     }
@@ -5732,7 +6171,8 @@
           "breaking": false,
           "summary": "drop the guards nothing can reach, and test the rest",
           "date": "2026-12-11",
-          "commit": "5382fcf7af"
+          "commit": "5382fcf7af",
+          "text": "80da029153ba"
         }
       ]
     },
@@ -5745,7 +6185,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "c17bb496e864"
         }
       ]
     },
@@ -5758,7 +6199,8 @@
           "breaking": false,
           "summary": "read the value in the product's words, on a 24px target",
           "date": "2026-11-13",
-          "commit": "4841076d9c"
+          "commit": "4841076d9c",
+          "text": "0cc80043a4c8"
         }
       ]
     },
@@ -5771,7 +6213,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "78cc21505a75"
         }
       ]
     },
@@ -5784,7 +6227,8 @@
           "breaking": false,
           "summary": "numbers, scales, and the two fields with no foundation",
           "date": "2026-09-02",
-          "commit": "ead7461190"
+          "commit": "ead7461190",
+          "text": "73db4bc5479e"
         }
       ]
     }
@@ -5799,7 +6243,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "336b0b034419"
         }
       ]
     },
@@ -5812,7 +6257,8 @@
           "breaking": true,
           "summary": "no-raw-button and no-arbitrary-scale",
           "date": "2026-09-25",
-          "commit": "ac7a11a9cc"
+          "commit": "ac7a11a9cc",
+          "text": "fd4d83774dfa"
         }
       ]
     },
@@ -5825,7 +6271,8 @@
           "breaking": false,
           "summary": "the shape of a history, beside the number it belongs to",
           "date": "2026-09-15",
-          "commit": "132bcbe2b7"
+          "commit": "132bcbe2b7",
+          "text": "e3916324ad2a"
         }
       ]
     }
@@ -5840,7 +6287,8 @@
           "breaking": false,
           "summary": "keep a filled button a box under forced colours",
           "date": "2026-12-30",
-          "commit": "bb66804fe2"
+          "commit": "bb66804fe2",
+          "text": "1549e432fd17"
         }
       ]
     },
@@ -5853,7 +6301,8 @@
           "breaking": false,
           "summary": "give every loop a rest of its own under reduced motion",
           "date": "2026-10-14",
-          "commit": "18511f0115"
+          "commit": "18511f0115",
+          "text": "8bda93d9928c"
         }
       ]
     },
@@ -5866,7 +6315,8 @@
           "breaking": false,
           "summary": "add the nine base primitives",
           "date": "2026-08-30",
-          "commit": "81a2fd944c"
+          "commit": "81a2fd944c",
+          "text": "320c240d059f"
         }
       ]
     }
@@ -5881,7 +6331,8 @@
           "breaking": false,
           "summary": "write the page's half of the splash when it is built",
           "date": "2026-12-30",
-          "commit": "1281c0a55a"
+          "commit": "1281c0a55a",
+          "text": "2c905cfbec85"
         }
       ]
     },
@@ -5894,7 +6345,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "82e903120429"
         }
       ]
     },
@@ -5907,7 +6359,8 @@
           "breaking": false,
           "summary": "draw the line's own scrollbars in Chromium again",
           "date": "2026-11-05",
-          "commit": "391fdda09c"
+          "commit": "391fdda09c",
+          "text": "9684c9ec2df7"
         }
       ]
     },
@@ -5920,7 +6373,8 @@
           "breaking": false,
           "summary": "let an icon keep the size it is given, across the set",
           "date": "2026-09-24",
-          "commit": "217b558e9d"
+          "commit": "217b558e9d",
+          "text": "e9f27228e26e"
         }
       ]
     },
@@ -5933,7 +6387,8 @@
           "breaking": false,
           "summary": "add the opening screen",
           "date": "2026-09-18",
-          "commit": "fad03eede1"
+          "commit": "fad03eede1",
+          "text": "5c3a23103fcc"
         }
       ]
     }
@@ -5948,7 +6403,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "ad793cd82a60"
         },
         {
           "type": "fix",
@@ -5956,7 +6412,8 @@
           "breaking": false,
           "summary": "draw the focus rings outline-none was hiding",
           "date": "2026-12-03",
-          "commit": "36b2bc29c9"
+          "commit": "36b2bc29c9",
+          "text": "3134f8226950"
         }
       ]
     },
@@ -5969,7 +6426,8 @@
           "breaking": false,
           "summary": "panes a person resizes, by pointer or keyboard",
           "date": "2026-09-23",
-          "commit": "0e3b4db274"
+          "commit": "0e3b4db274",
+          "text": "a88a1365c181"
         }
       ]
     }
@@ -5984,7 +6442,8 @@
           "breaking": false,
           "summary": "let the frame go on paper, and keep a panel or a chart on one sheet",
           "date": "2026-10-23",
-          "commit": "354d583983"
+          "commit": "354d583983",
+          "text": "2dd8a161a569"
         }
       ]
     },
@@ -5997,7 +6456,8 @@
           "breaking": true,
           "summary": "a judgement has to bring a mark, and the type says so",
           "date": "2026-09-19",
-          "commit": "ea09d669f3"
+          "commit": "ea09d669f3",
+          "text": "0f5290b96ac8"
         }
       ]
     },
@@ -6010,7 +6470,8 @@
           "breaking": false,
           "summary": "one figure, and what it is a figure of",
           "date": "2026-09-15",
-          "commit": "e6a9466233"
+          "commit": "e6a9466233",
+          "text": "276116506ecf"
         }
       ]
     }
@@ -6025,7 +6486,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "bce299e10f11"
         }
       ]
     },
@@ -6038,7 +6500,8 @@
           "breaking": false,
           "summary": "a condition that carries its word, not only its colour",
           "date": "2026-09-19",
-          "commit": "bdcae7f8aa"
+          "commit": "bdcae7f8aa",
+          "text": "580847b5b76a"
         }
       ]
     }
@@ -6053,7 +6516,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "2eaa07c13446"
         }
       ]
     },
@@ -6066,7 +6530,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "69f82ab3a7d5"
         }
       ]
     },
@@ -6079,7 +6544,8 @@
           "breaking": false,
           "summary": "progress through steps, and the form that walks them",
           "date": "2026-09-23",
-          "commit": "8c95cacef0"
+          "commit": "8c95cacef0",
+          "text": "2a66febb0522"
         }
       ]
     }
@@ -6094,7 +6560,8 @@
           "breaking": false,
           "summary": "dim a bare disabled checkbox, switch and radio",
           "date": "2026-12-11",
-          "commit": "e7debab356"
+          "commit": "e7debab356",
+          "text": "b56369f9154a"
         }
       ]
     },
@@ -6107,7 +6574,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "e8129ca6e748"
         }
       ]
     },
@@ -6120,7 +6588,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "58abec2a13de"
         }
       ]
     },
@@ -6133,7 +6602,8 @@
           "breaking": true,
           "summary": "no-raw-button and no-arbitrary-scale",
           "date": "2026-09-25",
-          "commit": "ac7a11a9cc"
+          "commit": "ac7a11a9cc",
+          "text": "794c2381be4c"
         }
       ]
     },
@@ -6146,7 +6616,8 @@
           "breaking": false,
           "summary": "a field, and the three ways of choosing",
           "date": "2026-09-02",
-          "commit": "7df746d61c"
+          "commit": "7df746d61c",
+          "text": "a02991365d6c"
         }
       ]
     }
@@ -6161,7 +6632,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "ccde95b145b5"
         }
       ]
     },
@@ -6174,7 +6646,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "d8be985128a6"
         }
       ]
     },
@@ -6187,7 +6660,8 @@
           "breaking": false,
           "summary": "keep the hairline under a sticky heading with it",
           "date": "2026-11-30",
-          "commit": "bf4d4aaa2d"
+          "commit": "bf4d4aaa2d",
+          "text": "e34499f26fb8"
         }
       ]
     },
@@ -6200,7 +6674,8 @@
           "breaking": false,
           "summary": "let the sort button take the case of its heading",
           "date": "2026-11-23",
-          "commit": "3e04b66858"
+          "commit": "3e04b66858",
+          "text": "25c34a5d3566"
         }
       ]
     },
@@ -6213,7 +6688,8 @@
           "breaking": false,
           "summary": "a sort button of its own, for a heading that holds more",
           "date": "2026-11-13",
-          "commit": "cd0b9e5a5c"
+          "commit": "cd0b9e5a5c",
+          "text": "9fd9d366e792"
         }
       ]
     },
@@ -6226,7 +6702,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "d7cd41ad6c6b"
         }
       ]
     },
@@ -6239,7 +6716,8 @@
           "breaking": false,
           "summary": "keep a sticky heading above the body",
           "date": "2026-10-19",
-          "commit": "14f3442123"
+          "commit": "14f3442123",
+          "text": "8e2aaff9b779"
         }
       ]
     },
@@ -6252,7 +6730,8 @@
           "breaking": true,
           "summary": "density as a property of a region",
           "date": "2026-09-19",
-          "commit": "849d783b01"
+          "commit": "849d783b01",
+          "text": "a192aaa86941"
         }
       ]
     },
@@ -6265,7 +6744,8 @@
           "breaking": false,
           "summary": "a table, its pages, and the two ways a cell is written",
           "date": "2026-09-09",
-          "commit": "32dc405cfa"
+          "commit": "32dc405cfa",
+          "text": "677b0affaeae"
         }
       ]
     }
@@ -6280,7 +6760,8 @@
           "breaking": false,
           "summary": "keep a module's description through shadcn add",
           "date": "2026-10-01",
-          "commit": "a2182f9dfb"
+          "commit": "a2182f9dfb",
+          "text": "a1be84a853d6"
         }
       ]
     },
@@ -6293,7 +6774,8 @@
           "breaking": true,
           "summary": "dates and numbers in the application's language",
           "date": "2026-09-23",
-          "commit": "9be5f95299"
+          "commit": "9be5f95299",
+          "text": "e80c63cbcbd4"
         }
       ]
     },
@@ -6306,7 +6788,8 @@
           "breaking": false,
           "summary": "a table, its pages, and the two ways a cell is written",
           "date": "2026-09-09",
-          "commit": "32dc405cfa"
+          "commit": "32dc405cfa",
+          "text": "6dacbe5e8718"
         }
       ]
     }
@@ -6321,7 +6804,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "61d01b15d936"
         },
         {
           "type": "fix",
@@ -6329,7 +6813,8 @@
           "breaking": false,
           "summary": "draw the focus rings outline-none was hiding",
           "date": "2026-12-03",
-          "commit": "36b2bc29c9"
+          "commit": "36b2bc29c9",
+          "text": "846e25e58a88"
         }
       ]
     },
@@ -6342,7 +6827,8 @@
           "breaking": true,
           "summary": "stand on the control rows and size the icon at every size",
           "date": "2026-09-24",
-          "commit": "71ce281a81"
+          "commit": "71ce281a81",
+          "text": "de742a75b65e"
         }
       ]
     },
@@ -6355,7 +6841,8 @@
           "breaking": false,
           "summary": "a window's open documents in its title bar",
           "date": "2026-09-23",
-          "commit": "f9f5ef296e"
+          "commit": "f9f5ef296e",
+          "text": "18d830c20b13"
         }
       ]
     }
@@ -6370,7 +6857,8 @@
           "breaking": false,
           "summary": "rows for icon buttons and for fields that grow",
           "date": "2026-12-30",
-          "commit": "5a586b0706"
+          "commit": "5a586b0706",
+          "text": "33df91acda5e"
         }
       ]
     },
@@ -6383,7 +6871,8 @@
           "breaking": false,
           "summary": "keep the tags of a disabled field from the keyboard",
           "date": "2026-12-11",
-          "commit": "9e0e6b142b"
+          "commit": "9e0e6b142b",
+          "text": "de2cedbed3db"
         }
       ]
     },
@@ -6396,7 +6885,8 @@
           "breaking": false,
           "summary": "draw a field's focus ring inside its box",
           "date": "2026-11-23",
-          "commit": "901655dcb0"
+          "commit": "901655dcb0",
+          "text": "2e6505fbe3b0"
         }
       ]
     },
@@ -6409,7 +6899,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "e43791751e3f"
         }
       ]
     },
@@ -6422,7 +6913,8 @@
           "breaking": false,
           "summary": "set typed text at 16px under a finger",
           "date": "2026-10-11",
-          "commit": "967db1d927"
+          "commit": "967db1d927",
+          "text": "bc4fc1919ca3"
         }
       ]
     },
@@ -6435,7 +6927,8 @@
           "breaking": false,
           "summary": "five components for the harder half of a form",
           "date": "2026-09-03",
-          "commit": "cfb317aafd"
+          "commit": "cfb317aafd",
+          "text": "2fd017193d53"
         }
       ]
     }
@@ -6450,7 +6943,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "0af7fc63b285"
         }
       ]
     },
@@ -6463,7 +6957,8 @@
           "breaking": false,
           "summary": "add the nine base primitives",
           "date": "2026-08-30",
-          "commit": "81a2fd944c"
+          "commit": "81a2fd944c",
+          "text": "de575f4e0d40"
         }
       ]
     }
@@ -6478,7 +6973,8 @@
           "breaking": false,
           "summary": "rows for icon buttons and for fields that grow",
           "date": "2026-12-30",
-          "commit": "5a586b0706"
+          "commit": "5a586b0706",
+          "text": "f966bb91c045"
         },
         {
           "type": "feat",
@@ -6486,7 +6982,8 @@
           "breaking": false,
           "summary": "one surface for what floats over content",
           "date": "2026-12-30",
-          "commit": "bb36c603ec"
+          "commit": "bb36c603ec",
+          "text": "95078e737dfb"
         },
         {
           "type": "fix",
@@ -6494,7 +6991,8 @@
           "breaking": false,
           "summary": "fill a mark with the system's ink under forced colours",
           "date": "2026-12-30",
-          "commit": "1195386177"
+          "commit": "1195386177",
+          "text": "66be35ec8c03"
         },
         {
           "type": "fix",
@@ -6502,7 +7000,8 @@
           "breaking": false,
           "summary": "carry every rule Base UI writes for itself",
           "date": "2026-12-30",
-          "commit": "38999823a2"
+          "commit": "38999823a2",
+          "text": "55ab25df6178"
         }
       ]
     },
@@ -6515,7 +7014,8 @@
           "breaking": false,
           "summary": "an edge held to 3:1, and four utilities for forced colours",
           "date": "2026-12-03",
-          "commit": "c36073bd73"
+          "commit": "c36073bd73",
+          "text": "1633a8f54f78"
         }
       ]
     },
@@ -6528,7 +7028,8 @@
           "breaking": true,
           "summary": "clear Tailwind's own weights and shadows",
           "date": "2026-11-13",
-          "commit": "61fa72a7c7"
+          "commit": "61fa72a7c7",
+          "text": "d4037fe4ec30"
         }
       ]
     },
@@ -6541,7 +7042,8 @@
           "breaking": false,
           "summary": "let the engine's own overlay bar through",
           "date": "2026-11-05",
-          "commit": "5ba9973978"
+          "commit": "5ba9973978",
+          "text": "6b7137ab4b9a"
         }
       ]
     },
@@ -6554,7 +7056,8 @@
           "breaking": false,
           "summary": "a way to rename a name without a major",
           "date": "2026-11-05",
-          "commit": "cefb01f9a0"
+          "commit": "cefb01f9a0",
+          "text": "6f4220706f03"
         },
         {
           "type": "fix",
@@ -6562,7 +7065,8 @@
           "breaking": false,
           "summary": "draw the line's own scrollbars in Chromium again",
           "date": "2026-11-05",
-          "commit": "391fdda09c"
+          "commit": "391fdda09c",
+          "text": "407101edeeb2"
         }
       ]
     },
@@ -6575,7 +7079,8 @@
           "breaking": false,
           "summary": "hold every ink to its floor on every ground, for every product",
           "date": "2026-10-23",
-          "commit": "114a3fad77"
+          "commit": "114a3fad77",
+          "text": "12f1c446b3b2"
         }
       ]
     },
@@ -6588,7 +7093,8 @@
           "breaking": false,
           "summary": "make the duration steps classes, and the default a step",
           "date": "2026-10-14",
-          "commit": "a0e9cc56b8"
+          "commit": "a0e9cc56b8",
+          "text": "7ea033ba7eb6"
         }
       ]
     },
@@ -6601,7 +7107,8 @@
           "breaking": false,
           "summary": "a column that never scrolls, panes, and a list beside its detail",
           "date": "2026-10-11",
-          "commit": "32e8d6dc63"
+          "commit": "32e8d6dc63",
+          "text": "20e08f4ff7da"
         }
       ]
     },
@@ -6614,7 +7121,8 @@
           "breaking": false,
           "summary": "set the caption in dim, which passes AA at 10px",
           "date": "2026-10-07",
-          "commit": "7001054703"
+          "commit": "7001054703",
+          "text": "e3ddce8487e4"
         }
       ]
     },
@@ -6627,7 +7135,8 @@
           "breaking": false,
           "summary": "one caption utility and the compact rail width",
           "date": "2026-09-25",
-          "commit": "88a3fee352"
+          "commit": "88a3fee352",
+          "text": "5b50c33afcce"
         }
       ]
     },
@@ -6640,7 +7149,8 @@
           "breaking": false,
           "summary": "inherit the body's line height as a ratio, not a length",
           "date": "2026-09-24",
-          "commit": "7a94feb9e4"
+          "commit": "7a94feb9e4",
+          "text": "0fc6145faf50"
         },
         {
           "type": "feat",
@@ -6648,7 +7158,8 @@
           "breaking": false,
           "summary": "set the page in the base step and lighten lucide's line",
           "date": "2026-09-24",
-          "commit": "6ca827cd16"
+          "commit": "6ca827cd16",
+          "text": "30954b4bd9cc"
         }
       ]
     },
@@ -6661,7 +7172,8 @@
           "breaking": false,
           "summary": "name the window's own chrome, so four products stop guessing",
           "date": "2026-09-20",
-          "commit": "afc3ac0177"
+          "commit": "afc3ac0177",
+          "text": "db6b43caf83c"
         }
       ]
     },
@@ -6674,7 +7186,8 @@
           "breaking": false,
           "summary": "a floor for pointer targets, and a way to reach it",
           "date": "2026-09-19",
-          "commit": "2d397f5ff2"
+          "commit": "2d397f5ff2",
+          "text": "a85e545133c1"
         }
       ]
     },
@@ -6687,7 +7200,8 @@
           "breaking": false,
           "summary": "shade a popup instead of staining the page behind it",
           "date": "2026-09-18",
-          "commit": "9c7a96b331"
+          "commit": "9c7a96b331",
+          "text": "7a7377f35d4d"
         }
       ]
     },
@@ -6700,7 +7214,8 @@
           "breaking": false,
           "summary": "measure syntax contrast against the surface the browser draws",
           "date": "2026-09-17",
-          "commit": "fbd3d2396c"
+          "commit": "fbd3d2396c",
+          "text": "9a31e8e55fa8"
         },
         {
           "type": "feat",
@@ -6708,7 +7223,8 @@
           "breaking": false,
           "summary": "markdown through one stylesheet, and code whose colours are yours",
           "date": "2026-09-17",
-          "commit": "5f27eb8428"
+          "commit": "5f27eb8428",
+          "text": "c76685ebf8c8"
         }
       ]
     },
@@ -6721,7 +7237,8 @@
           "breaking": false,
           "summary": "a year of days, where a cell has four meanings",
           "date": "2026-09-15",
-          "commit": "5254004ef2"
+          "commit": "5254004ef2",
+          "text": "41e110fd356d"
         },
         {
           "type": "feat",
@@ -6729,7 +7246,8 @@
           "breaking": false,
           "summary": "the colours a chart is drawn in, and the gate that holds them",
           "date": "2026-09-15",
-          "commit": "d74dc240e3"
+          "commit": "d74dc240e3",
+          "text": "00632ff09019"
         }
       ]
     },
@@ -6742,7 +7260,8 @@
           "breaking": false,
           "summary": "keep the scrollbar thumb catchable, and gate the rules",
           "date": "2026-09-04",
-          "commit": "584d4ce57d"
+          "commit": "584d4ce57d",
+          "text": "d12817659878"
         }
       ]
     },
@@ -6755,7 +7274,8 @@
           "breaking": false,
           "summary": "let a component turn off the focus ring, and dress the palette",
           "date": "2026-09-02",
-          "commit": "073966999c"
+          "commit": "073966999c",
+          "text": "a15d8c5a382e"
         }
       ]
     },
@@ -6768,7 +7288,8 @@
           "breaking": false,
           "summary": "the light surfaces were twelve times denser than intended",
           "date": "2026-09-01",
-          "commit": "1bcee917a0"
+          "commit": "1bcee917a0",
+          "text": "9c0fc02b6e5d"
         }
       ]
     },
@@ -6781,7 +7302,8 @@
           "breaking": false,
           "summary": "give every status fill a legible partner",
           "date": "2026-08-31",
-          "commit": "8f1f897468"
+          "commit": "8f1f897468",
+          "text": "7c5894759bd2"
         }
       ]
     },
@@ -6794,7 +7316,8 @@
           "breaking": false,
           "summary": "add the radius, type, motion, elevation and layer scales",
           "date": "2026-08-29",
-          "commit": "8688579a8c"
+          "commit": "8688579a8c",
+          "text": "0e5f11cfc2c3"
         }
       ]
     },
@@ -6807,7 +7330,8 @@
           "breaking": false,
           "summary": "make the accent legible for every colour in the line",
           "date": "2026-08-29",
-          "commit": "baa5733361"
+          "commit": "baa5733361",
+          "text": "07f3c4c70cd2"
         },
         {
           "type": "feat",
@@ -6815,7 +7339,8 @@
           "breaking": false,
           "summary": "add the token vocabulary in dark and light themes",
           "date": "2026-08-29",
-          "commit": "2820332b14"
+          "commit": "2820332b14",
+          "text": "aa129918c4b3"
         }
       ]
     }
@@ -6830,7 +7355,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "68e9c6b62f34"
         }
       ]
     },
@@ -6843,7 +7369,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "94cb34732779"
         }
       ]
     },
@@ -6856,7 +7383,8 @@
           "breaking": false,
           "summary": "draw only promised inks on fills",
           "date": "2026-10-23",
-          "commit": "6ccd89f459"
+          "commit": "6ccd89f459",
+          "text": "527b2bc76f02"
         }
       ]
     },
@@ -6869,7 +7397,8 @@
           "breaking": false,
           "summary": "preview the mark under the pointer and say the threshold",
           "date": "2026-09-25",
-          "commit": "479c4bf76e"
+          "commit": "479c4bf76e",
+          "text": "77c45a2ba24e"
         }
       ]
     },
@@ -6882,7 +7411,8 @@
           "breaking": false,
           "summary": "measure in steps, and name the step that was missing",
           "date": "2026-09-19",
-          "commit": "8dd8a2859e"
+          "commit": "8dd8a2859e",
+          "text": "274262d3c87c"
         }
       ]
     },
@@ -6895,7 +7425,8 @@
           "breaking": false,
           "summary": "the band, the road to the next one, and one axis of the score",
           "date": "2026-09-19",
-          "commit": "eef43e141b"
+          "commit": "eef43e141b",
+          "text": "d0d4a86c8661"
         }
       ]
     }
@@ -6910,7 +7441,8 @@
           "breaking": false,
           "summary": "leave a default action's type to Base UI, and test the rest",
           "date": "2026-12-03",
-          "commit": "e941c39465"
+          "commit": "e941c39465",
+          "text": "65ce10ac87cd"
         },
         {
           "type": "feat",
@@ -6918,7 +7450,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "c73ada6ca34f"
         }
       ]
     },
@@ -6931,7 +7464,8 @@
           "breaking": false,
           "summary": "an action over the picture, beside the tile",
           "date": "2026-11-23",
-          "commit": "75022cc24a"
+          "commit": "75022cc24a",
+          "text": "2b5c2cd6da57"
         }
       ]
     },
@@ -6944,7 +7478,8 @@
           "breaking": false,
           "summary": "a tile pressed whole",
           "date": "2026-11-13",
-          "commit": "8abedc29b5"
+          "commit": "8abedc29b5",
+          "text": "727445f1ae6c"
         }
       ]
     }
@@ -6959,7 +7494,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "8bf7a55aea18"
         }
       ]
     },
@@ -6972,7 +7508,8 @@
           "breaking": true,
           "summary": "dates and numbers in the application's language",
           "date": "2026-09-23",
-          "commit": "9be5f95299"
+          "commit": "9be5f95299",
+          "text": "e64ffb5c85c5"
         }
       ]
     },
@@ -6985,7 +7522,8 @@
           "breaking": true,
           "summary": "density as a property of a region",
           "date": "2026-09-19",
-          "commit": "849d783b01"
+          "commit": "849d783b01",
+          "text": "a5b33818cda1"
         }
       ]
     },
@@ -6998,7 +7536,8 @@
           "breaking": false,
           "summary": "dates, on Intl rather than on a date library",
           "date": "2026-09-02",
-          "commit": "5ec8403592"
+          "commit": "5ec8403592",
+          "text": "e490350f9d96"
         }
       ]
     }
@@ -7013,7 +7552,8 @@
           "breaking": false,
           "summary": "stand the rail after the text with side=\"end\"",
           "date": "2026-12-11",
-          "commit": "01760359b0"
+          "commit": "01760359b0",
+          "text": "bb0232bd067b"
         }
       ]
     },
@@ -7026,7 +7566,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "75cb80f87b3a"
         }
       ]
     },
@@ -7039,7 +7580,8 @@
           "breaking": false,
           "summary": "draw only promised inks on fills",
           "date": "2026-10-23",
-          "commit": "6ccd89f459"
+          "commit": "6ccd89f459",
+          "text": "016e952319ad"
         }
       ]
     },
@@ -7052,7 +7594,8 @@
           "breaking": true,
           "summary": "no-raw-button and no-arbitrary-scale",
           "date": "2026-09-25",
-          "commit": "ac7a11a9cc"
+          "commit": "ac7a11a9cc",
+          "text": "5dbaac87fa0d"
         }
       ]
     },
@@ -7065,7 +7608,8 @@
           "breaking": false,
           "summary": "a history whose rail stops where the history does",
           "date": "2026-09-19",
-          "commit": "70c69228da"
+          "commit": "70c69228da",
+          "text": "f9ced0354435"
         }
       ]
     }
@@ -7080,7 +7624,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "aa4bc9cb3de6"
         }
       ]
     },
@@ -7093,7 +7638,8 @@
           "breaking": false,
           "summary": "say state on the element, and measure the palette's anchor apart",
           "date": "2026-10-25",
-          "commit": "8d9b4e1183"
+          "commit": "8d9b4e1183",
+          "text": "b85b4d0026c5"
         },
         {
           "type": "fix",
@@ -7101,7 +7647,8 @@
           "breaking": false,
           "summary": "hold every surface over the page to its room on both axes",
           "date": "2026-10-24",
-          "commit": "d0436a7a18"
+          "commit": "d0436a7a18",
+          "text": "d7c4450b10b6"
         }
       ]
     },
@@ -7114,7 +7661,8 @@
           "breaking": false,
           "summary": "let the frame go on paper, and keep a panel or a chart on one sheet",
           "date": "2026-10-23",
-          "commit": "354d583983"
+          "commit": "354d583983",
+          "text": "c72f4ef4295e"
         }
       ]
     },
@@ -7127,7 +7675,8 @@
           "breaking": false,
           "summary": "shade a popup instead of staining the page behind it",
           "date": "2026-09-18",
-          "commit": "9c7a96b331"
+          "commit": "9c7a96b331",
+          "text": "49eb87b14b0e"
         }
       ]
     },
@@ -7140,7 +7689,8 @@
           "breaking": false,
           "summary": "Toast, Alert and Banner",
           "date": "2026-09-01",
-          "commit": "84012111d5"
+          "commit": "84012111d5",
+          "text": "1255abd777b0"
         }
       ]
     }
@@ -7155,7 +7705,8 @@
           "breaking": false,
           "summary": "hold the tooltip's width to its room",
           "date": "2026-10-24",
-          "commit": "3f1d375178"
+          "commit": "3f1d375178",
+          "text": "e06b306fe10f"
         },
         {
           "type": "fix",
@@ -7163,7 +7714,8 @@
           "breaking": false,
           "summary": "hold every surface over the page to its room on both axes",
           "date": "2026-10-24",
-          "commit": "d0436a7a18"
+          "commit": "d0436a7a18",
+          "text": "f6741f6d4a21"
         }
       ]
     },
@@ -7176,7 +7728,8 @@
           "breaking": true,
           "summary": "no-raw-button and no-arbitrary-scale",
           "date": "2026-09-25",
-          "commit": "ac7a11a9cc"
+          "commit": "ac7a11a9cc",
+          "text": "b827378c8c83"
         }
       ]
     },
@@ -7189,7 +7742,8 @@
           "breaking": true,
           "summary": "a layer for popups inside overlays, a body that scrolls alone",
           "date": "2026-09-24",
-          "commit": "5244cfdd83"
+          "commit": "5244cfdd83",
+          "text": "4120c67f805e"
         }
       ]
     },
@@ -7202,7 +7756,8 @@
           "breaking": false,
           "summary": "measure in steps, and name the step that was missing",
           "date": "2026-09-19",
-          "commit": "8dd8a2859e"
+          "commit": "8dd8a2859e",
+          "text": "35aed1b20e7e"
         }
       ]
     },
@@ -7215,7 +7770,8 @@
           "breaking": false,
           "summary": "shade a popup instead of staining the page behind it",
           "date": "2026-09-18",
-          "commit": "9c7a96b331"
+          "commit": "9c7a96b331",
+          "text": "4fd8525e3809"
         }
       ]
     },
@@ -7228,7 +7784,8 @@
           "breaking": false,
           "summary": "five defects a live run found, and none of the tests did",
           "date": "2026-09-02",
-          "commit": "863226c86f"
+          "commit": "863226c86f",
+          "text": "290764db5bce"
         }
       ]
     },
@@ -7241,7 +7798,8 @@
           "breaking": false,
           "summary": "Dialog, ConfirmDialog, Drawer, Popover, PreviewCard, Tooltip",
           "date": "2026-08-31",
-          "commit": "5dc3c06918"
+          "commit": "5dc3c06918",
+          "text": "96eb9d9abf00"
         }
       ]
     }
@@ -7256,7 +7814,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "26b31fcaf9a1"
         }
       ]
     },
@@ -7269,7 +7828,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "02b586862c81"
         }
       ]
     },
@@ -7282,7 +7842,8 @@
           "breaking": true,
           "summary": "no-raw-button and no-arbitrary-scale",
           "date": "2026-09-25",
-          "commit": "ac7a11a9cc"
+          "commit": "ac7a11a9cc",
+          "text": "d57ee6b4e5a5"
         }
       ]
     },
@@ -7295,7 +7856,8 @@
           "breaking": false,
           "summary": "measure in steps, and name the step that was missing",
           "date": "2026-09-19",
-          "commit": "8dd8a2859e"
+          "commit": "8dd8a2859e",
+          "text": "3abcb84ad977"
         }
       ]
     },
@@ -7308,7 +7870,8 @@
           "breaking": false,
           "summary": "a bar divided into stretches, with something standing along it",
           "date": "2026-09-15",
-          "commit": "cd912265b3"
+          "commit": "cd912265b3",
+          "text": "5631cf8ad593"
         }
       ]
     }
@@ -7323,7 +7886,8 @@
           "breaking": false,
           "summary": "keep a module's description through shadcn add",
           "date": "2026-10-01",
-          "commit": "a2182f9dfb"
+          "commit": "a2182f9dfb",
+          "text": "275acad741be"
         }
       ]
     },
@@ -7336,7 +7900,8 @@
           "breaking": false,
           "summary": "a bar divided into stretches, with something standing along it",
           "date": "2026-09-15",
-          "commit": "cd912265b3"
+          "commit": "cd912265b3",
+          "text": "e5079dc9575d"
         }
       ]
     }
@@ -7351,7 +7916,8 @@
           "breaking": false,
           "summary": "window a tree of tens of thousands, with a meta slot",
           "date": "2026-11-13",
-          "commit": "d52d413504"
+          "commit": "d52d413504",
+          "text": "58dc98c4c91f"
         },
         {
           "type": "fix",
@@ -7359,7 +7925,8 @@
           "breaking": false,
           "summary": "walk a tree with a stack of its own",
           "date": "2026-11-13",
-          "commit": "ea90c92c83"
+          "commit": "ea90c92c83",
+          "text": "426185f4d90f"
         }
       ]
     },
@@ -7372,7 +7939,8 @@
           "breaking": false,
           "summary": "a long list, a deep one, and the facts beside them",
           "date": "2026-09-09",
-          "commit": "4cbd42ec00"
+          "commit": "4cbd42ec00",
+          "text": "68281e6c889a"
         }
       ]
     }
@@ -7387,7 +7955,8 @@
           "breaking": false,
           "summary": "show a chosen row and a drop zone in forced colours",
           "date": "2026-12-11",
-          "commit": "3c44976346"
+          "commit": "3c44976346",
+          "text": "8b005853b026"
         }
       ]
     },
@@ -7400,7 +7969,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "3a1288d9912f"
         }
       ]
     },
@@ -7413,7 +7983,8 @@
           "breaking": false,
           "summary": "window a tree of tens of thousands, with a meta slot",
           "date": "2026-11-13",
-          "commit": "d52d413504"
+          "commit": "d52d413504",
+          "text": "822ac59c2304"
         }
       ]
     },
@@ -7426,7 +7997,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "1bb108fc6125"
         }
       ]
     },
@@ -7439,7 +8011,8 @@
           "breaking": false,
           "summary": "a long list, a deep one, and the facts beside them",
           "date": "2026-09-09",
-          "commit": "4cbd42ec00"
+          "commit": "4cbd42ec00",
+          "text": "f2ca907013ea"
         }
       ]
     }
@@ -7454,7 +8027,8 @@
           "breaking": false,
           "summary": "add the nine base primitives",
           "date": "2026-08-30",
-          "commit": "81a2fd944c"
+          "commit": "81a2fd944c",
+          "text": "1a0fea4abe43"
         }
       ]
     }
@@ -7469,7 +8043,8 @@
           "breaking": false,
           "summary": "the update screen - status, notes, dialog, channel",
           "date": "2026-12-30",
-          "commit": "e6e0de2b8c"
+          "commit": "e6e0de2b8c",
+          "text": "cc944bea6d7a"
         }
       ]
     }
@@ -7484,7 +8059,8 @@
           "breaking": false,
           "summary": "the update screen - status, notes, dialog, channel",
           "date": "2026-12-30",
-          "commit": "e6e0de2b8c"
+          "commit": "e6e0de2b8c",
+          "text": "2232275c1826"
         }
       ]
     }
@@ -7499,7 +8075,8 @@
           "breaking": false,
           "summary": "the update screen - status, notes, dialog, channel",
           "date": "2026-12-30",
-          "commit": "e6e0de2b8c"
+          "commit": "e6e0de2b8c",
+          "text": "4cbdb6174d80"
         }
       ]
     }
@@ -7514,7 +8091,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "13901d88a3e0"
         }
       ]
     },
@@ -7527,7 +8105,8 @@
           "breaking": false,
           "summary": "keep every mark, state and edge in a contrast theme",
           "date": "2026-12-03",
-          "commit": "4b4d23036d"
+          "commit": "4b4d23036d",
+          "text": "6eabc27d6b05"
         }
       ]
     },
@@ -7540,7 +8119,8 @@
           "breaking": false,
           "summary": "bring a row chosen from outside into view",
           "date": "2026-11-13",
-          "commit": "70ceaeffb6"
+          "commit": "70ceaeffb6",
+          "text": "ced34eb2dab4"
         },
         {
           "type": "feat",
@@ -7548,7 +8128,8 @@
           "breaking": false,
           "summary": "rows in columns, a hundred thousand, with one chosen",
           "date": "2026-11-13",
-          "commit": "dc73d4f2cf"
+          "commit": "dc73d4f2cf",
+          "text": "5e0800de38de"
         }
       ]
     }
@@ -7563,7 +8144,8 @@
           "breaking": false,
           "summary": "scroll the set's own boxes under the overlay bar",
           "date": "2026-12-08",
-          "commit": "0bdbd323be"
+          "commit": "0bdbd323be",
+          "text": "9873ea799325"
         }
       ]
     },
@@ -7576,7 +8158,8 @@
           "breaking": false,
           "summary": "window a tree of tens of thousands, with a meta slot",
           "date": "2026-11-13",
-          "commit": "d52d413504"
+          "commit": "d52d413504",
+          "text": "5246c0f0b700"
         }
       ]
     },
@@ -7589,7 +8172,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "749b951be50a"
         }
       ]
     },
@@ -7602,7 +8186,8 @@
           "breaking": false,
           "summary": "a long list, a deep one, and the facts beside them",
           "date": "2026-09-09",
-          "commit": "4cbd42ec00"
+          "commit": "4cbd42ec00",
+          "text": "f51e3aea3376"
         }
       ]
     }
@@ -7617,7 +8202,8 @@
           "breaking": false,
           "summary": "a drop from the desktop on any part of the screen",
           "date": "2026-12-30",
-          "commit": "9fcc7414f5"
+          "commit": "9fcc7414f5",
+          "text": "7fc49ebd0239"
         }
       ]
     },
@@ -7630,7 +8216,8 @@
           "breaking": false,
           "summary": "take drops from a Tauri window, through window-drop",
           "date": "2026-11-30",
-          "commit": "6cdf97ff5d"
+          "commit": "6cdf97ff5d",
+          "text": "8677187df3cf"
         }
       ]
     }
@@ -7645,7 +8232,8 @@
           "breaking": false,
           "summary": "let the frame go on paper, and keep a panel or a chart on one sheet",
           "date": "2026-10-23",
-          "commit": "354d583983"
+          "commit": "354d583983",
+          "text": "95a916b6fd08"
         }
       ]
     },
@@ -7658,7 +8246,8 @@
           "breaking": false,
           "summary": "a collapsed rail, a centred title bar, described sections",
           "date": "2026-09-25",
-          "commit": "b91b8d6f3c"
+          "commit": "b91b8d6f3c",
+          "text": "5ecca9dba4af"
         }
       ]
     },
@@ -7671,7 +8260,8 @@
           "breaking": false,
           "summary": "a window's open documents in its title bar",
           "date": "2026-09-23",
-          "commit": "f9f5ef296e"
+          "commit": "f9f5ef296e",
+          "text": "95895bc61872"
         }
       ]
     },
@@ -7684,7 +8274,8 @@
           "breaking": false,
           "summary": "name the window's own chrome, so four products stop guessing",
           "date": "2026-09-20",
-          "commit": "afc3ac0177"
+          "commit": "afc3ac0177",
+          "text": "fa898c00405f"
         }
       ]
     },
@@ -7697,7 +8288,8 @@
           "breaking": false,
           "summary": "add the frameless window's own chrome",
           "date": "2026-09-18",
-          "commit": "0eee2528dd"
+          "commit": "0eee2528dd",
+          "text": "800a50b10c98"
         }
       ]
     }
@@ -7712,7 +8304,8 @@
           "breaking": false,
           "summary": "read every props table from the component's types",
           "date": "2026-10-30",
-          "commit": "ee3b159628"
+          "commit": "ee3b159628",
+          "text": "8af6114338ee"
         }
       ]
     },
@@ -7725,7 +8318,8 @@
           "breaking": false,
           "summary": "a heading stands at the level the page gives it",
           "date": "2026-10-19",
-          "commit": "101c1831f1"
+          "commit": "101c1831f1",
+          "text": "3e979028af32"
         }
       ]
     },
@@ -7738,7 +8332,8 @@
           "breaking": false,
           "summary": "progress through steps, and the form that walks them",
           "date": "2026-09-23",
-          "commit": "8c95cacef0"
+          "commit": "8c95cacef0",
+          "text": "6a6683ea5c43"
         }
       ]
     }

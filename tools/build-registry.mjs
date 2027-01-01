@@ -652,9 +652,10 @@ writeFileSync(resolve(root, 'packages/dowel/dist/registry.json'), catalogue)
  * file, and how - for the reader asking why a copy differs from the registry
  * it was upgraded to. Copied rather than computed: it is git's, and the
  * checkout that publishes has no history (`tools/build-history.mjs`). */
-writeFileSync(
-  resolve(root, 'packages/dowel/dist/history.json'),
-  readFileSync(resolve(root, 'registry/history.json'), 'utf8').replace(/\r\n/g, '\n'),
-)
+const history = readFileSync(resolve(root, 'registry/history.json'), 'utf8').replace(/\r\n/g, '\n')
+writeFileSync(resolve(root, 'packages/dowel/dist/history.json'), history)
+/* And on the site, for `dowel outdated`: what the releases after the installed
+ * one changed is the one thing the installed package cannot know. */
+writeFileSync(resolve(outDir, 'history.json'), history)
 
 console.log(`registry: ${items.length} items, ${snapshotKept ? `${snapshot} snapshot kept` : `plus the ${snapshot} snapshot`}`)

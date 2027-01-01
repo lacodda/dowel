@@ -11,7 +11,15 @@ import { LIMIT, readInputs, screensSection } from '../tools/release-notes.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 
-const change = (type: string) => ({ type, scope: null, breaking: false, summary: 'x', date: '2026-10-11', commit: 'abc' })
+const change = (type: string) => ({
+  type,
+  scope: null,
+  breaking: false,
+  summary: 'x',
+  date: '2026-10-11',
+  commit: 'abc',
+  text: '5626abf0f72e',
+})
 
 const HISTORY: History = {
   button: [

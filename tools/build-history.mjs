@@ -18,7 +18,17 @@
  * Commits after the last tag belong to the version in the manifest once it
  * has been raised past that tag - the moment a release is being prepared -
  * and to nothing before that, so the file does not change with every commit
- * in between. The result is committed (`registry/history.json`) and held to
+ * in between.
+ *
+ * Each change carries `text` as well: the id git gives the file as that
+ * change left it. A registry component reaches a product word for word, so
+ * the id of a product's copy says when it was taken, and a copy whose id is in
+ * the list was never edited - which is what `dowel update` and `dowel diff`
+ * ask of it. It is every change and not every release because the site serves
+ * the registry as it stands between releases, and a copy taken then is still
+ * nobody's edit.
+ *
+ * The result is committed (`registry/history.json`) and held to
  * git by `tests/history.test.ts`; the package build copies it rather than
  * computing it, because the publishing checkout has no history to read.
  *
@@ -31,6 +41,9 @@ import { fileURLToPath } from 'node:url'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const defaultRoot = resolve(here, '..')
+
+/** How much of a text's id is kept: 48 bits, for a few thousand texts. */
+export const TEXT_ID = 12
 
 /** The item a changed path belongs to, or null for a path no item ships. */
 export function itemOf(path) {
@@ -70,7 +83,7 @@ function currentItems(root) {
 
 /**
  * The history, as `{ [item]: [{ version, changes: [{ type, scope,
- * breaking, summary, date, commit }] }] }`, newest version first.
+ * breaking, summary, date, commit, text }] }] }`, newest first throughout.
  *
  * Throws on a shallow clone rather than answering from the part of history
  * it can see: a history read from one commit says every item was born today.
@@ -117,15 +130,22 @@ export function buildHistory(root = defaultRoot, { exact = false } = {}) {
     git('log', '--no-merges', '--format=%H', '--grep=BREAKING CHANGE', 'HEAD').split('\n').filter(Boolean),
   )
 
-  /** The commits of a `git log` that names its files, as `{ hash, date, subject, paths }`. */
+  /** The commits of a `git log --raw`, as `{ hash, date, subject, files }`:
+   * each file by its path and the id of the text the commit left it with. */
   const commitsOf = (log) =>
     log
       .split('\0')
       .filter((chunk) => chunk.trim() !== '')
       .map((entry) => {
-        const [header, ...paths] = entry.split('\n')
+        const [header, ...lines] = entry.split('\n')
         const [hash, date, subject] = header.split('\t')
-        return { hash, date, subject, paths: paths.map((path) => path.trim()).filter(Boolean) }
+        const files = lines
+          .filter((line) => line.startsWith(':'))
+          .map((line) => {
+            const [meta, path] = line.split('\t')
+            return { path, text: meta.split(' ')[3] }
+          })
+        return { hash, date, subject, files }
       })
 
   /*
@@ -159,8 +179,10 @@ export function buildHistory(root = defaultRoot, { exact = false } = {}) {
     }
   }
 
-  const log = git('log', '--no-merges', '--format=%x00%H%x09%cs%x09%s', '--name-only', 'HEAD', '--', ...watched)
-  for (const { hash, date, subject, paths } of commitsOf(log)) {
+  const log = git(
+    'log', '--no-merges', '--format=%x00%H%x09%cs%x09%s', '--raw', '--no-abbrev', '--no-renames', 'HEAD', '--', ...watched,
+  )
+  for (const { hash, date, subject, files } of commitsOf(log)) {
     const version = released.get(hash)
     // After the last tag, with the manifest not yet raised: no release yet.
     if (version === undefined) continue
@@ -173,15 +195,21 @@ export function buildHistory(root = defaultRoot, { exact = false } = {}) {
       date,
       commit: hash.slice(0, 10),
     }
-    const touched = new Set(paths.map((path) => itemOf(path)).filter((name) => name !== null && items.has(name)))
-    for (const name of touched) {
+    const touched = new Map()
+    for (const { path, text } of files) {
+      const name = itemOf(path)
+      // A file moved between directories is taken out of one and put into the
+      // other: the text is the one it was put in with.
+      if (name !== null && items.has(name) && !/^0+$/.test(text)) touched.set(name, text)
+    }
+    for (const [name, text] of touched) {
       history[name] ??= []
       let release = history[name].find((entry) => entry.version === version)
       if (!release) {
         release = { version, changes: [] }
         history[name].push(release)
       }
-      release.changes.push(change)
+      release.changes.push({ ...change, text: text.slice(0, TEXT_ID) })
     }
   }
 

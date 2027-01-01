@@ -1,7 +1,8 @@
+import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { buildHistory, itemOf, parseSubject, serialize } from '../tools/build-history.mjs'
+import { TEXT_ID, buildHistory, itemOf, parseSubject, serialize } from '../tools/build-history.mjs'
 
 /*
  * The history of each item is git's, and the committed file has to say what
@@ -31,6 +32,27 @@ describe('the history', () => {
     // in the history would force. Both answer here, and must agree.
     expect(buildHistory(root)).toEqual(buildHistory(root, { exact: true }))
   }, 30_000)
+
+  it('says each text by the id git gives it', () => {
+    // What `dowel update` asks of a copy: the registry serves the file word
+    // for word, so the newest id of an item is the id of its file as it
+    // stands - unless it has been changed since the last release, and then
+    // the id is that release's.
+    const history = buildHistory(root)
+    const latest = execFileSync('git', ['describe', '--tags', '--abbrev=0'], { cwd: root, encoding: 'utf8' }).trim()
+    const raised = `v${JSON.parse(readFileSync(resolve(root, 'packages/dowel/package.json'), 'utf8')).version}` !== latest
+    const tree = execFileSync('git', ['ls-tree', '-r', raised ? 'HEAD' : latest, 'registry/ui', 'registry/blocks'], {
+      cwd: root,
+      encoding: 'utf8',
+    })
+    const ids = tree
+      .split('\n')
+      .map((line) => line.split('\t'))
+      .map(([meta, path]) => [itemOf(path ?? ''), meta!.split(' ')[2]] as const)
+      .filter((entry): entry is readonly [string, string] => entry[0] !== null && history[entry[0]] !== undefined)
+    expect(ids.length).toBeGreaterThan(100)
+    for (const [name, id] of ids) expect(id.slice(0, TEXT_ID), name).toBe(history[name]![0]!.changes[0]!.text)
+  })
 
   it('knows the components, the theme, prose and the briefing', () => {
     const history = buildHistory(root)

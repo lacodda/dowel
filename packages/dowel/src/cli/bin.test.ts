@@ -6,8 +6,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
  * set as the process's, rather than an exit that would cut its output short.
  */
 
-const run = vi.fn<(args: string[]) => number>(() => 3)
-vi.mock('./index.js', () => ({ run }))
+const main = vi.fn<(args: string[]) => Promise<number>>(() => Promise.resolve(3))
+vi.mock('./index.js', () => ({ main }))
 
 afterEach(() => {
   process.exitCode = undefined
@@ -22,7 +22,7 @@ describe('the dowel executable', () => {
     } finally {
       process.argv = argv
     }
-    expect(run).toHaveBeenCalledWith(['check', '--json'])
+    expect(main).toHaveBeenCalledWith(['check', '--json'])
     expect(process.exitCode).toBe(3)
   })
 })
