@@ -5,7 +5,7 @@
   "title": "Chip",
   "description": "A badge you can act on - taken away, or switched - and a row of them that switch together.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

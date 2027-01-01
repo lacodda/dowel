@@ -5,7 +5,7 @@
   "title": "Progress",
   "description": "The distinction the component is built on, and the one products collapse:\n *   **determinate** - the fraction is known. The bar fills to it, and a reader   can tell how long is left.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

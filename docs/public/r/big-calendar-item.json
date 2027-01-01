@@ -5,7 +5,7 @@
   "title": "BigCalendarItem",
   "description": "One thing on a day of a month view, in one line: a release, a lesson, a payment that falls due.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "dowel-ui@^1.6.1"
   ],
   "registryDependencies": [],

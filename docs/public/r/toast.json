@@ -5,7 +5,7 @@
   "title": "Toast",
   "description": "For something that already happened and needs no decision. Anything that needs an answer is a dialog - a toast that asks a question is a question the reader can miss by looking away.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

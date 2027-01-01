@@ -5,7 +5,7 @@
   "title": "NavRail",
   "description": "The product's own destinations: the screens it has, drawn as a column down the left, a row of tabs in a header, or a bar along the bottom of a phone.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

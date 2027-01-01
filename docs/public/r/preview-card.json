@@ -5,7 +5,7 @@
   "title": "PreviewCard",
   "description": "The card that appears when a link is hovered: who the author is, what the issue says, what is behind the URL. Rich content - an avatar, a few lines, a figure or two - rather than the phrase a Tooltip holds.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

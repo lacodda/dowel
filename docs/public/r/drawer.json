@@ -5,7 +5,7 @@
   "title": "Drawer",
   "description": "A panel that slides in from an edge and holds the screen while it is there - a filter sheet, a detail pane, a form too long to centre. Modal like Dialog, placed like nothing else.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

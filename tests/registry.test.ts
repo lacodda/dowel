@@ -37,6 +37,7 @@ interface RegistryItem {
   title?: string
   description?: string
   extends?: string
+  dependencies?: string[]
   registryDependencies?: string[]
   files?: RegistryFile[]
   docs?: string
@@ -287,6 +288,18 @@ describe('every item', () => {
         ).toBe(true)
       }
     }
+  })
+
+  it('asks for the versions its text was written against', () => {
+    /* A copy may use what last month's Base UI brought, and a name without a
+     * version is met by whatever the product has had for a year. */
+    const { devDependencies, dependencies } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
+    const { version } = JSON.parse(readFileSync(resolve(root, 'packages/dowel/package.json'), 'utf8'))
+    const range = { ...dependencies, ...devDependencies }['@base-ui/react']
+    const asked = items.flatMap((item) => item.dependencies ?? [])
+    const of = (name: string) => [...new Set(asked.filter((one) => one === name || one.startsWith(`${name}@`)))]
+    expect(of('dowel-ui')).toEqual([`dowel-ui@^${version}`])
+    expect(of('@base-ui/react')).toEqual([`@base-ui/react@${range}`])
   })
 
   it('names only siblings that exist', () => {

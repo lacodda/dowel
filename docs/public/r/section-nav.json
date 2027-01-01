@@ -5,7 +5,7 @@
   "title": "SectionNav",
   "description": "A settings screen is the usual case: five or six sections, each its own address so it can be linked to and the back button walks between them, listed down the left with the current one tinted. Every product draws the same column, and every product draws the active row a little differently - which is exactly the drift a shared list exists to stop.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "dowel-ui@^1.6.1"
   ],
   "registryDependencies": [],

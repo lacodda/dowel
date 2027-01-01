@@ -5,7 +5,7 @@
   "title": "Tooltip",
   "description": "A label for a control that has no room for one - an icon button, a truncated cell, a symbol whose meaning is not obvious. A phrase, not a panel.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

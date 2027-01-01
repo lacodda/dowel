@@ -5,7 +5,7 @@
   "title": "Combobox",
   "description": "A Select you can type in. The list narrows as the query is typed, which is the only difference that matters and the reason to reach for this one: a Select stops being usable somewhere around thirty options, and a country picker or a tag field is well past that.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

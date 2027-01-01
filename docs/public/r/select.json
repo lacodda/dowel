@@ -5,7 +5,7 @@
   "title": "Select",
   "description": "The component the oldest rule in the line is about. A native `<select>` cannot be dressed: the browser draws its popup itself, in the operating system's chrome, and no CSS reaches inside. One native dropdown on a screen of the product's own controls reads as a foreign object, and on Windows it reads as a foreign object from 1998.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

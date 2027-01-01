@@ -5,7 +5,7 @@
   "title": "CommandPalette",
   "description": "One box that finds anything: the shortcut opens it, typing narrows a list, Enter runs what is highlighted.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

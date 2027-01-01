@@ -5,7 +5,7 @@
   "title": "Button",
   "description": "Seven variants, because that is what the line's products actually reach for: one primary action per screen, a quiet default, a soft accent for something selected, a destructive one and the same in the default's outline, an icon-only, and one that reads as a link.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

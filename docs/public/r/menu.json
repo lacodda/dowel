@@ -5,7 +5,7 @@
   "title": "Menu",
   "description": "A list of actions that opens from a button - the row menu, the overflow menu, the one behind the three dots. The products all wrote this by hand, and all of them wrote the same three hundred lines: a click-outside listener, an Escape handler, and a `stopPropagation` on every item so that choosing an action does not also open the row underneath.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

@@ -5,7 +5,7 @@
   "title": "Dialog",
   "description": "The parts are exposed rather than wrapped in one component with `title` and `footer` props. The products that did it the other way ended up passing `footer={<>…</>}` within a week, which is a slot with extra steps - and a dialog that owns its own close button owns a word for it, which is a word the product cannot translate.",
   "dependencies": [
-    "@base-ui/react",
+    "@base-ui/react@^1.10.0",
     "class-variance-authority",
     "dowel-ui@^1.6.1"
   ],

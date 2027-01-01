@@ -179,6 +179,19 @@ const packageVersion = JSON.parse(
   readFileSync(resolve(root, 'packages/dowel/package.json'), 'utf8'),
 ).version
 
+/*
+ * And the version of Base UI the set was written against, for the same reason:
+ * a copy that uses what Base UI brought last month arrives in a product that
+ * stands on the one before, and the type checker is the first to say so. The
+ * other packages a component imports have not changed their API in years, and
+ * take whatever the product has.
+ */
+const workspace = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
+const FLOORS = new Map([
+  ['dowel-ui', `^${packageVersion}`],
+  ['@base-ui/react', { ...workspace.dependencies, ...workspace.devDependencies }['@base-ui/react']],
+])
+
 /** npm packages a source file imports, ignoring its own siblings. */
 function npmDependencies(source) {
   const specifiers = [...source.matchAll(/from\s+'([^']+)'/g)].map((match) => match[1])
@@ -196,7 +209,7 @@ function npmDependencies(source) {
     ),
   ]
     .sort()
-    .map((name) => (name === 'dowel-ui' ? `dowel-ui@^${packageVersion}` : name))
+    .map((name) => (FLOORS.has(name) ? `${name}@${FLOORS.get(name)}` : name))
 }
 
 /*

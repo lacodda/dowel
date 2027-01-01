@@ -327,7 +327,7 @@
       "title": "Accordion",
       "description": "A stack of collapsible sections that share one rule about how many can be open at once - an FAQ, the groups in a long settings page, the filters in a sidebar. Each section is `Collapsible`'s shape (a header, a trigger, a panel) repeated inside a group that also decides `single` or `multiple`, which is the one thing a lone `Collapsible` has no opinion about because it has nothing to be exclusive with.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [
@@ -348,7 +348,7 @@
       "title": "ActionBar",
       "description": "The strip of actions that belongs to what is on screen: Save and Cancel at the foot of a form, the bulk actions above a table, the formatting buttons over an editor. `sticky` is the point of it - a long form whose Save button is a thousand pixels below the field being edited has a Save button the reader has to go looking for.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -544,7 +544,7 @@
       "title": "BigCalendarItem",
       "description": "One thing on a day of a month view, in one line: a release, a lesson, a payment that falls due.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [],
@@ -585,7 +585,7 @@
       "title": "Breadcrumbs",
       "description": "Where you are, as a trail rather than as a word. On a list screen the screen's own name is enough; on something opened from it, it is not - \"Works\" says nothing about which work, and the way back to the list is otherwise the browser's back button alone, which a desktop window does not visibly have.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [],
@@ -604,7 +604,7 @@
       "title": "Button",
       "description": "Seven variants, because that is what the line's products actually reach for: one primary action per screen, a quiet default, a soft accent for something selected, a destructive one and the same in the default's outline, an icon-only, and one that reads as a link.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -725,7 +725,7 @@
       "title": "Checkbox",
       "description": "The interesting part is the words. A checkbox on its own is a nine-pixel target that says nothing; wired to a label it is the whole row, and the row is what a finger and a pointer both aim at. So the label is part of the component rather than something a caller remembers to add - the commonest bug in a hand-rolled checkbox is a `<label>` that is next to the input instead of tied to it, which looks identical and does nothing.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [],
@@ -744,7 +744,7 @@
       "title": "Chip",
       "description": "A badge you can act on - taken away, or switched - and a row of them that switch together.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -786,7 +786,7 @@
       "title": "Collapsible",
       "description": "One region of a screen that a reader shows or hides by choice - release notes under a version number, a filter panel, the raw payload under a log line. It differs from Accordion in the way a single light switch differs from a panel of them: there is one trigger and one panel, no group holding several and no rule about how many can be open, because there is only ever one to be open or not.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [],
@@ -843,7 +843,7 @@
       "title": "Combobox",
       "description": "A Select you can type in. The list narrows as the query is typed, which is the only difference that matters and the reason to reach for this one: a Select stops being usable somewhere around thirty options, and a country picker or a tag field is well past that.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -867,7 +867,7 @@
       "title": "CommandPalette",
       "description": "One box that finds anything: the shortcut opens it, typing narrows a list, Enter runs what is highlighted.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -909,7 +909,7 @@
       "title": "ConfirmDialog",
       "description": "The dialog for a choice that cannot be taken back - deleting, discarding, revoking. It looks almost exactly like Dialog, and that is deliberate: the difference is not clothes, it is what the popup is allowed to do.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -932,7 +932,7 @@
       "title": "ContextMenu",
       "description": "The same list of actions as Menu, opened the other way round: by right click, or by a long press on a touch screen, over an *area* rather than from a button. So the trigger is not a control - it is the region the menu belongs to, a row, a canvas, a file tile - and it renders a `<div>`.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [
@@ -1052,7 +1052,7 @@
       "title": "Dialog",
       "description": "The parts are exposed rather than wrapped in one component with `title` and `footer` props. The products that did it the other way ended up passing `footer={<>…</>}` within a week, which is a slot with extra steps - and a dialog that owns its own close button owns a word for it, which is a word the product cannot translate.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -1133,7 +1133,7 @@
       "title": "Drawer",
       "description": "A panel that slides in from an edge and holds the screen while it is there - a filter sheet, a detail pane, a form too long to centre. Modal like Dialog, placed like nothing else.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -1231,7 +1231,7 @@
       "title": "Field",
       "description": "Every form is the same four parts repeated: a name for the control, the control, sometimes a hint, and sometimes an error. Written by hand each time, they drift - the label loses its `htmlFor`, the hint is a `<div>` no screen reader mentions, the error appears in red and is announced by nothing at all. This is that arrangement, once.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [],
@@ -1498,7 +1498,7 @@
       "title": "ListRow",
       "description": "A row of a list, one thing said in a line: ListRow for a fact, RowButton for a choice.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [],
@@ -1535,7 +1535,7 @@
       "title": "Menu",
       "description": "A list of actions that opens from a button - the row menu, the overflow menu, the one behind the three dots. The products all wrote this by hand, and all of them wrote the same three hundred lines: a click-outside listener, an Escape handler, and a `stopPropagation` on every item so that choosing an action does not also open the row underneath.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -1557,7 +1557,7 @@
       "title": "NavRail",
       "description": "The product's own destinations: the screens it has, drawn as a column down the left, a row of tabs in a header, or a bar along the bottom of a phone.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -1602,7 +1602,7 @@
       "title": "NumberField",
       "description": "A number typed into a text input is a string that happens to look like a number, and every product then writes the same four fixes: strip the letters, clamp to a range, round to a step, and decide what an empty box means. This is those four, once, plus the stepper - because a value with a small range is faster nudged than typed.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [
@@ -1739,7 +1739,7 @@
       "title": "Popover",
       "description": "A panel anchored to the thing that opened it, for content that belongs beside a control rather than in the middle of the screen: a filter, a small form, a menu of settings that is not a menu.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -1761,7 +1761,7 @@
       "title": "PreviewCard",
       "description": "The card that appears when a link is hovered: who the author is, what the issue says, what is behind the URL. Rich content - an avatar, a few lines, a figure or two - rather than the phrase a Tooltip holds.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -1822,7 +1822,7 @@
       "title": "Progress",
       "description": "The distinction the component is built on, and the one products collapse:\n *   **determinate** - the fraction is known. The bar fills to it, and a reader   can tell how long is left.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -1862,7 +1862,7 @@
       "title": "RadioGroup",
       "description": "The rule for reaching for this rather than a Select is whether the options are worth the space: a handful of short choices read faster laid out than hidden behind a trigger, and each one becomes a target rather than a step.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -2042,7 +2042,7 @@
       "title": "ScrollArea",
       "description": "The line has one rule for scrollbars: a thin bar laid over the content, never a gutter that takes width. A gutter is a column of the layout that comes and goes with the length of the content, so a list that grows past the fold pushes everything beside it sideways by the width of a bar - and on a platform that draws a classic bar, the product wears someone else's chrome in the middle of its own screen. The theme's global scrollbar rules make native bars thin, but thin is still a gutter wherever the platform draws one; only a bar that is not the browser's can promise to take no room.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -2084,7 +2084,7 @@
       "title": "SectionNav",
       "description": "A settings screen is the usual case: five or six sections, each its own address so it can be linked to and the back button walks between them, listed down the left with the current one tinted. Every product draws the same column, and every product draws the active row a little differently - which is exactly the drift a shared list exists to stop.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [],
@@ -2103,7 +2103,7 @@
       "title": "SegmentedControl",
       "description": "Two to five options, one of them chosen, all of them in view - a radio group in a segment's clothes.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [],
@@ -2122,7 +2122,7 @@
       "title": "Select",
       "description": "The component the oldest rule in the line is about. A native `<select>` cannot be dressed: the browser draws its popup itself, in the operating system's chrome, and no CSS reaches inside. One native dropdown on a screen of the product's own controls reads as a foreign object, and on Windows it reads as a foreign object from 1998.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -2220,7 +2220,7 @@
       "title": "Slider",
       "description": "The case for it over a NumberField is that the number does not matter much: a volume, an opacity, a weight in a search filter. Where the exact figure does matter, a slider is a worse field with more pixels - it cannot be typed into, it cannot be pasted into, and it has no state for \"empty\".",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [],
@@ -2371,7 +2371,7 @@
       "title": "Switch",
       "description": "The difference from Checkbox is not how it looks, and getting it wrong is the commonest mistake in the pair. A checkbox is an answer collected now and submitted later, with the rest of the form; a switch is a setting that applies the moment it moves. Put a switch in a form with a Save button and the reader cannot tell whether anything happened - they flipped it, and nothing said so.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [],
@@ -2428,7 +2428,7 @@
       "title": "Tabs",
       "description": "Two shapes, because the line has two needs and they look nothing alike.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -2509,7 +2509,7 @@
       "title": "TileButton",
       "description": "A tile pressed whole: a thumbnail whose picture is the control, a card picked from a row of cards. It takes the size of what it holds and draws nothing inside it, so a picture keeps its well and a card keeps its own layout.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "dowel-ui@^1.6.1"
       ],
       "registryDependencies": [],
@@ -2567,7 +2567,7 @@
       "title": "Toast",
       "description": "For something that already happened and needs no decision. Anything that needs an answer is a dialog - a toast that asks a question is a question the reader can miss by looking away.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
@@ -2589,7 +2589,7 @@
       "title": "Tooltip",
       "description": "A label for a control that has no room for one - an icon button, a truncated cell, a symbol whose meaning is not obvious. A phrase, not a panel.",
       "dependencies": [
-        "@base-ui/react",
+        "@base-ui/react@^1.10.0",
         "class-variance-authority",
         "dowel-ui@^1.6.1"
       ],
